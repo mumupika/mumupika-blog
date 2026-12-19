@@ -27,13 +27,6 @@ jobs:
           ref: master
           fetch-depth: 0
 
-      - name: Checkout preview source (dev)
-        uses: actions/checkout@v7
-        with:
-          ref: dev
-          path: dev-site
-          fetch-depth: 0
-
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v6
@@ -52,6 +45,16 @@ jobs:
         run: >
           bundle exec jekyll build
           --destination "$GITHUB_WORKSPACE/_artifact${{ steps.pages.outputs.base_path }}"
+
+      # Checkout dev only AFTER building production. Otherwise Jekyll would see
+      # the dev-site/_posts directory inside this source tree and count every
+      # published post twice in production.
+      - name: Checkout preview source (dev)
+        uses: actions/checkout@v7
+        with:
+          ref: dev
+          path: dev-site
+          fetch-depth: 0
 
       - name: Build dev preview from dev
         working-directory: dev-site
