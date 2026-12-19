@@ -1,0 +1,80 @@
+name: Build and Deploy
+
+on:
+  push:
+    branches:
+      - master
+      - dev
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Only the newest run matters; it rebuilds both master and dev.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout production source (master)
+        uses: actions/checkout@v7
+        with:
+          ref: master
+          fetch-depth: 0
+
+      - name: Checkout preview source (dev)
+        uses: actions/checkout@v7
+        with:
+          ref: dev
+          path: dev-site
+          fetch-depth: 0
+
+      - name: Setup Pages
+        id: pages
+        uses: actions/configure-pages@v6
+
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: 3.4
+          bundler-cache: true
+
+      - name: Build production from master
+        env:
+          JEKYLL_ENV: production
+        run: >
+          bundle exec jekyll build
+          --destination "$GITHUB_WORKSPACE/_artifact${{ steps.pages.outputs.base_path }}"
+
+      - name: Build dev preview from dev
+        working-directory: dev-site
+        env:
+          JEKYLL_ENV: production
+          BUNDLE_GEMFILE: ${{ github.workspace }}/Gemfile
+        run: >
+          bundle exec jekyll build
+          --destination "$GITHUB_WORKSPACE/_artifact${{ steps.pages.outputs.base_path }}/dev"
+          --baseurl "${{ steps.pages.outputs.base_path }}/dev"
+          --unpublished
+          --future
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: "_artifact${{ steps.pages.outputs.base_path }}"
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
