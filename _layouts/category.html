@@ -6,7 +6,7 @@ layout: page
 {% include lang.html %}
 
 {% assign ordered_posts = page.posts | where_exp: "post", "post.order != nil" | sort: "order" %}
-{% assign ordinary_posts = page.posts | where_exp: "post", "post.order == nil" %}
+{% assign ordinary_posts = page.posts | where_exp: "post", "post.order == nil" | sort: "date" | reverse %}
 {% assign sorted_posts = ordered_posts | concat: ordinary_posts %}
 
 <div id="page-category">
