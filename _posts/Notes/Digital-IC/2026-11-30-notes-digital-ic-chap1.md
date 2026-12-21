@@ -4,6 +4,7 @@ date: 2026-11-30 22:46:20 +0800
 categories: ["Notes", "Digital-IC"]
 math: true
 published: true
+order: 1
 ---
 
 ## 基础概念

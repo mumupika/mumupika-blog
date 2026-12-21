@@ -4,6 +4,7 @@ date: 2026-12-17 12:38:04 +0800
 categories: ["Notes", "Digital-IC"]
 math: true
 published: true
+order: 2
 ---
 
 ## 引入
