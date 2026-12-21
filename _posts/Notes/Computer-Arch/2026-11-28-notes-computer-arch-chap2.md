@@ -4,6 +4,7 @@ date: 2026-11-28 19:29:14 +0800
 categories: ["Notes", "Computer-Arch"]
 math: true
 published: true
+order: 2
 ---
 
 **Memory Hierarchy Design.**

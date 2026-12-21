@@ -4,6 +4,7 @@ date: 2026-11-28 19:31:42 +0800
 categories: ["Notes", "Computer-Arch"]
 math: true
 published: true
+order: 1
 ---
 
 ## 计算机
