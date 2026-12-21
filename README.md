@@ -11,7 +11,7 @@
 
 ```text
 .
-├── _posts/                 文章；文件名必须是 YYYY-MM-DD-slug.md
+├── _posts/<分类>/<子分类>/ 文章；目录名与 categories 对应，文件名必须是 YYYY-MM-DD-slug.md
 ├── _tabs/                  顶部导航页（关于、分类、归档等）
 ├── _templates/post.md      新文章模板
 ├── _plugins/               文章最后修改时间等站点插件
@@ -71,10 +71,11 @@ git pull
 ### 2.1 新建草稿
 
 ```bash
-cp _templates/post.md _posts/2026-01-15-my-new-post.md
+mkdir -p _posts/OS/Chcore-Lab-Notes
+cp _templates/post.md _posts/OS/Chcore-Lab-Notes/2026-01-15-my-new-post.md
 ```
 
-文件名必须是 `YYYY-MM-DD-短英文slug.md`。日期前缀影响默认时间顺序；`slug` 会成为文章 URL（`/posts/<slug>/`）。然后编辑文件头部的 front matter：
+文件名必须是 `YYYY-MM-DD-短英文slug.md`。日期前缀影响默认时间顺序；`slug` 会成为文章 URL（`/posts/<slug>/`）。这篇文章的 `categories` 写 `[OS, Chcore-Lab-Notes]`，所以文件放在 `_posts/OS/Chcore-Lab-Notes/`。然后编辑文件头部的 front matter：
 
 ```yaml
 ---
@@ -98,7 +99,7 @@ published: false
 ### 2.2 推送到 dev 看预览
 
 ```bash
-git add _posts/2026-01-15-my-new-post.md assets/img/posts/
+git add _posts/OS/Chcore-Lab-Notes/2026-01-15-my-new-post.md assets/img/posts/
 git commit -m "draft: 文章标题"
 git push origin dev
 ```
@@ -116,7 +117,7 @@ dev 的构建带 `--unpublished --future`，所以 `published: false` 的文章�
 确认预览无误后，在 `dev` 上把 `published: false` 改为 `published: true`，提交并 push，再合并到 `master`：
 
 ```bash
-git add _posts/2026-01-15-my-new-post.md
+git add _posts/OS/Chcore-Lab-Notes/2026-01-15-my-new-post.md
 git commit -m "publish: 文章标题"
 git push origin dev
 
@@ -135,7 +136,7 @@ git push origin master
 在 `dev` 上把 `published: true` 改回 `published: false`，提交后合并到 `master`：
 
 ```bash
-git add _posts/2026-01-15-my-new-post.md
+git add _posts/OS/Chcore-Lab-Notes/2026-01-15-my-new-post.md
 git commit -m "hide: 文章标题"
 git push origin dev
 
@@ -150,7 +151,7 @@ git push origin master
 
 ## 3. 分类
 
-分类只由 front matter 的 `categories` 决定，**不需要改任何配置，也不依赖文件所在目录**。
+分类来自 front matter 的 `categories`，也会自动继承 `_posts` 下各级目录的名称。本仓库统一让**目录路径和 `categories` 保持一致**：例如 `_posts/OS/Chcore-Lab-Notes/xxx.md` 的 front matter 写 `categories: [OS, Chcore-Lab-Notes]`，`_posts/DataBase/xxx.md` 写 `categories: [DataBase]`。这样在 VS Code 的文件树里也能按分类浏览文章。
 
 ```yaml
 categories: [OS, Chcore-Lab-Notes]   # 一级分类 / 二级分类
@@ -158,9 +159,11 @@ categories: [Database]              # 只有一级分类
 ```
 
 - 写 1 个值是一级分类，写 2 个值是“一级分类 / 子分类”；Chirpy 最多支持两级。
+- Jekyll 会把路径分类和 front matter 的 `categories` 合并并去重；两者必须一致。如果目录名和 `categories` 不同，两个名字都会成为分类。
 - 保存并 push 后会自动生成分类页和导航，不需要手工创建页面。
-- 新增分类只需使用一个没用过的名字。
+- 新增分类要新建对应文件夹，并使用一个没用过的名字；也可以简单把文章放在 `_posts/` 根目录，只靠 `categories` 分类。
 - 每个分类名在全站必须唯一；不要让同一个名字既做一级分类又做二级分类，否则 `site.categories` 中的文章会混在一起。
+- 移动文章到分类文件夹不会改变文章 URL（仍为 `/posts/<slug>/`），仓库里使用 `/assets/...` 的图片路径也不用改。
 
 ### 3.1 自定义分类页的文章顺序
 
@@ -288,7 +291,7 @@ git pull
 git status
 
 # 一次只提交指定文章
-git add _posts/<文件>.md
+git add _posts/<分类>/<子分类>/<文件>.md
 git commit -m "draft: ..."
 git push origin dev
 
