@@ -1,85 +1,125 @@
-# mumupika 的博客
+# Chirpy 双分支博客模板使用手册
 
-使用 [Chirpy](https://github.com/cotes2020/jekyll-theme-chirpy)（Jekyll）搭建的个人学习笔记博客。
+这是一个基于 [Jekyll](https://jekyllrb.com/) 和 [Chirpy](https://github.com/cotes2020/jekyll-theme-chirpy) 的 GitHub Pages 博客模板。它用两个分支管理内容：
 
-- 正式站点（`master` 分支）：<https://mumupika.github.io/mumupika-blog/>
-- 草稿预览（`dev` 分支）：<https://mumupika.github.io/mumupika-blog/dev/>
-- 仓库：<https://github.com/mumupika/mumupika-blog>
+- **`master`**：正式发布的站点。
+- **`dev`**：写作分支。这里可以看到未发布草稿的线上预览。
 
-两个地址都由同一个 GitHub Actions 工作流构建。`master` 只生成正式文章，`dev` 会把 `published: false`（以及未来日期）的文章一起生成到 `/dev/` 子目录。修改任一个分支并 push 都会重新部署两者。
+两个分支共用一套 GitHub Actions 工作流。每次 push 会同时构建正式站和 dev 预览，再一起部署到 GitHub Pages。
 
-## 第一次使用前：在 GitHub 网页上做一次设置
+## 目录结构
 
-1. 打开仓库的 **Actions** 页。如果 GitHub 提示 fork 的工作流被禁用，点 **I understand my workflows, go ahead and enable them**。
-2. 打开 **Settings → Pages → Build and deployment**，把 **Source** 设为 **GitHub Actions**（不是 “Deploy from a branch”）。
-3. 回到 **Actions**，运行 **Build and Deploy**（或随便 push 一次），等绿色对勾。部署完成后首页和上面的 `/dev/` 预览地址应当可以访问。
+```text
+.
+├── _posts/                 文章；文件名必须是 YYYY-MM-DD-slug.md
+├── _tabs/                  顶部导航页（关于、分类、归档等）
+├── _templates/post.md      新文章模板
+├── _plugins/               文章最后修改时间等站点插件
+├── _data/                  联系方式、分享按钮等数据
+├── assets/img/posts/       文章图片（按组存放在子目录中）
+├── assets/lib/             自托管 MathJax、字体、图标等静态库
+├── _config.yml             站点设置
+├── Gemfile                 本地构建的依赖
+└── .github/workflows/pages-deploy.yml
+```
 
-以后就不需要再改这两个设置；日常只需要 commit + push。
+生成目录 `_site/`、`vendor/`、`.bundle/`、`.jekyll-cache/` 和 `Gemfile.lock` 是本地构建产物，已被 `.gitignore` 忽略，不需要提交。
 
-## 最常用：从草稿到发布
+## 1. 一次性的 GitHub 设置
 
-所有写作建议都在 `dev` 分支完成。开始前先同步：
+### 1.1 启用 Actions
+
+打开仓库的 **Actions** 页面。如果看到 fork 仓库的工作流被禁用的提示，点击 **I understand my workflows, go ahead and enable them**。
+
+### 1.2 启用 Pages
+
+打开 **Settings → Pages → Build and deployment**，把 **Source** 设为 **GitHub Actions**。
+
+### 1.3 设置部署环境
+
+工作流的 deploy job 使用名为 **`blog env`** 的 GitHub Actions 环境。请在 **Settings → Environments** 中创建它（如果尚不存在），并把 **Deployment branches and tags** 设为 **No restriction**；或者只添加 `master` 和 `dev` 两条分支规则。
+
+不要只允许 `master`，否则由 `dev` 推送触发的运行会在 deploy 阶段被环境的分支保护规则拦截。
+
+### 1.4 站点地址
+
+在 `_config.yml` 中设置：
+
+```yaml
+url: "https://<你的 GitHub 用户名>.github.io"
+baseurl: "/<仓库名>"
+github:
+  username: <你的 GitHub 用户名>
+```
+
+- 如果仓库名是 `<用户名>.github.io`，`baseurl` 留空。
+- 如果仓库名是 `my-blog`，`url` 仍是 `https://<用户名>.github.io`，`baseurl` 是 `/my-blog`。
+- 同一文件里还可以修改 `title`、`tagline`、`description`、`lang`、`timezone`、社交链接等站点信息。
+- 不要把 `_config.yml` 的 `cdn` 填成外部图片 CDN；文章图片是仓库内自托管的。
+
+设置完成后，等 **Actions → Build and Deploy** 变绿。正式站地址为 `https://<用户名>.github.io/<仓库名>/`，dev 预览地址为 `https://<用户名>.github.io/<仓库名>/dev/`。
+
+## 2. 日常写作流程
+
+所有写作都在 `dev` 分支完成。先同步：
 
 ```bash
 git switch dev
 git pull
 ```
 
-### 1. 新建文章
-
-复制模板：
+### 2.1 新建草稿
 
 ```bash
-cp _templates/post.md _posts/2026-12-20-gpu-memory-notes.md
+cp _templates/post.md _posts/2026-01-15-my-new-post.md
 ```
 
-文件名规则：`YYYY-MM-DD-短英文slug.md`。日期决定默认的时间顺序，后面的 `slug` 会成为文章 URL（`/posts/<slug>/`）。然后修改 front matter：
+文件名必须是 `YYYY-MM-DD-短英文slug.md`。日期前缀影响默认时间顺序；`slug` 会成为文章 URL（`/posts/<slug>/`）。然后编辑文件头部的 front matter：
 
 ```yaml
 ---
-title: "GPU 显存笔记"
-date: 2026-12-20 10:00:00 +0800
-categories: [Essay-Reading, 2025]
+title: "文章标题"
+date: 2026-01-15 10:00:00 +0800
+categories: [分类, 子分类]
 math: true
 published: false
-media_subpath: /assets/img/posts/essay-reading-2025
+media_subpath: /assets/img/posts/my-post
 ---
 
-正文写在这里。不用再写一个一级标题，Chirpy 会用 `title` 显示标题。
+正文从这里开始。
 ```
 
-字段说明：
+- `title`：文章标题。**不要在正文里再写一级标题**，Chirpy 会把 `title` 渲染成文章标题。
+- `date`：带时区 `+0800` 的日期时间，用于排序和显示。
+- `categories`：一或两个分类，见下面“分类”。
+- `math: true`：为这篇文章加载 MathJax。没有公式时可改成 `false` 或删掉这一行。
+- `published: false`：草稿。正式站不显示，但 dev 预览会显示。
+- `media_subpath`：可选。文章有本地图片时设置，图片文件放在 `assets/img/posts/my-post/`，正文里只写文件名。
+- 还可以使用 `description: "..."` 自定义摘要、`toc: false` 关闭右侧目录、`tags: [tag1, tag2]` 添加标签。
 
-| 字段 | 作用 |
-| --- | --- |
-| `title` | 页面和文章列表显示的标题。 |
-| `date` | 发布日期/时间；请带上 `+0800`。 |
-| `categories` | 分类，写 1 个或 2 个（见下一节）。 |
-| `math: true` | 为这篇文章加载 MathJax。没有公式可改为 `false`，也可以省略。 |
-| `published: false` | 草稿：正式站不显示，`dev` 预览仍会显示。写完后改成 `true` 才会进入正式站。 |
-| `media_subpath` | 可选。文章使用本地图片时，图片相对于 `assets/img/posts/` 的目录；没有本地图片可省略。 |
-
-### 2. 推送并看草稿效果
+### 2.2 推送到 dev 看预览
 
 ```bash
-git add _posts/2026-12-20-gpu-memory-notes.md assets/img/posts/
-git commit -m "draft: GPU 显存笔记"
+git add _posts/2026-01-15-my-new-post.md assets/img/posts/
+git commit -m "draft: 文章标题"
 git push origin dev
 ```
 
-等 **Actions → Build and Deploy** 变绿，打开：
+打开 **Actions → Build and Deploy** 等它变绿，然后访问：
 
-<https://mumupika.github.io/mumupika-blog/dev/>
+```text
+https://<用户名>.github.io/<仓库名>/dev/
+```
 
-`dev` 的构建命令带 `--unpublished --future`，所以 `published: false` 的文章和未来日期的文章都会出现在这里。正式站不会出现它们。
+dev 的构建带 `--unpublished --future`，所以 `published: false` 的文章以及日期在未来的文章都会出现在预览里。正式站不会显示它们。
 
-### 3. 发布
+### 2.3 正式发布
 
-在 `dev` 上把文章的 `published: false` 改成 `published: true`，提交并 push，然后把它合并到 `master`：
+确认预览无误后，在 `dev` 上把 `published: false` 改为 `published: true`，提交并 push，再合并到 `master`：
 
 ```bash
-git add _posts/2026-12-20-gpu-memory-notes.md
-git commit -m "publish: GPU 显存笔记"
+git add _posts/2026-01-15-my-new-post.md
+git commit -m "publish: 文章标题"
 git push origin dev
 
 git switch master
@@ -88,125 +128,144 @@ git merge dev
 git push origin master
 ```
 
-也可以全程在 GitHub 网页上操作：在 `dev` 分支改文件并提交，然后打开 **Pull requests → New pull request**，设置 `base: master`、`compare: dev`，创建并合并 PR。
+也可以在 GitHub 网页上操作：在 `dev` 分支提交后，进入 **Pull requests → New pull request**，选择 `base: master`、`compare: dev`，创建并合并 PR。
 
-等 Action 完成后，正式站就能看到了；`dev` 分支和 `/dev/` 预览保持不变。
+等 Action 完成后，正式站就会出现文章。`dev` 分支和 `/dev/` 预览保持不变。
 
-### 4. 不发布 / 暂时隐藏
+### 2.4 不发布或暂时隐藏文章
 
-在 `dev` 上把 `published: true` 改回 `published: false`，提交并合并到 `master`：
+在 `dev` 上把 `published: true` 改回 `published: false`，提交后合并到 `master`：
 
 ```bash
-git add _posts/2026-12-20-gpu-memory-notes.md
-git commit -m "hide: GPU 显存笔记"
+git add _posts/2026-01-15-my-new-post.md
+git commit -m "hide: 文章标题"
 git push origin dev
+
 git switch master
 git merge dev
 git push origin master
 ```
 
-文章不会从仓库删除，只是不会出现在正式站。它仍然可以在 `/dev/` 看到。以后把 `published` 改回 `true` 再合并即可重新发布。
+文章不会从仓库删除，只是从正式站隐藏；它仍然可以在 `/dev/` 预览中看到。以后把 `published` 改回 `true` 再合并即可重新发布。
 
-> 提示：也可以在还没写完时把 `date` 设到未来；正式站不会显示未来文章，而 `dev` 预览会显示。最稳妥的做法仍然是使用 `published: false`。
+> 另一种延后发布的方法：使用未来的 `date`。正式站不会生成未来日期的文章，而 dev 预览会生成。最可靠的草稿开关仍是 `published: false`。
 
-## 分类怎么用
+## 3. 分类
 
-分类只由 front matter 的 `categories` 决定，**不需要改任何配置，也不依赖 `_posts` 里文件的目录**。写 1 个值是顶层分类，写 2 个值就是“顶层 / 子分类”：
+分类只由 front matter 的 `categories` 决定，**不需要改任何配置，也不依赖文件所在目录**。
 
 ```yaml
-categories: [OS, Chcore-Lab-Notes]
+categories: [OS, Chcore-Lab-Notes]   # 一级分类 / 二级分类
+categories: [Database]              # 只有一级分类
 ```
 
-保存并 push 后，Chirpy 会自动生成分类导航和分类页。新增分类只要在 `categories` 里写一个以前没用过的名字即可。约束有两个：
+- 写 1 个值是一级分类，写 2 个值是“一级分类 / 子分类”；Chirpy 最多支持两级。
+- 保存并 push 后会自动生成分类页和导航，不需要手工创建页面。
+- 新增分类只需使用一个没用过的名字。
+- 每个分类名在全站必须唯一；不要让同一个名字既做一级分类又做二级分类，否则 `site.categories` 中的文章会混在一起。
 
-1. 最多两级。
-2. 每个分类名在整个站点里要唯一（避免一层、二层同名导致分类页混在一起）。
+## 4. 图片
 
-原 `blog_copy` 文件夹到分类的对应关系已经整理好了：
+推荐使用 `media_subpath`：
 
-| 原文件夹 | `categories` | `media_subpath` | 篇数 |
-| --- | --- | --- | ---: |
-| `DataBase/` | `[DataBase]` | `/assets/img/posts/database` | 8 |
-| `Essay-Reading/` | `[Essay-Reading]` | `/assets/img/posts/essay-reading` | 1 |
-| `Essay-Reading/2025/` | `[Essay-Reading, 2025]` | `/assets/img/posts/essay-reading-2025` | 16 |
-| `Essay-Reading/AI4IC/` | `[Essay-Reading, AI4IC]` | `/assets/img/posts/essay-reading-ai4ic` | 1 |
-| `Essay-Reading/Book_Reading/VLSI_Physical_Design/` | `[Essay-Reading, Book-Reading-VLSI-Physical-Design]` | `/assets/img/posts/essay-reading-book-reading-vlsi-physical-design` | 1 |
-| `Notes/Computer_arch/` | `[Notes, Computer-Arch]` | `/assets/img/posts/notes-computer-arch` | 4 |
-| `Notes/Digital_IC/` | `[Notes, Digital-IC]` | `/assets/img/posts/notes-digital-ic` | 3 |
-| `OS/6.1810/Notes/` | `[OS, 6.1810-Notes]` | `/assets/img/posts/os-6-1810-notes` | 2 |
-| `OS/6.1810/labs/` | `[OS, 6.1810-labs]` | `/assets/img/posts/os-6-1810-labs` | 2 |
-| `OS/Chcore-Lab/Notes/` | `[OS, Chcore-Lab-Notes]` | `/assets/img/posts/os-chcore-lab-notes` | 13 |
-| `OS/Chcore-Lab/labs/` | `[OS, Chcore-Lab-labs]` | `/assets/img/posts/os-chcore-lab-labs` | 6 |
-| `OS/misc/` | `[OS, OS-Misc]` | `/assets/img/posts/os-misc` | 1 |
-| `SystemVerilog/` | `[SystemVerilog]` | `/assets/img/posts/systemverilog` | 1 |
-| `misc/` | `[misc]` | `/assets/img/posts/misc` | 14 |
-
-原文件夹中的下划线、三级目录等已按上表转换成 Chirpy 支持的两级分类；例如 `OS/misc` 的二级分类叫 `OS-Misc`，以免和顶层 `misc` 重名。原来的 73 篇文章都已在各自 front matter 中设置好，不需要手工补。
-
-## 图片怎么放
-
-现有的 808 个图片文件都放在 `assets/img/posts/<组名>/` 下，文章里只写文件名：
+1. 建立目录 `assets/img/posts/<组名>/`，把图片放进去；
+2. 文章 front matter 设置 `media_subpath: /assets/img/posts/<组名>`；
+3. 正文只引用文件名：
 
 ```markdown
-![图片说明](upload_xxx.png)
+![图片说明](diagram.png)
 ```
 
-文章 front matter 的 `media_subpath` 会把图片路径自动补成 `/mumupika-blog/assets/img/posts/<组名>/upload_xxx.png`，因此：
+主题会自动生成带 `baseurl` 的完整图片地址，例如 `/my-blog/assets/img/posts/<组名>/diagram.png`。
 
-- 给现有文章加图：把图片放进对应组的目录，引用文件名即可（具体目录见上表的 `media_subpath`）。
-- 新建一组文章：建一个 `assets/img/posts/新组名/`，并在新文章里写 `media_subpath: /assets/img/posts/新组名`。
-- 不要写回旧的 `./assets/xxx.png` 相对路径；移动 `_posts` 后它不会指向正确的位置。
-- 如果原文使用远程图片地址，Markdown 仍可照常写 `https://...`。主题不会改写远程地址。
+- 如果有多篇文章共用同一组图片，它们可以使用相同的 `media_subpath`。
+- 不使用 `media_subpath` 时，可以在 Markdown 中直接写 `assets` 下图片的站点根路径（例如 `/assets/img/posts/foo/diagram.png`）；主题会自动补上 `baseurl`。
+- 不要使用 `./assets/xxx.png` 这种相对于源文件的路径，`_posts` 里的文章和资源不在同一个目录。
+- 远程图片地址可以直接写 `https://...`，主题不会改写它。
 
-整个 `assets/lib/` 已经随仓库自带（MathJax、字体、图标等），所以无需额外安装静态资源，也没有外部 CDN 依赖。
+## 5. MathJax 与 Markdown
 
-## MathJax 与 Markdown
-
-73 篇现有文章都已有 `math: true`。写公式时：
+在需要公式的文章 front matter 中写 `math: true`，Chirpy 就会加载自托管的 MathJax（无需联网加载脚本）。
 
 - 行内公式：`$E = mc^2$`
-- 块级公式：前后留空行，单独成行，例如 `$$ ... $$`。
-- 不要把以前那种 `<script>MathJax...</script>` 再粘进文章；主题会根据 `math: true` 自动加载 HTTP 本地 MathJax。原来的手工脚本已移除。
-- 代码块用三反引号并写语言；表格、脚注、图片等按普通 Markdown 写。右侧目录由主题自动生成（`_config.yml` 中 `toc: true`），原来的 `[TOC]` 标记已移除。
+- 块级公式：和正文之间留一个空行，独占一段：
 
-例如：
-
-````markdown
-行内：$O(n \log n)$
-
+```markdown
 $$
-\sum_{i=1}^{n} i = \frac{n(n+1)}{2}
+\int_0^1 x^2 \, dx = \frac{1}{3}
 $$
-````
+```
 
-## 本地预览（可选）
+- 不要手工插入 `<script>MathJax...</script>`；它会与主题的 MathJax 加载逻辑冲突。
+- 代码块用三反引号并注明语言；表格、脚注、列表、引用和图片都使用标准 Markdown。
+- 右侧目录由主题自动生成（`_config.yml` 默认 `toc: true`）；不需要在正文里写 `[TOC]`。
 
-本机需要 Ruby 3.4。仓库目录内执行：
+## 6. 本地预览（可选）
+
+需要 Ruby 3.4 和 Bundler。在仓库根目录执行：
 
 ```bash
 bundle install
 bundle exec jekyll serve --livereload --unpublished --future
 ```
 
-然后打开终端输出的地址：<http://127.0.0.1:4000/mumupika-blog/>。
+然后打开终端显示的地址（它包含 `baseurl`）：
 
-- 加 `--unpublished --future` 与 `dev` 的线上预览一致，会显示草稿。
-- 如果只想模拟 `master` 的正式站，去掉这两个参数即可。
-- 不想用本地 Ruby，也可以直接 push 到 `dev` 看线上预览。
+```text
+http://127.0.0.1:4000/<仓库名>/
+```
 
-## 常见问题
+- `--unpublished --future` 与 dev 的线上预览一致，会显示草稿和未来日期的文章。
+- 只模拟正式站时，去掉这两个参数。
+- 构建静态文件：`bundle exec jekyll build`，输出在 `_site/`。
+- 不想在本地装 Ruby，也可以直接 push 到 `dev` 看线上预览。
 
-- **push 后 Actions 失败，提示 Pages 未启用或 Not Found**：确认 Settings → Pages → Source 已选 **GitHub Actions**。
-- **文章没有出现在正式站**：检查 `published` 是否为 `true`，`date` 是否已到，以及是否已把 `dev` 合并进 `master`。
-- **想改分类名**：批量替换相应 front matter 中的名字即可；分类页会自动更新。
-- **想改站点标题/副标题/链接**：编辑 `_config.yml` 的 `title`、`tagline`、`description`、`url`、`baseurl`。
-- **已知问题**：`_posts/2024-12-04-os-chcore-lab-labs-lab3.md` 中还有 2 处 cnblogs 图片链接返回 HTTP 403，已按当时的要求保留为远程链接。其他人可以正常访问之后，把图片存到 `assets/img/posts/os-chcore-lab-labs/`，并把对应 `https://...` 改成文件名即可。
+## 7. 部署机制与约束
 
-## 本次导入做了什么
+工作流文件是 `.github/workflows/pages-deploy.yml`，`master` 或 `dev` 任一分支 push 都会触发：
 
-- 73 篇原 Markdown 转成 `_posts/YYYY-MM-DD-英文slug.md`，每个文章的第一个一级标题移入 `title`。
-- 日期使用原文件的最后修改时间（Asia/Shanghai）；想调整顺序直接改 front matter 的 `date` 和文件名前缀。
-- 从 H1 以外整理出 14 个文件夹分类；全部设置 `math: true`、`published: true`。
-- 820 处本地图片引用改由 `media_subpath` + 文件名定位，图片复制到 `assets/img/posts/`。
-- 删除 14 个旧 MathJax `<script>` 块和 14 个 `[TOC]` 行；转换 6 个 `=300x` 图片尺寸写法；移除 1 篇 Pandoc 的旧 YAML 头。
-- 成功保留原文的 2 处远程图片引用（见上面的已知问题）。
+1. 检出 `master`，构建正式站；
+2. 再检出 `dev` 到 `dev-site/`，用 `--unpublished --future` 构建预览到 `/dev/` 子目录；
+3. 把正式站和预览站作为一个 Pages artifact 一起部署。
+
+需要注意：
+
+- 不要调换“检出 dev”和“构建正式站”的顺序。否则 `dev-site/_posts` 会被当成正式站的 `_posts`，导致文章、分类和 sitemap 全部重复。
+- 不要随意重命名 `master` 或 `dev`；若修改，请同步更新工作流中的 `branches` 和 `checkout` 的 `ref`。
+- 工作流使用 `concurrency: pages`；连续 push 时旧运行可能被取消，以最新的一次为准。
+- 工作流使用名为 `blog env` 的部署环境；若要改名，请同时修改 `settings → Environments`。
+
+## 8. 常见问题
+
+- **Pages 设置成功但 deploy 失败**：检查 `Settings → Environments → blog env` 的 Deployment branches and tags 是否允许触发的分支（推荐 No restriction，或允许 `master`、`dev`）。
+- **正式站没有新文章**：确认 `published` 为 `true`、`date` 已经到、且 `dev` 已合并进 `master`。
+- **push 后没有触发 Action**：检查是否推到了其他分支，以及 Actions 是否被禁用。
+- **分类页面不对**：检查 `categories` 是否超过两级、名字是否在全站重复。
+- **公式显示为原文**：确认该文章有 `math: true`，然后强制刷新页面以清除旧缓存。
+- **想改站点名称、简介或社交链接**：修改 `_config.yml` 的 `title`、`tagline`、`description`、`social`、`github.username`。
+- **想改导航页简介**：修改 `_tabs/about.md`；其他导航页在 `_tabs/` 中。
+
+## 9. 常用 Git 操作
+
+```bash
+# 开始写文章前同步 dev
+git switch dev
+git pull
+
+# 查看未提交的改动
+git status
+
+# 一次只提交指定文章
+git add _posts/<文件>.md
+git commit -m "draft: ..."
+git push origin dev
+
+# 发布：把 dev 合并到 master
+git switch master
+git pull
+git merge dev
+git push origin master
+git switch dev
+```
+
+本项目基于 Chirpy Starter，使用 MIT License。主题功能与更多选项请参考 [Chirpy 官方文档](https://github.com/cotes2020/jekyll-theme-chirpy/wiki)。
