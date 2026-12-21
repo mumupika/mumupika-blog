@@ -4,6 +4,7 @@ date: 2024-12-29 12:53:33 +0800
 categories: ["OS", "Chcore-Lab-labs"]
 math: true
 published: true
+order: 4
 ---
 
 结合[IPADS OS Lab Manual](https://sjtu-ipads.github.io/OS-Course-Lab/Lab4/multicore.html#启动多核)一起阅读，风味更佳！

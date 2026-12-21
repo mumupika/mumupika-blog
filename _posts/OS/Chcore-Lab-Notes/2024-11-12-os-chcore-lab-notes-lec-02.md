@@ -1,5 +1,5 @@
 ---
-title: "Lecture 02: ARM 汇编基础"
+title: "Lec 02 ARM 汇编基础"
 date: 2024-11-12 16:10:12 +0800
 categories: ["OS", "Chcore-Lab-Notes"]
 math: true

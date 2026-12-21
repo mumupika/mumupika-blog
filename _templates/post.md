@@ -6,7 +6,7 @@ math: true
 published: false
 ---
 
-在这里开始写正文。文件名请改成 `YYYY-MM-DD-短英文slug.md`，并把它放到 `_posts/`。
+在这里开始写正文。文件名请改成 `YYYY-MM-DD-短英文slug.md`，并按照 `categories` 放到对应目录（模板默认 `categories: [misc]`，所以放在 `_posts/misc/`）。
 
 图片放在 `assets/img/posts/` 下，用从仓库根目录开始的路径引用，例如：
 

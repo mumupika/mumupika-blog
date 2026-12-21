@@ -4,6 +4,7 @@ date: 2025-01-04 20:59:18 +0800
 categories: ["OS", "Chcore-Lab-labs"]
 math: true
 published: true
+order: 5
 ---
 
 共同阅读：[IPADS OS Course Lab Manual](https://sjtu-ipads.github.io/OS-Course-Lab/Lab5.html)
