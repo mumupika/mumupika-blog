@@ -4,7 +4,6 @@ date: 2024-11-15 12:01:34 +0800
 categories: ["OS", "Chcore-Lab-labs"]
 math: true
 published: true
-media_subpath: /assets/img/posts/os-chcore-lab-labs
 ---
 
 ## 前言
@@ -132,7 +131,7 @@ struct stuff
 ```
 
 其内存分布如下：
-![img](3143301-20241114185112712-999619997.jpg)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241114185112712-999619997.jpg)
 
 那么当两个结构体**共享**相同地址处的一个变量时，我们就可以：
 
@@ -196,7 +195,7 @@ buddy_chunk_addr = chunk_addr
 
 这是通过异或的方式来实现非进位的加。在物理内存中伙伴块是相邻的，我们先将传入的order阶次减去1，再进行如上的异或操作，就获得了后半物理内存块的起始地址，最后通过`virt_to_page()`函数来获得后半部分的物理页，也就是伙伴页。这样后半部分需要放入自由链表中，我们的前半部分将会继续进入递归。
 
-![img](3143301-20241114192552575-1037314944.jpg)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241114192552575-1037314944.jpg)
 
 接下来我们先完成物理分配部分的编写。我们首先从当前阶次开始不断向上寻找自由页块，进行分配后注意标注该页的分配状况，从对应阶次的自由链表中移除该物理页。
 
@@ -560,7 +559,7 @@ void *_kmalloc(size_t size, bool is_record, size_t *real_size)
 
 首先第一部分是进行页表的查询。我们可以清楚的是，我们Chcore具有如下的架构形式来实现多级页表：
 
-![page_table](upload_ec9fd976c97f091de2930ec352d0a7d7.png)
+![page_table](/assets/img/posts/os-chcore-lab-labs/upload_ec9fd976c97f091de2930ec352d0a7d7.png)
 
 从虚拟地址中，首先我们从63-48位中获取我们的TTBR0_EL1(低地址映射)或者是TTBR1_EL1(高地址映射)来获得我们的L0页表。随后，从虚拟地址中分别取出不同位置的虚拟页号，用于从上一级页表指向的页表中找到对应的条目，判断其是表条目还是块条目。最后将获得的该条目内的物理页号与对应的页内偏移组合在一起，形成真正的物理地址。
 
@@ -1194,7 +1193,7 @@ __maybe_unused static void recycle_pgtable_entry(ptp_t *l0_ptp, ptp_t *l1_ptp,
 
 在aarch64架构中，AP字段一般为2bits。
 
-![img](3143301-20241115104620342-1016297086.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241115104620342-1016297086.png)
 
 00: 没有影响。
 01: 对于EL0(用户态)的访问受限，无论后面那个层次的查看权限是否允许。
@@ -1227,7 +1226,7 @@ __maybe_unused static void recycle_pgtable_entry(ptp_t *l0_ptp, ptp_t *l1_ptp,
 
 再次观察我们的ChCore启动过程。
 
-![img](3143301-20241115105615678-1343048981.jpg)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241115105615678-1343048981.jpg)
 
 观察我们的main函数。
 
@@ -1328,7 +1327,7 @@ __maybe_unused static void recycle_pgtable_entry(ptp_t *l0_ptp, ptp_t *l1_ptp,
 
 我们首先还是先关注一下我们的虚拟地址是怎样的一个结构体来进行维护的。这位于`kernel/include/mm/vmspace.h`中。
 
-![img](3143301-20241115112832968-1188905083.jpg)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241115112832968-1188905083.jpg)
 
 ```c
 /* This struct represents one virtual memory region inside on address space */
@@ -1476,8 +1475,8 @@ __maybe_unused struct vmregion *find_vmr_for_va(struct vmspace *vmspace,
 
 最终展示结果：
 
-![img](3143301-20241115115539970-1977804067.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241115115539970-1977804067.png)
 
-![img](3143301-20241115120129358-1853172572.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241115120129358-1853172572.png)
 
 实验2结束。

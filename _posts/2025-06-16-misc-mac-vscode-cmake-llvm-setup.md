@@ -4,7 +4,6 @@ date: 2025-06-16 14:00:08 +0800
 categories: ["misc"]
 math: true
 published: true
-media_subpath: /assets/img/posts/misc
 ---
 
 ## 仅供参考，请多谅解
@@ -13,17 +12,17 @@ media_subpath: /assets/img/posts/misc
 
 目前环境：
 
-![img](3143301-20250208213005806-2119076577.png)
+![img](/assets/img/posts/misc/3143301-20250208213005806-2119076577.png)
 
 ## 安装llvm@19
 
 首先安装好我们的llvm：`brew install llvm`
 
-![img](3143301-20250208212911115-675849389.png)
+![img](/assets/img/posts/misc/3143301-20250208212911115-675849389.png)
 
 笔者安装了llvm@19。请自行找好二进制文件的路径，这对我们很重要！
 
-![img](3143301-20250208213127332-526325009.png)
+![img](/assets/img/posts/misc/3143301-20250208213127332-526325009.png)
 
 brew安装后开箱可用（一般），笔者没有遇到很奇怪的问题。当然你有可能发现原先系统自带的clang会优先于你安装的clang响应，你可以强行设置一个软链接即可。(具有风险其实，不推荐)
 
@@ -36,11 +35,11 @@ brew安装后开箱可用（一般），笔者没有遇到很奇怪的问题。�
 
 卸载掉原先的C/C++ 拓展包（基于MSVC编译器的规则会与LLVM有冲突）。
 
-![img](3143301-20250208213800994-1352047456.png)
+![img](/assets/img/posts/misc/3143301-20250208213800994-1352047456.png)
 
 安装下面LLVM提供的一些集成插件：
 
-![img](3143301-20250208213824674-1632284399.png)
+![img](/assets/img/posts/misc/3143301-20250208213824674-1632284399.png)
 
 ## 创建文件夹进行配置
 
@@ -174,11 +173,11 @@ tasks.json
 
 现在我们还没有生成compile_commands.json,因此我们的headers.hpp会飘红。
 
-![img](3143301-20250208214755312-49698948.png)
+![img](/assets/img/posts/misc/3143301-20250208214755312-49698948.png)
 
 执行debug或者执行我们的脚本后，重启界面，我们的headers.hpp就不会再飘红了。clang具有自行显示推导出来的auto的类型的功能，也可以展开我们的向量。我们可以来看一看：
 
-![img](3143301-20250208215325325-1373843619.png)
+![img](/assets/img/posts/misc/3143301-20250208215325325-1373843619.png)
 
 ### 更新CommandLineTools后遇到问题
 
@@ -198,7 +197,7 @@ softwareupdate --install -a
 
 clang的sdk索引也要进行更新。先检查目前使用的sdk索引情况： 输入clang -v
 
-![img](3143301-20250215152740577-332004767.png)
+![img](/assets/img/posts/misc/3143301-20250215152740577-332004767.png)
 
 进入/opt/homebrew/etc/clang/arm64-apple-darwin24.cfg更新我们的sdk成/Library/Developer/CommandLineTools/SDKs/MacOSX15.sdk。
 

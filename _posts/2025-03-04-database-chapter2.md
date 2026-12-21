@@ -4,7 +4,6 @@ date: 2025-03-04 20:57:42 +0800
 categories: ["DataBase"]
 math: true
 published: true
-media_subpath: /assets/img/posts/database
 ---
 
 参考书目：《数据库系统概念》第7版，机械工程出版社
@@ -19,7 +18,7 @@ Reference: *Database System Concepts, 7th Edition*
 - 如下表所示，每一行记录了teacher的相关信息。每一列是该teacher信息的属性。
 - 标识行为最左列。
 
-![img](3143301-20250224210254943-1716688678.png)
+![img](/assets/img/posts/database/3143301-20250224210254943-1716688678.png)
 
 - 一行代表**一组值的联系**。每一行称为一个**元组(tuple)**。有n列则代表每一行为一个**n元元组**。
 - **关系**指代表，**元祖**指代行，**属性(attribute)**指代列。
@@ -34,7 +33,7 @@ Reference: *Database System Concepts, 7th Edition*
 - **关系模式(relation schema)**类似于类型定义。我们一般将表的名称既指代模式，又指代一个实例。
 - 我们对下表有一个模式：`instructor(id, name, dept_name, salary)`
 
-![img](3143301-20250224210254943-1716688678.png)
+![img](/assets/img/posts/database/3143301-20250224210254943-1716688678.png)
 
 ## 2.3 码
 
@@ -56,7 +55,7 @@ Reference: *Database System Concepts, 7th Edition*
 
 - 带有主码和外码约束的数据库模式使用**模式图(schema diagram)**标识。我们可以见到下图，<u>下划线</u>代表了我们的主码，箭头代表了引用关系。表的名字显示在最上层。
 
-![img](3143301-20250224214458410-1278082551.png)
+![img](/assets/img/posts/database/3143301-20250224214458410-1278082551.png)
 
 ## 2.5 关系查询语言
 

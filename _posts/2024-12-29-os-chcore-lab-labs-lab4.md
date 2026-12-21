@@ -4,7 +4,6 @@ date: 2024-12-29 12:53:33 +0800
 categories: ["OS", "Chcore-Lab-labs"]
 math: true
 published: true
-media_subpath: /assets/img/posts/os-chcore-lab-labs
 ---
 
 结合[IPADS OS Lab Manual](https://sjtu-ipads.github.io/OS-Course-Lab/Lab4/multicore.html#启动多核)一起阅读，风味更佳！
@@ -38,7 +37,7 @@ Ans: 源码位于：`Lab1/kernel/arch/aarch64/boot/raspi3/init/start.S`。
 
 `mpidr_el1`系统寄存器内存储着当前cpu的id。通过将其加载到通用寄存器中，判断其是否为cpuid:0。当其为0号cpu时（也就是选定的primary cpu），前往primary函数部分加载内核栈并进入启动流程。否则，进入到`wait_for_bss_clear`部分。等待primary cpu 完成初始化，清除全局变量后其他cpu再进行内核栈准备。最后，再等待smp(symmetric multi-processor，对称多处理器)发送允许启动的信号(secondary boot flag)后，再进入secondary_init_c部分，启动其他核心。
 
-![img](3143301-20241218185647814-2126720187.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241218185647814-2126720187.png)
 
 上图来自：[知乎，作者：Linux内核远航者](https://zhuanlan.zhihu.com/p/373963994)
 
@@ -79,13 +78,13 @@ wait_until_smp_enabled:
 
 注意到`start_kernel`在`init_c.c`中并没有定义，而是定义在`Lab1/kernel/arch/aarch64/boot/raspi3/include/boot.h`中。在这其中，我们找到了函数的声明，但是：
 
-![img](3143301-20241218202119025-646356205.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241218202119025-646356205.png)
 
 定义在head.S中，但是我们并没有对应的汇编语言文件，只有二进制obj文件，怎么办？不要慌，我们要学会逆向工程猜出这些汇编语言。这时候我们就应该用上反汇编工具`aarch64-linux-gnu-objdump`了。
 
 我们在根目录下执行：`aarch64-linux-gnu-objdump -D Lab1/kernel/arch/aarch64/head.S.dbg.obj > head.S`可以看到我们有如下的代码：
 
-![img](3143301-20241218202811423-778134881.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241218202811423-778134881.png)
 
 因此我们会在`start_kernel`内处理好基页表寄存器（用于后面配置页表），清除掉可能存在的tlb后，进入到我们的main函数中，随后进入到我们的`enable_smp_cores`函数中。(`Lab4/kernel/arch/aarch64/machine/smp.c`内有该函数定义)
 
@@ -124,7 +123,7 @@ end
 
 接下来我们的第一个问题就很好回答了。我们的`secondary_boot_flag`将会以**虚拟地址**的方式传递给其他核心。当其他核心接收到非零的flag时，进行启动。直到唤醒所有的核心。可以参考上面的流程图。
 
-![img](3143301-20241218205040582-1395625700.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241218205040582-1395625700.png)
 
 我们可以看见，利用虚拟地址，primary cpu将会一个一个循环地唤醒其他cpu。随后利用`flush_dcache_area`汇编函数将其传递给其他核心，以此来实现唤醒其他cpu的方式。我们可以通过：
 
@@ -132,9 +131,9 @@ end
 
 来查看该函数。
 
-![img](3143301-20241218205432641-1680149522.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241218205432641-1680149522.png)
 
-![img](3143301-20241218205657319-590568159.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241218205657319-590568159.png)
 
 我们可以看到Chcore使用缓存类型寄存器来告诉其他核心他们的boot_flag（通过映射）。
 
@@ -146,7 +145,7 @@ end
 
 首先我们关注需要进行初始化的`queue_meta`结构体。
 
-![img](3143301-20241219145026167-1629635561.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241219145026167-1629635561.png)
 
 因此我们需要初始化每一个cpu的queue_meta结构体，初始化队列链表头和lock，并且确认其队伍长度初始化为0.
 
@@ -161,7 +160,7 @@ int lock_init(struct lock *lock);
 在`kernel/include/arch/aarch64/plat/raspi3/machine.h`中可以找到对应的`PLAT_CPU_NUM`。因此我们有：
 
 > Ans:
-![img](3143301-20241219145457928-18855301.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241219145457928-18855301.png)
 
 ### 调度队列入队
 
@@ -180,7 +179,7 @@ struct thread {
 
 这样我们就可以做如下操作：
 
-![img](3143301-20241219151401070-579802123.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241219151401070-579802123.png)
 
 ### 调度队列出队
 
@@ -189,12 +188,12 @@ struct thread {
 我们先完成后面一部分。
 如法炮制，调用`list_del`函数就可以了。注意我们可以从线程的上下文中寻找对应的cpuid。我们有：
 
-![img](3143301-20241219151714193-425458587.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241219151714193-425458587.png)
 
 我们可以进行如下操作：
 
 > Ans2:
-![img](3143301-20241219151752828-1204568317.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241219151752828-1204568317.png)
 
 接着完成`find_runnable_thread`函数。
 
@@ -224,7 +223,7 @@ if (!(thread = find_runnable_thread(
 这样我们就有：
 
 > Ans 1:
-![img](3143301-20241219160119826-59800888.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241219160119826-59800888.png)
 
 相当于每次从链表中取出一个节点，转换成thread结构体，判断是否符合条件后返回。
 
@@ -249,12 +248,12 @@ struct sched_ops {
 这样我们需要调用的则为`cur_sched_ops -> sched()`函数。这样我们有：
 
 > Ans1:
-![img](3143301-20241219162345760-306097965.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241219162345760-306097965.png)
 
 接下来完善我们的`rr_sched()`函数。我们直接入队即可。
 
 > Ans2:
-![img](3143301-20241219165017288-1679724404.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241219165017288-1679724404.png)
 
 ### 抢占式调度
 
@@ -282,7 +281,7 @@ kdebug("timer init cntpct_el0 = %lu\n", cntp_freq);
 
 我们需要对`cntp_val`进行计算，这取决于cntp_freq和TICK_MS.我们首先先诉诸我们的体系结构资料：
 
-![img](3143301-20241219195614739-431901755.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241219195614739-431901755.png)
 
 可以发现我们的时钟频率是Hz，则我们需要将其转换成ms制单位,也就是除以1000，将其乘以`TICK_MS`得到真实的在两次中断中时钟信号的反转次数，也就是`system count`,最后如法炮制写入系统寄存器 `cntp_tval_el0`。
 这样我们有：
@@ -296,8 +295,8 @@ asm volatile ("msr cntp_tval_el0, %0"::"r" (cntp_tval));
 
 接下来我么需要计算`time_ctl`。这里我们还是需要诉诸体系结构。我们有：
 
-![img](3143301-20241219202850596-1783417610.png)
-![img](3143301-20241219202909611-1189328902.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241219202850596-1783417610.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241219202909611-1189328902.png)
 
 我们需要的是启用时钟并且不屏蔽时钟中断。因此将64位的`time_ctl`设置为1即可。最后写入系统寄存器`cntp_ctl_el0`。
 
@@ -309,7 +308,7 @@ asm volatile ("msr cntp_tval_el0, %0"::"r" (cntp_tval));
 ```
 
 > Ans:
-![img](3143301-20241219203443537-1142304193.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241219203443537-1142304193.png)
 
 ### 物理时钟中断和抢占
 
@@ -319,7 +318,7 @@ asm volatile ("msr cntp_tval_el0, %0"::"r" (cntp_tval));
 
 > 首先第一步需要在INT_SRC_TIMER1情况下调用`handle_timer_irq`。这样我们有：
 > Ans1:
-![img](3143301-20241219221346075-1652210460.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241219221346075-1652210460.png)
 
 接下来我们将完善`handle_timer_irq`。这个函数位于`kernel/irq/timer.c`内。
 
@@ -345,22 +344,22 @@ asm volatile ("msr cntp_tval_el0, %0"::"r" (cntp_tval));
 参考注释，我们不需要在`handle_timer_irq`内进行`sched()`操作。因此我们进行如下操作：
 
 > Ans2:
-![img](3143301-20241219212338161-194698000.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241219212338161-194698000.png)
 
 **注意！这里不需要在内部进行调用`sched`！**
 
 - 首先，中断来源于物理时钟。随后陷入`kernel/arch/aarch64/irq/irq_entry.S`中进行中断处理。我们可以看到在如下进入了`handle_irq`函数。
 
-![img](3143301-20241220094714908-545258785.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241220094714908-545258785.png)
 
 - 其次，将会进入到`kernel/arch/aarch64/irq/irq_entry.c`中执行`plat_handle_irq`函数。在这里面，有我们配置好的在中断号irq为`INT_SRC_TIMER1`（代表中断源为物理时钟）时调用`handle_timer_irq`并返回。如果`handle_timer_irq`内我们进行了调度，则会影响到下图157行的调度，导致线程错误。最终导致 `segment_fault`.
 
-![img](3143301-20241220095140631-1646850030.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241220095140631-1646850030.png)
 
 最后是在`kernel/sched/policy_rr.c`内refill budget后才入队。refill_budget就定义在该文件中。我们就有：
 
 > Ans3:
-![img](3143301-20241219212729747-1237127596.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241219212729747-1237127596.png)
 
 ## 进程间通信IPC
 
@@ -372,7 +371,7 @@ asm volatile ("msr cntp_tval_el0, %0"::"r" (cntp_tval));
 config的default_ipc_routine和register_cb_thread字段。于是我们有：
 
 > Ans1:
-![img](3143301-20241220102830236-1791143346.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241220102830236-1791143346.png)
 
 接下来我们需要完成函数`create_connection`.注意观察传入的参数。
 
@@ -386,7 +385,7 @@ static int create_connection(struct thread *client,
 因此我们根据注释配置四个字段。
 
 > Ans2:
-![img](3143301-20241220103246403-1399978764.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241220103246403-1399978764.png)
 
 接下来完成 `ipc_thread_migrate_to_server`.
 
@@ -409,12 +408,12 @@ handler_config->ipc_routine_stack =
 
 接下来我们需要了解`kernel/user-include/uapi/ipc.h`。
 
-![img](3143301-20241220105832441-2079562787.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241220105832441-2079562787.png)
 
 这样我们就可以分别填写四个参数。第一个为共享内存的起始地址。因此为`shm_addr`.第二个为共享内存的大小。因此我们可以填写`shm_size`.第三个为客户端发送的能力组号。因此我们填写`cap_num`。最后是通信中的`badge`号。这样我们就完成了这一部分。
 
 > Ans3:
-![img](3143301-20241220112652838-1743712321.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241220112652838-1743712321.png)
 
 接下来完成`sys_register_client`函数。
 
@@ -425,7 +424,7 @@ cap_t sys_register_client(cap_t server_cap, unsigned long shm_config_ptr);
 前两行设置线程栈和ip与上面相同。接下来我们需要去观察在`user/chcore-libc/musl-libc/src/chcore-port/ipc.c`定义的函数.这里主要是设置好服务配置(server_config)中已经填写好的服务端入口。因此应该填写`server_config -> declared_ipc_routine_entry`。
 
 > Ans4:
-![img](3143301-20241220114646938-1452918070.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241220114646938-1452918070.png)
 
 接下来我们完成`sys_ipc_register_cb_return`部分。
 
@@ -438,12 +437,12 @@ int sys_ipc_register_cb_return(cap_t server_handler_thread_cap,
 填写一行即可。
 
 > Ans5:
-![img](3143301-20241220114730313-245694735.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241220114730313-245694735.png)
 
 ## 一時的な終了
 
 到这里就暂时告一段落了，成功的结果你将看到如下所示：
 
-![img](3143301-20241220115252389-2026546875.png)
-![img](3143301-20241220115304946-1472357666.png)
-![img](3143301-20241220115629147-164330267.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241220115252389-2026546875.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241220115304946-1472357666.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241220115629147-164330267.png)

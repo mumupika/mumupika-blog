@@ -4,7 +4,6 @@ date: 2026-09-19 20:27:57 +0800
 categories: ["misc"]
 math: true
 published: true
-media_subpath: /assets/img/posts/misc
 ---
 
 起因是刷Leetcode的时候发现了一道题目：[1329. 将矩阵按对角线排序](https://leetcode.cn/problems/sort-the-matrix-diagonally/description/)。正常的做法是很自然地开一个辅助 `vector`：
@@ -691,7 +690,7 @@ private:
 
 最后我们给出一个 [Benchmark](https://godbolt.org/z/6jqa5r81n)。结果如下：
 
-![img](3143301-20260919200352687-122817025.png)
+![img](/assets/img/posts/misc/3143301-20260919200352687-122817025.png)
 
 原地Iteration的结果并没有比开辟一个临时数组的结果要好。我们尝试用 valgrind 来看模拟缓存行，看一下原因。
 

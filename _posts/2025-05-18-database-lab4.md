@@ -4,7 +4,6 @@ date: 2025-05-18 16:39:57 +0800
 categories: ["DataBase"]
 math: true
 published: true
-media_subpath: /assets/img/posts/database
 ---
 
 本次实验感觉挺难的，主要是需要了解的部分很多，理论又非常抽象，高度凝练的抽象与工程上的细节形成特别强烈的对比，很容易在工程的细节中迷失。这份记录希望能够帮助我理清楚相关的思路，虽然我到现在也还没有完全理解在执行过程中，miniob究竟做了什么。
@@ -21,11 +20,11 @@ select * from join_table_1 inner join join_table_2 on join_table_1.id=join_table
 
 首先，对于SQL语句，经过Parse部分后，我们需要对算子和表达式进行Logical Plan，在将我们的算子进行逻辑计划后，优化形成控制流，最后转换成实际的物理执行计划。在写入结果时，数据从树的底部开始向上流动，根据物理算子进行操作，最后在树的根部获得结果。
 
-![img](3143301-20250517204544158-1826202939.png)
+![img](/assets/img/posts/database/3143301-20250517204544158-1826202939.png)
 
 这里，MiniOB采用的是火山模型。并不会实际地存储中间运算的结果，而是将中间运算结果层层往上传递直到树根。
 
-![img](3143301-20250517205142130-1229065879.png)
+![img](/assets/img/posts/database/3143301-20250517205142130-1229065879.png)
 
 接下来首先关注Logical plan。
 
@@ -33,46 +32,46 @@ select * from join_table_1 inner join join_table_2 on join_table_1.id=join_table
 
 执行完语法分析后，sql将形成一个个sql_node，为后面的logical plan做好准备工作。在`src/observer/net/sql_task_handler.cpp`中，我们将在`rc = optimize_stage_.handle_request(sql_event);`中进入到逻辑树生成部分。
 
-![img](3143301-20250517205521519-251403278.png)
+![img](/assets/img/posts/database/3143301-20250517205521519-251403278.png)
 
 生成部分仍然是自上而下递归进行的。首先生成的逻辑操作，位于树根的就是我们的**SELECT**操作。因此我们将进入到select中继续向下生成逻辑树。
 
 在进入到了select重载的Logical Plan中，我们将会检查有多少个Table节点。如果发现了多个Table节点，则意味着我们需要进行**JOIN**操作，因此生成join逻辑运算节点，将两个图节点加载到join的左右子节点下方。
 
-![img](3143301-20250517210203492-189215665.png)
+![img](/assets/img/posts/database/3143301-20250517210203492-189215665.png)
 
 随后判断是否具有谓词条件**ON**。如果有则设置。这在上图中的if中也可以看见。
 
 随后select将判断是否还有剩余谓词和子查询。这里我们均没有出现，我们也将跳过。这样我们就生成了一个简单的逻辑谓词树。
 
-![img](3143301-20250517210714103-1463193398.jpg)
+![img](/assets/img/posts/database/3143301-20250517210714103-1463193398.jpg)
 
 #### Physical Plan
 
 在经过优化后，我们将进入到物理计划生成部分。在这一部分中，如果我们已经部署了PAX存储结构和向量化处理方式，就可以采用向量化执行。但是这对于作业来说过于复杂，因此我们还是通过row存模式，一个一个tuple进行解决。这里我们将生成实际执行的算子。我们将依次进入 **PROJECTION** -> **JOIN** -> **TABLE_GET** 创建计划。
 
-![img](3143301-20250517211158564-1650270812.png)
-![img](3143301-20250517211205392-318227060.png)
-![img](3143301-20250517211211092-215674702.png)
+![img](/assets/img/posts/database/3143301-20250517211158564-1650270812.png)
+![img](/assets/img/posts/database/3143301-20250517211205392-318227060.png)
+![img](/assets/img/posts/database/3143301-20250517211211092-215674702.png)
 
 在每个计划中，我们将获得子节点。并递归式地创建计划，直到树的叶子节点。需要特别注意的是JOIN中的谓词和SQL语句中的谓词有着区别。一个是**连接条件**，一个是最终的**筛选条件**。因此我们文件中的`predicate_*_.cpp/h`不对**JOIN**语句产生作用，而是对SELECT产生作用。
 
 这样我们形成的物理算子树：
 
-![img](3143301-20250517212301529-800067638.jpg)
+![img](/assets/img/posts/database/3143301-20250517212301529-800067638.jpg)
 
 #### 自下而上数据的流动
 
 我们在写入结果时才真正开始执行操作，如下图所示。
 
-![img](3143301-20250517211756847-1598405940.png)
+![img](/assets/img/posts/database/3143301-20250517211756847-1598405940.png)
 
 首先，我们需要自上而下打开算子。忽略掉网络通信算子，第一个打开的是projection算子，其次是nestedLoopJoin算子。
 
 回想一下我们的物理算子，我们的物理算子有**RESULT** -> **PROJECT** -> **NLJoin** -> **TABLE_GET**。
 
-![img](3143301-20250517230128328-1052337795.png)
-![img](3143301-20250517230230547-722140465.png)
+![img](/assets/img/posts/database/3143301-20250517230128328-1052337795.png)
+![img](/assets/img/posts/database/3143301-20250517230230547-722140465.png)
 
 这样，我们在NLJ算子中就需要：
 
@@ -118,7 +117,7 @@ private:
 
 首先我们需要思考双循环。我们有基础算法的伪代码如下：
 
-![img](3143301-20250517233030908-1621229291.png)
+![img](/assets/img/posts/database/3143301-20250517233030908-1621229291.png)
 
 - 整理我们的思路。
 - 首先判断有没有获得left_tuple，也就是开始进入循环。进入到左节点的next获取一个tuple。
@@ -230,11 +229,11 @@ RC NestedLoopJoinPhysicalOperator::right_next() {
 
 我们的predicates_是联结表达式，在`expression.h`中有这样的定义：
 
-![img](3143301-20250518140747497-881138931.png)
+![img](/assets/img/posts/database/3143301-20250518140747497-881138931.png)
 
 MINIOB里的表达式有哪些类型？
 
-![img](3143301-20250518141940199-274737665.png)
+![img](/assets/img/posts/database/3143301-20250518141940199-274737665.png)
 
 这样子表达式就应该是比较表达式。我们需要从连结表达式中获得子表达式，子表达式为比较表达式。比较表达式比较长，这里就通过代码块的形式展示。
 
@@ -305,7 +304,7 @@ bool NestedLoopJoinPhysicalOperator::find_position(TupleSchema *schemas,
     int &index)
 ```
 
-![img](3143301-20250518145946597-46753437.png)
+![img](/assets/img/posts/database/3143301-20250518145946597-46753437.png)
 
 同样，我们也有可能会出现一个~~不正常脑回路~~意外的查询，交换了左右表。例如：
 
@@ -418,16 +417,16 @@ bool NestedLoopJoinPhysicalOperator::filter() {
 
 我们首先看一下我们的`explain`，了解一下过程。
 
-![img](3143301-20250518152820434-801330692.png)
+![img](/assets/img/posts/database/3143301-20250518152820434-801330692.png)
 
 同样地，首先我们需要进入到logical plan中。在这里，我们的relation只有一个，因此不会出现join算子。接下来，我们需要进入到group by逻辑算子中生成logical plan。
 
 在group by的逻辑生成过程中，我们将会解析**group by对象**，**having 子句**，**聚合表达式**，以及**子查询**。随后将他们检查并进行绑定。
 
-![img](3143301-20250518153557138-272554937.png)
+![img](/assets/img/posts/database/3143301-20250518153557138-272554937.png)
 
 在hash_group_by中，我们的执行步骤如同手册上所说：
-![img](3143301-20250518162542567-1333420792.png)
+![img](/assets/img/posts/database/3143301-20250518162542567-1333420792.png)
 这样我们需要补充的部分就是：1. 获取group by后得到的复合tuple。2. 根据having子句进行筛选。（我们可以启用被注释掉的filter函数）。这样我们就有：
 
 ```c++

@@ -4,7 +4,6 @@ date: 2025-03-07 14:10:38 +0800
 categories: ["DataBase"]
 math: true
 published: true
-media_subpath: /assets/img/posts/database
 ---
 
 参考书目：《数据库系统概念》第7版，机械工程出版社
@@ -28,11 +27,11 @@ Reference: *Database System Concepts, 7th Edition*
 
 - 定义关系的集合和信息。
 
-![img](3143301-20250228131445218-1515734243.png)
+![img](/assets/img/posts/database/3143301-20250228131445218-1515734243.png)
 
 ### 3.2.1 基本类型
 
-![img](3143301-20250228131554558-108022544.png)
+![img](/assets/img/posts/database/3143301-20250228131554558-108022544.png)
 
 - 每一种类型都具有一个null(空)的特殊值，代表一个缺失的值。可能不存在或不知道。
 - 字符串**char**长度小于定义长度时，一般会追加空格。但是**varchar**则不会，因为这是可变的。在比较**char**时，会自动利用空格补齐长度后比较。
@@ -86,20 +85,20 @@ create table r
 
 执行`mysql --version`检查我们的版本。
 
-![img](3143301-20250301104812520-1754582147.png)
+![img](/assets/img/posts/database/3143301-20250301104812520-1754582147.png)
 
 登陆sql: `sudo mysql -u root -p`,没有设置密码前直接回车就可以登陆。
 
-![img](3143301-20250301104927250-561232804.png)
+![img](/assets/img/posts/database/3143301-20250301104927250-561232804.png)
 
 查看我们已经存在的数据库（不是关系！）
 `show databases;`**注意分号**。
 
-![img](3143301-20250301105025414-1502310231.png)
+![img](/assets/img/posts/database/3143301-20250301105025414-1502310231.png)
 
 创建我们的实验性数据库`create database experiment;`
 
-![img](3143301-20250301105205308-1507850045.png)
+![img](/assets/img/posts/database/3143301-20250301105205308-1507850045.png)
 
 可以发现多了一个数据库。我们通过`use experiment`来使用它。
 
@@ -107,9 +106,9 @@ create table r
 
 根据上文我们的department表格，我们可以进行如下操作：
 
-![img](3143301-20250301105636987-967834009.png)
+![img](/assets/img/posts/database/3143301-20250301105636987-967834009.png)
 
-![img](3143301-20250301110656581-1764801838.png)
+![img](/assets/img/posts/database/3143301-20250301110656581-1764801838.png)
 
 ## 3.3 SQL查询的基本结构
 
@@ -187,7 +186,7 @@ where P;
 
 - 子句写出的顺序是**select**,**from**,**where**，但是进行的运算应该是**from**，**where**，**select**。
 
-![img](3143301-20250301145351763-2026542677.png)
+![img](/assets/img/posts/database/3143301-20250301145351763-2026542677.png)
 
 - 形成笛卡尔积，相当于（不严格地）将各个表中没有相互关联的属性拼在一起，形成新的表，并从该表中筛选出符合条件的元组。
 
@@ -582,4 +581,4 @@ set salary = case
 end
 ```
 
-![img](3143301-20250306162829690-730300520.png)
+![img](/assets/img/posts/database/3143301-20250306162829690-730300520.png)

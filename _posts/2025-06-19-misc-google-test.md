@@ -4,7 +4,6 @@ date: 2025-06-19 18:29:41 +0800
 categories: ["misc"]
 math: true
 published: true
-media_subpath: /assets/img/posts/misc
 ---
 
 这里学习一下相关googleTest的功能。
@@ -132,7 +131,7 @@ gtest_discover_tests(main)
 我们可以通过 `<<` 来输出错误时我们的报错信息。例如：
 `EXPECT_EQ(7 * 5, 42) << "The calculation result should be 42!\n";`是非致命性报错，因此会继续往下执行到达程序结束。
 
-![img](3143301-20250619144407376-1039970833.png)
+![img](/assets/img/posts/misc/3143301-20250619144407376-1039970833.png)
 
 任何的可以通过ostream输出的方式都可以通过断言输出。
 
@@ -175,7 +174,7 @@ TEST(MyTest, TestFactorialNormal) {
 }
 ```
 
-![img](3143301-20250619145836696-1263756498.png)
+![img](/assets/img/posts/misc/3143301-20250619145836696-1263756498.png)
 
 ### Test Fixtures：多测试中采用相同数据配置
 

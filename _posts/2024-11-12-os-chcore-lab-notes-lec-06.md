@@ -4,7 +4,6 @@ date: 2024-11-12 13:53:05 +0800
 categories: ["OS", "Chcore-Lab-Notes"]
 math: true
 published: true
-media_subpath: /assets/img/posts/os-chcore-lab-notes
 ---
 
 ## Contents
@@ -13,7 +12,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 
 #### 1.从上电到等待输入
 
-![a](upload_a9056936cde57548ea70a61a7024186f.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_a9056936cde57548ea70a61a7024186f.png)
 
 #### 2. 计算机上电到内核启动
 
@@ -55,7 +54,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 CPU从预定义的RAM地址读取第一行代码，由硬件厂商决定
 树莓派：32位为0x8000，64位为0x80000
 
-![a](upload_9126733d83dc2486f4ce89cd5656c0ed.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_9126733d83dc2486f4ce89cd5656c0ed.png)
 
 #### 6. ARMv8架构下内核启动的3个主要任务
 
@@ -89,39 +88,39 @@ CPU从预定义的RAM地址读取第一行代码，由硬件厂商决定
 
 6. 处理器-2 ACK，内存释放总线
 
-![a](upload_28261935ce3d4e7533f530b844f232d8.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_28261935ce3d4e7533f530b844f232d8.png)
 
-![a](upload_f6b8a9b14c2ea79babce52378c8896f2.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_f6b8a9b14c2ea79babce52378c8896f2.png)
 
 ### 3. Chcore启动
 
-![a](upload_037c7204c51bddbf9e02b7357c9afcc1.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_037c7204c51bddbf9e02b7357c9afcc1.png)
 
-![a](upload_29dc122e24cd7d3b06c5c095172c2491.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_29dc122e24cd7d3b06c5c095172c2491.png)
 
-![a](upload_0770f4bab05fe178f680eb30e8c0b0ca.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_0770f4bab05fe178f680eb30e8c0b0ca.png)
 
-![a](upload_3ae661a47879f3671db7d2048e9fa5d1.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_3ae661a47879f3671db7d2048e9fa5d1.png)
 
-![a](upload_1994a744df81191c9a5e4c53bd948f16.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_1994a744df81191c9a5e4c53bd948f16.png)
 
-![a](upload_62bdf041792e635231cd83b9a6dbfb26.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_62bdf041792e635231cd83b9a6dbfb26.png)
 
-![a](upload_dc303f330597a494e3ffb346dcf2caee.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_dc303f330597a494e3ffb346dcf2caee.png)
 
-![a](upload_8f7f0e1c7100ad9ba871d3a32b25bedf.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_8f7f0e1c7100ad9ba871d3a32b25bedf.png)
 
 ### 4. 页表初始化
 
-![a](upload_eda7af77ced96ed52baddec31b56787c.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_eda7af77ced96ed52baddec31b56787c.png)
 
-![a](upload_c16f29518fb23af4389c825d0575ae55.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_c16f29518fb23af4389c825d0575ae55.png)
 
-![a](upload_52bac688d3ebf097f5bfc6277df4d5a1.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_52bac688d3ebf097f5bfc6277df4d5a1.png)
 
 #### 开启页表前后
 
-![a](upload_edfba887e9c0e47575c75146cf8f9c98.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_edfba887e9c0e47575c75146cf8f9c98.png)
 
 执行267行，为何能顺利执行？
 
@@ -129,7 +128,7 @@ CPU从预定义的RAM地址读取第一行代码，由硬件厂商决定
 - 虚拟地址和物理地址完全相同
 - 回想下页表中的映射（TTBR1）
 
-![a](upload_ef38bee9d74b7d6248ec1e852f7dc08d.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_ef38bee9d74b7d6248ec1e852f7dc08d.png)
 
 start_kernel位于高地址段：
 
@@ -140,17 +139,17 @@ start_kernel位于高地址段：
 
 ### 5 异常向量表初始化
 
-![a](upload_0424a161c8df12eb7bcadf98da68fd30.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_0424a161c8df12eb7bcadf98da68fd30.png)
 
-![a](upload_5259012b77c406a4707fa9b30d0552fb.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_5259012b77c406a4707fa9b30d0552fb.png)
 
-![a](upload_26a15fd2d2d46668c32fd84b159ab426.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_26a15fd2d2d46668c32fd84b159ab426.png)
 
-![a](upload_6493dc84616e7b2f61e6d439c771fa0c.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_6493dc84616e7b2f61e6d439c771fa0c.png)
 
-![a](upload_f46f96814730268a0747fe485222e9bc.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_f46f96814730268a0747fe485222e9bc.png)
 
-![a](upload_c114fae93795bb1fded4d5f6cc5b9ec9.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_c114fae93795bb1fded4d5f6cc5b9ec9.png)
 
 ### 6 小结
 

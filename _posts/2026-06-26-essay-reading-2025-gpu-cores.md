@@ -4,7 +4,6 @@ date: 2026-06-26 03:31:03 +0800
 categories: ["Essay-Reading", "2025"]
 math: true
 published: true
-media_subpath: /assets/img/posts/essay-reading-2025
 ---
 
 现代GPU核心的分解与建模
@@ -45,7 +44,7 @@ media_subpath: /assets/img/posts/essay-reading-2025
 
 ## 传统GPGPU的微架构——从GPGPU-Sim模拟器出发
 
-![img](3143301-20260521201643829-797056490.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20260521201643829-797056490.png)
 
 通过GPGPU-Sim等主流仿真器加入的基于Volta架构的子核，我们可以看到如上的架构图表，模拟了这样的架构。
 

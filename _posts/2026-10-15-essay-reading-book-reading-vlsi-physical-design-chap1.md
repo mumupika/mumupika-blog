@@ -4,7 +4,6 @@ date: 2026-10-15 19:22:07 +0800
 categories: ["Essay-Reading", "Book-Reading-VLSI-Physical-Design"]
 math: true
 published: true
-media_subpath: /assets/img/posts/essay-reading-book-reading-vlsi-physical-design
 ---
 
 VLSI Physical Design 主要介绍
@@ -41,7 +40,7 @@ VLSI Physical Design 主要介绍
 
 ## VLSI 设计流程
 
-![img](3143301-20261015172147574-731297546.png)
+![img](/assets/img/posts/essay-reading-book-reading-vlsi-physical-design/3143301-20261015172147574-731297546.png)
 
 ### 系统级规范
 

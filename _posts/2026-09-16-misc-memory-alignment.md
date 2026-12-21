@@ -4,7 +4,6 @@ date: 2026-09-16 19:17:55 +0800
 categories: ["misc"]
 math: true
 published: true
-media_subpath: /assets/img/posts/misc
 ---
 
 和DeepSeek网页端对话：[对话链接](https://chat.deepseek.com/share/zh41iaz1qqhxaougxg)，发现她错的很厉害。为了不让自己出错，我们也需要来梳理一下：在 C 中的 `struct`，内存对齐，标准是怎样的。
@@ -168,9 +167,9 @@ struct A {
 - 对于 e：e 是一个结构体，其中要求的对齐是 int (4 byte)。ABI 要求成员被分配到具有相应对齐方式的最小可用偏移量。因此 e 需要从 64 bit 开始。所以 d 将占用 32 ~ 39 bit, 40 ~ 63 bit 将被随机填充。随后 e 将占用 64 ~ 95 bits.
 - 这样，我们的 `sizeof(struct A)` 在 x86/64 上的执行结果是 12，**不是20，也不是16**。
 
-![img](3143301-20260916191654202-2031381565.png)
+![img](/assets/img/posts/misc/3143301-20260916191654202-2031381565.png)
 
-![img](3143301-20260916191700959-1974271976.png)
+![img](/assets/img/posts/misc/3143301-20260916191700959-1974271976.png)
 
 中间的例子很简单：C标准规定了结构体的大小一般会**忽略变长数组成员**。因此为 `sizeof(int) * 4 = 16`。
 

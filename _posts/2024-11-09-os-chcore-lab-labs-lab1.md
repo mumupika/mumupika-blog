@@ -4,7 +4,6 @@ date: 2024-11-09 00:10:53 +0800
 categories: ["OS", "Chcore-Lab-labs"]
 math: true
 published: true
-media_subpath: /assets/img/posts/os-chcore-lab-labs
 ---
 
 (参考来源：上海交通大学并行与分布式系统研究所+操作系统实验)
@@ -13,19 +12,19 @@ media_subpath: /assets/img/posts/os-chcore-lab-labs
 ### 1. Prerequisite
 国内大部分的镜像都坏掉了，我们只能自己部署一个加速的镜像。
 1. 首先fork这个项目，记得给一颗星：[第三方docker加速](https://github.com/cmliu/CF-Workers-docker.io?tab=readme-ov-file#%E7%AC%AC%E4%B8%89%E6%96%B9-dockerhub-%E9%95%9C%E5%83%8F%E6%9C%8D%E5%8A%A1)
-![](upload_5247f9e352dce336b467dc20a432072d.png)
+![](/assets/img/posts/os-chcore-lab-labs/upload_5247f9e352dce336b467dc20a432072d.png)
 
 2. 然后前往cloudflare官网：workers & pages > overview > Pages > Connect to Git
-![](upload_276cf2547c60769d6e32c9e158deb802.png)
-![](upload_19bb57f1c85aac9c715d09657b04f0e5.png)
+![](/assets/img/posts/os-chcore-lab-labs/upload_276cf2547c60769d6e32c9e158deb802.png)
+![](/assets/img/posts/os-chcore-lab-labs/upload_19bb57f1c85aac9c715d09657b04f0e5.png)
 点击save and deploy即可。
 
 成功后可以看到以下界面：
-![](upload_72960a638374a0026211813d8bff01d5.png)
+![](/assets/img/posts/os-chcore-lab-labs/upload_72960a638374a0026211813d8bff01d5.png)
 
 我们的开发是在ubuntu 22.04.2 LTS上进行，架构为aarch64. 采用snap安装docker。直接在application中搜索docker即可安装。注意赋予其全部的权限。(不是为什么要snap啊)
 
-![](upload_4659a4e07088d527a60c85b4dd771169.png)
+![](/assets/img/posts/os-chcore-lab-labs/upload_4659a4e07088d527a60c85b4dd771169.png)
 
 接下来进行换源。需要进行如下操作：
 
@@ -65,19 +64,19 @@ make qemu
 ```
 进行拉取镜像和编译工作。
 
-![](upload_dc22b981c0b9a7567c2e3620a5afe9d5.png)
+![](/assets/img/posts/os-chcore-lab-labs/upload_dc22b981c0b9a7567c2e3620a5afe9d5.png)
 
-![](upload_045aefe9777494842e15baedb861715a.png)
+![](/assets/img/posts/os-chcore-lab-labs/upload_045aefe9777494842e15baedb861715a.png)
 
 接下来通过make qemu查看是否可以运行。
 
-![](upload_3b240d21c3d839316631eb6f029edead.png)
+![](/assets/img/posts/os-chcore-lab-labs/upload_3b240d21c3d839316631eb6f029edead.png)
 
 OK. 我们就完成了这份基础的环境搭建。
 
 和先前一样，我们在一个终端`make qemu-gdb`,在另一个终端`make gdb`。
 
-![](upload_1ad4559bb1c0eb19bb0a55065e973759.png)
+![](/assets/img/posts/os-chcore-lab-labs/upload_1ad4559bb1c0eb19bb0a55065e973759.png)
 
 ### 2. 启动0号核
 
@@ -95,12 +94,12 @@ cbz	x8, primary
 ```
 `mrs` 读入mpidr_el1系统级寄存器的状态。mpidr_el1是一个64位寄存器，其结构如下：
 
-![](upload_58234db56aa9a9c7c0e05efe3d8073ee.png)
-![](upload_6a4d0479ce75accb1e20fbcc2cb209d7.png)
+![](/assets/img/posts/os-chcore-lab-labs/upload_58234db56aa9a9c7c0e05efe3d8073ee.png)
+![](/assets/img/posts/os-chcore-lab-labs/upload_6a4d0479ce75accb1e20fbcc2cb209d7.png)
 
 我们可以获得在x8中的值，这里表示采用CPUID=0，单线程核。
 
-![](upload_700848a161da1b1d383bf4f7ee2863a8.png)
+![](/assets/img/posts/os-chcore-lab-labs/upload_700848a161da1b1d383bf4f7ee2863a8.png)
 
 在MPIDR_EL1中，亲和力（Affinity）具有{Aff0,Aff1,Aff2,Aff3}四个等级，并且0等级的重要度最高。因此判断是否为单核启动，只需要取其低8位的数字，即将x8与0xFF进行AND操作后，当值为0时，进入`primary`函数中，进行初始化操作。
 
@@ -151,12 +150,12 @@ mrs x9, CURRENTEL
 ```
 即可。
 
-![](upload_b2b65a3b3d03adf16d6c239604d898d7.png)
+![](/assets/img/posts/os-chcore-lab-labs/upload_b2b65a3b3d03adf16d6c239604d898d7.png)
 
 可以看到我们的异常级分别通过EL0->0 EL1->4 EL2->8 EL3->12表示。我们目前位于异常级3.
 有关currentEL：仅有两个bit用于标识异常级，也就是EL。分别为0，1，2，3.
 （为什么64个bit只用了两个。。。）
-![](upload_8bd236bb488bce7e00fae098019c0d06.png)
+![](/assets/img/posts/os-chcore-lab-labs/upload_8bd236bb488bce7e00fae098019c0d06.png)
 
 
 > 练习题 3：在 `arm64_elX_to_el1` 函数的 `LAB 1 TODO 2` 处填写大约 4 行汇编代码，设置从 EL3 跳转到 EL1 所需的 `elr_el3` 和 `spsr_el3` 寄存器值。
@@ -205,7 +204,7 @@ msr spsr_el3, x9
 
 
 添加代码并且rebuild以后，我们成功返回了`_start`。
-![](upload_c7bb5915e98fe22428b0b7affd481f7d.png)
+![](/assets/img/posts/os-chcore-lab-labs/upload_c7bb5915e98fe22428b0b7affd481f7d.png)
 
 ### 4. 跳转到C语言代码
 
@@ -274,7 +273,7 @@ void uart_send_string(char *str)
 }
 ```
 我们可以看到
-![](upload_b37fef902c739b5dfc54b2ff28a912bc.png)
+![](/assets/img/posts/os-chcore-lab-labs/upload_b37fef902c739b5dfc54b2ff28a912bc.png)
 成功输出了字符串。
 
 ### 6. 启用 MMU
@@ -312,10 +311,10 @@ msr     sctlr_el1, x8
 ```
 进行需要的操作时bic或orr，接下来我们再了解两个函数。
 1. `bic`
-![](upload_6b0964459e4c102dfefb9ebd6e29e255.png)
+![](/assets/img/posts/os-chcore-lab-labs/upload_6b0964459e4c102dfefb9ebd6e29e255.png)
 
 2. `orr`
-![](upload_e3f3cd0a9d6517fda975d48763cc4e2c.png)
+![](/assets/img/posts/os-chcore-lab-labs/upload_e3f3cd0a9d6517fda975d48763cc4e2c.png)
 
 可以看到bic用于清零，也就是禁用某些字段。而orr用于启用字段。因此我们需要启用mmu，则需要
 ```armasm=
@@ -327,7 +326,7 @@ orr	x8, x8, #SCTLR_EL1_M
 此时我们没有设置异常向量表（`vbar_el1` 寄存器的值是0），因此执行流会来到 `0x200` 地址，此处的代码为非法指令，会再次触发异常并跳转到 `0x200` 地址。
 使用 GDB 调试，在 GDB 中输入 `continue` 后，待内核输出停止后，按 Ctrl-C，可以观察到内核在 `0x200` 处无限循环。
 
-![](upload_17cdd36509f374e5a313c1418e9e17cd.png)
+![](/assets/img/posts/os-chcore-lab-labs/upload_17cdd36509f374e5a313c1418e9e17cd.png)
 
 如图所示。
 
@@ -344,7 +343,7 @@ orr	x8, x8, #SCTLR_EL1_M
 了解了如何决定使用 `ttbr0_el1` 还是 `ttbr1_el1` 指向的页表，再来看地址翻译过程如何进行。通常我们会将系统配置为使用 4KB 翻译粒度、4 级页表（L0 到 L3），同时在 L1 和 L2 页表中分别允许映射 2MB 和 1GB 大页（或称为块）[^huge-page]，因此地址翻译的过程如下图所示：
 [^huge-page]: 操作系统：原理与实现
 
-![](upload_ec9fd976c97f091de2930ec352d0a7d7.png)
+![](/assets/img/posts/os-chcore-lab-labs/upload_ec9fd976c97f091de2930ec352d0a7d7.png)
 
 其中，当映射为 1GB 块或 2MB 块时，图中 L2、L3 索引或 L3 索引的位置和低 12 位共同组成块内偏移。
 
@@ -352,11 +351,11 @@ orr	x8, x8, #SCTLR_EL1_M
 
 **L0、L1、L2 页表描述符**
 
-![](upload_7c3978f12bdcc32cbf6d74ec12c1bcaa.png)
+![](/assets/img/posts/os-chcore-lab-labs/upload_7c3978f12bdcc32cbf6d74ec12c1bcaa.png)
 
 **L3 页表描述符**
 
-![](upload_2f1c970d0e367d7febe74588d1ad5877.png)
+![](/assets/img/posts/os-chcore-lab-labs/upload_2f1c970d0e367d7febe74588d1ad5877.png)
 
 [^descriptor]: Arm Architecture Reference Manual, D5.3
 
@@ -532,7 +531,7 @@ void init_kernel_pt(void)
 
 配置完成，`make build`之后进行`make qemu`我们就可以得到以下界面：
 
-![](upload_f835621d6f25afdf58ca670706303e8a.png)
+![](/assets/img/posts/os-chcore-lab-labs/upload_f835621d6f25afdf58ca670706303e8a.png)
 
 成功启动。
 
@@ -547,12 +546,12 @@ void init_kernel_pt(void)
 5. 配置启动页表`init_kernel_pt`并启动MMU`el1_mmu_active`.
 
 我们看到我们在配置启动页表后就需要进入到启用MMU阶段。这样我们就需要观察一下，当缺少了低地址配置后会出现什么情况。
-![](upload_ac39d01c1d1b3533d943a4a7c77e6ac9.png)
+![](/assets/img/posts/os-chcore-lab-labs/upload_ac39d01c1d1b3533d943a4a7c77e6ac9.png)
 
 可以发现，我们在0x8815c和0x88160处需要将ttbr0_el1进行配置，也就是低地址页表基址寄存器。此时启用的mmu在进行页表配置时会出现segmentation fault,即寻址错误。这是因为，目前运行的函数运行在低地址空间，在返回时，需要获得返回的虚拟地址的翻译。未配置低地址空间会导致对`el1_mmu_active`函数保存的返回出现错误。
 
 **错误的情况**
-![](upload_6a70591e992f99a384a87b99ffb12f39.png)
+![](/assets/img/posts/os-chcore-lab-labs/upload_6a70591e992f99a384a87b99ffb12f39.png)
 
 
 完成 `init_kernel_pt` 函数后，ChCore 内核便可以在 `el1_mmu_activate` 中将 `boot_ttbr1_l0` 等物理地址写入实际寄存器(如 `ttbr1_el1` )，随后启用 MMU 后继续执行，并通过 `start_kernel` 跳转到高地址，进而跳转到内核的 `main` 函数（位于 `kernel/arch/aarch64/main.c`, 尚未发布，以 binary 提供）。
@@ -563,11 +562,11 @@ void init_kernel_pt(void)
 
 为了保证多个核的运行，在操作系统执行过程中需要加载好时钟，调度器（调度策略），以及多线程锁的相关程序。这些程序都位于低地址中，而内核需要在高地址以内核态el1运行。因此我们需要先初始化0号核（其中一个内核），建立好其他策略程序所在的物理内存到高地址内存的映射，在确认相关策略和程序加载完毕后，才能逐个启动新的内核，防止操作系统的内核混乱。
 
-![](upload_8c98cddadcf79f4a35fb1097a1d142be.png)
+![](/assets/img/posts/os-chcore-lab-labs/upload_8c98cddadcf79f4a35fb1097a1d142be.png)
 
 ### make grade!!!
 
-![](upload_edf353578fe53136c5c7cd2d73ab8678.png)
+![](/assets/img/posts/os-chcore-lab-labs/upload_edf353578fe53136c5c7cd2d73ab8678.png)
 
 
 :satisfied:

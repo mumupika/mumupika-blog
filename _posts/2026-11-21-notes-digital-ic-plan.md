@@ -4,7 +4,6 @@ date: 2026-11-21 09:59:35 +0800
 categories: ["Notes", "Digital-IC"]
 math: true
 published: true
-media_subpath: /assets/img/posts/notes-digital-ic
 ---
 
 > 配套材料：教材 PDF + [官网讲义](https://pages.hmc.edu/harris/cmosvlsi/4e/lect/index.html) + [四个 Cadence Lab](https://pages.hmc.edu/harris/cmosvlsi/4e/labs.html)

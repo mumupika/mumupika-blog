@@ -4,7 +4,6 @@ date: 2025-04-26 20:04:12 +0800
 categories: ["misc"]
 math: true
 published: true
-media_subpath: /assets/img/posts/misc
 ---
 
 ~~倒反天罡(bushi)~~
@@ -112,7 +111,7 @@ docker run --platform linux/amd64 -v 本机路径:容器内路径 --name ubuntu_
 
 这样就进入了我们的容器内部。
 
-![img](3143301-20250313124458454-2009077650.png)
+![img](/assets/img/posts/misc/3143301-20250313124458454-2009077650.png)
 
 在容器内部可以进行apt更新等操作。
 

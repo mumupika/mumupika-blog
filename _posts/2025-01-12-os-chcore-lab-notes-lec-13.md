@@ -4,7 +4,6 @@ date: 2025-01-12 15:10:16 +0800
 categories: ["OS", "Chcore-Lab-Notes"]
 math: true
 published: true
-media_subpath: /assets/img/posts/os-chcore-lab-notes
 ---
 
 ## License
@@ -46,7 +45,7 @@ void * routine(void * arg)
 
 - 竞争条件Race Condition
 - 如何确保多个进程/线程不会讲新产生的数据放入到同一个缓冲区中，造成**数据覆盖**？
-![img](3143301-20250112091831650-1398650671.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112091831650-1398650671.png)
 - 此时产生了**竞争条件**（也称为竞争冒险）
   - 当2个或以上的线程同时对共享的数据进行操作，其中至少有一个写操作
   - 该共享数据的最后结果**依赖于这些线程特定的执行顺序**
@@ -78,15 +77,15 @@ while (true) {
 }
 ```
 
-![img](3143301-20250112092519502-2009518827.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112092519502-2009518827.png)
 
 通过两个计数器协调生产者和消费者，是少数符合竞争定义但不出现竞争问题的实现。当出现多生产者时，如何保证多个生产者不会将新产生的数据放入同一个缓冲区中出现**数据覆盖**问题？（假设为原子操作）
 
-![img](3143301-20250112092718909-1126264516.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112092718909-1126264516.png)
 
 #### 新的抽象：临界区
 
-![img](3143301-20250112092810715-1038194697.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112092810715-1038194697.png)
 
 - 实现临界区抽象的三个要求
 - **互斥访问**：同一时刻，有且仅有一个线程可以进入临界区。
@@ -108,7 +107,7 @@ while (true) {
     - 放锁。
 - 保证同时只有一个线程可以拿到锁。
 
-![img](3143301-20250112093956705-1298101937.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112093956705-1298101937.png)
 
 获取到互斥锁后，即可进入临界区写数据。`buffer[4]=pkg2;`
 
@@ -131,13 +130,13 @@ void * routine(void * arg)
 ### 条件变量
 
 - 条件变量：利用**睡眠/唤醒**机制，避免无意义的等待。让操作系统的调度器调度其他线程/进程执行。
-![img](3143301-20250112102153190-142317705.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112102153190-142317705.png)
 
 #### 接口
 
-![img](3143301-20250112102225005-1481928516.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112102225005-1481928516.png)
 
-![img](3143301-20250112103831301-293684642.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112103831301-293684642.png)
 
 如果出现多个等待空位代码，不使用while而是if的话，会出现以下情况：
 
@@ -258,9 +257,9 @@ void sig_init(sig_t *signal, int init_cnt)
 - 对于部分只读取共享数据的线程过于严厉
 - **读写锁**：区分读者与写者，允许读者之间并行，读者与写者之间互斥
 
-![img](3143301-20250112110812753-305398028.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112110812753-305398028.png)
 
-![img](3143301-20250112110834841-614993377.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112110834841-614993377.png)
 
 ### 同步原语的一些简单对比
 
@@ -301,11 +300,11 @@ void sig_init(sig_t *signal, int init_cnt)
 - 预防方法，不想出了问题再背锅
   - 避免互斥访问：通过其他手段(代理执行)
   - 只有代理线程能够访问共享资源避免数据竞争（代理锁）
-  - ![img](3143301-20250112111942430-1184852336.png)
+  - ![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112111942430-1184852336.png)
   - 不允许持有并等待：一次性申请所有资源。
-  - ![img](3143301-20250112112124160-121060889.png)
+  - ![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112112124160-121060889.png)
   - 但有可能产生活锁：live lock，一直循环往复成功-失败-释放。
-  - ![img](3143301-20250112112409523-1975144407.png)
+  - ![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112112409523-1975144407.png)
   - 解决方法：抢占式资源。需要考虑如何恢复。
   - 打破循环等待：按照特定顺序获取资源。（1）编号。（2）递增获取。任意时刻，获取最大资源号的线程可以继续执行然后释放资源。
 
@@ -324,7 +323,7 @@ void sig_init(sig_t *signal, int init_cnt)
 
 某时刻我们有：
 
-![img](3143301-20250112113319414-407620828.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112113319414-407620828.png)
 
 - P2请求到来。
 - 第一次，模拟执行P2，最终available为A3B2。
@@ -356,7 +355,7 @@ void unlock(struct lock_t *L) {
 }
 ```
 
-![img](3143301-20250112132751446-1070731415.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112132751446-1070731415.png)
 
 ### 互斥锁的实现：基于硬件原子指令
 
@@ -403,9 +402,9 @@ void unlock(struct lock_t *L) {
 
 - ARM: load-linked与store-conditional：
 
-![img](3143301-20250112133937187-908610560.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112133937187-908610560.png)
 
-![img](3143301-20250112134001864-1237559862.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112134001864-1237559862.png)
 
 - Fetch-and-add实现Ticket Lock
 
@@ -478,14 +477,14 @@ void yield() {
 
 ### 条件变量的implement：wait与signal
 
-![img](3143301-20250112141245566-821051324.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112141245566-821051324.png)
 
 - loss Notification问题
-  - ![img](3143301-20250112141322639-1011019976.png)
-  - ![img](3143301-20250112141640118-674080749.png)
+  - ![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112141322639-1011019976.png)
+  - ![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112141640118-674080749.png)
   - 先放lock，有可能在执行到`yield_wait()`之前，send就已经发送信号，导致无法收到信号，进而永远等待下去。
 
-- ![img](3143301-20250112142123382-1359519952.png)
+- ![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112142123382-1359519952.png)
 
 设计`yield_wait()`可以参考yield。
 
@@ -587,7 +586,7 @@ void signal(sem_t *S) {
 }
 ```
 
-![img](3143301-20250112144836058-1510321936.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112144836058-1510321936.png)
 
 ### 读写锁的实现
 
@@ -600,7 +599,7 @@ void signal(sem_t *S) {
 - 能：偏向读者的读写锁(并行性)
   - 后序读者可以直接进入临界区
 
-![img](3143301-20250112145256073-798660606.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112145256073-798660606.png)
 
 - 偏向读者的读写锁。
 - reader：多少读者。
@@ -611,7 +610,7 @@ void signal(sem_t *S) {
 
 ## 同步原语比较
 
-![img](3143301-20250112145720305-1185381758.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112145720305-1185381758.png)
 
 ### 互斥锁vs读写锁2
 
@@ -654,10 +653,10 @@ void signal(sem_t *S) {
 
 ### 案例分析
 
-![img](3143301-20250112150135272-347111281.png)
-![img](3143301-20250112150203815-1925063349.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112150135272-347111281.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112150203815-1925063349.png)
 
-![img](3143301-20250112150309991-1258503719.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112150309991-1258503719.png)
 
 ```c
 // mapper:
@@ -697,4 +696,4 @@ void reducer()
 }
 ```
 
-![img](3143301-20250112151016201-1007337637.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112151016201-1007337637.png)

@@ -4,7 +4,6 @@ date: 2026-05-06 14:40:46 +0800
 categories: ["Essay-Reading", "2025"]
 math: true
 published: true
-media_subpath: /assets/img/posts/essay-reading-2025
 ---
 
 [Toc]
@@ -21,18 +20,18 @@ $$
 
 在推理过程中，我们采用 decoder-only 架构，因此注意力机制为“掩码自注意力”。流程如下：
 
-![img](3143301-20260420164927193-485046353.svg)
+![img](/assets/img/posts/essay-reading-2025/3143301-20260420164927193-485046353.svg)
 
 从上面的流程图中，我们看到Key和Value是复用的，即每一次新的计算都需要用到先前的输入生成的Key和Value。因此我们将其称为**KVCache**。我们可以发现，每一个Transformer Block的KVCache都是随着序列长度线性增长的。因此整体的空间复杂度为 $O(Lnd)$ (假定$d_k=d_v=d$)。
 
 因此我们的prefill和decode流程简化来说是如下所示的，prefill要求多个seq并行进入进行计算，decode则每次接收一个上次生成的token进行计算。重要的两个指标为：TTFT（Prefill开始到第一个token生成所需要的时间），TPOT（每个token生成之间的时间）[^1]。
 
-![img](3143301-20260420165104713-190508502.png)[^1]
-![img](3143301-20260420165249256-350937611.png)[^1]
+![img](/assets/img/posts/essay-reading-2025/3143301-20260420165104713-190508502.png)[^1]
+![img](/assets/img/posts/essay-reading-2025/3143301-20260420165249256-350937611.png)[^1]
 
 同时我们也可以用roofline模型来刻画我们的序列长度，请求次数导致的计算上限和存储上限。对于**短序列prefill和decode阶段**，主要是存储受限（计算强度低，但是需要大量读写KVCache）。对于**长序列prefill**阶段，主要是计算受限（计算强度高，GEMM）
 
-![img](3143301-20260420165927160-23521977.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20260420165927160-23521977.png)
 
 这样我们就介绍完了KVCache，Prefill和Decode，了解了他们的不同和受限情况。
 
@@ -44,7 +43,7 @@ $$
 
 这里也可以阅读苏神的文章[^2][^8]。我们总结了一张图如下：
 
-![img](3143301-20260506141359327-234052149.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20260506141359327-234052149.png)
 
 #### Transformers 就是 RNNs[^5]
 
@@ -588,7 +587,7 @@ $$
 
 最终DeltaNet的实现图如下所示：
 
-![img](3143301-20260505154145109-2047409327.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20260505154145109-2047409327.png)
 
 #### GatedDeltaNet 分块并行机制[^12]
 
@@ -746,11 +745,11 @@ $$
 
 具有这样的架构：
 
-![img](3143301-20260506141500253-222110932.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20260506141500253-222110932.png)
 
 ### 线性注意力机制总结
 
-![img](3143301-20260506141359327-234052149.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20260506141359327-234052149.png)
 
 下次我们有时间将会继续学习总结（不知道什么时候填坑，等下次假期了）：
 

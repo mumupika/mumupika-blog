@@ -4,14 +4,13 @@ date: 2026-10-15 10:37:56 +0800
 categories: ["Essay-Reading", "AI4IC"]
 math: true
 published: true
-media_subpath: /assets/img/posts/essay-reading-ai4ic
 ---
 
 [论文](https://dl.acm.org/doi/epdf/10.1145/3715324)
 
 ## EDA 应用与 LLM 之间的关系
 
-![img](3143301-20261015103753472-314310707.png)
+![img](/assets/img/posts/essay-reading-ai4ic/3143301-20261015103753472-314310707.png)
 
 ## LLM4EDA 的主要问题
 

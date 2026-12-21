@@ -4,7 +4,6 @@ date: 2025-10-11 15:34:23 +0800
 categories: ["Essay-Reading", "2025"]
 math: true
 published: true
-media_subpath: /assets/img/posts/essay-reading-2025
 ---
 
 针对云AI的新一代RDMA网络，sigcomm'25
@@ -20,7 +19,7 @@ media_subpath: /assets/img/posts/essay-reading-2025
   - EPT：拓展页表直接映射guest物理地址到host物理地址提供加速。
   - IOMMU：将设备地址直接映射到主机物理地址。实现RDMA操作。
 
-![img](3143301-20250929124058538-1737798842.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20250929124058538-1737798842.png)
 
 - PCIe子系统：主要关注的是：CPU对于设备地址的分配以及设备之间的通信。
   - CPU通过PCIe Base Address寄存器来实现与PCIe设备通信。
@@ -29,7 +28,7 @@ media_subpath: /assets/img/posts/essay-reading-2025
   - CPU执行写任务时，先查找内存区域。如果在BAR中存在，则通过RC和PCIe路由直接写入对应设备。否则写入主内存中。
   - PCIe设备之间也可以通过P2P事务通信。根据已经注册好的BAR，通过PCIe路由直接进行通信。如果与主内存进行通信，则通过PCIe路由和RC。如图所示。
 
-![img](3143301-20250929125824310-1249414326.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20250929125824310-1249414326.png)
 
 - RDMA与GPU direct RDMA(GDR)。
   - 首先，应用将通过CPU将注册一个MR（内存区域）在host虚拟地址中，这个区域允许NIC读取，指向主内存或者设备内存。
@@ -40,7 +39,7 @@ media_subpath: /assets/img/posts/essay-reading-2025
     - 然后从IOMMU中根据GPA获取HPA，这样就绕过了GPA->HVA->HPA的中间转换。将HPA返回给设备。
     - 设备自己也会再维护一个cache成为ATC(Address Translation Cache)，记录GPA到HPA的映射，来实现缓存命中减少查询翻译开销。
 
-![img](3143301-20250929134127494-715743432.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20250929134127494-715743432.png)
 
 > 什么是 SR-IOV(Single Root Input Output Virtualization)
 >
@@ -51,7 +50,7 @@ media_subpath: /assets/img/posts/essay-reading-2025
 > - 每个PF和VF都会具有一个唯一的PCIe需求ID（RID），允许IO资源管理和IOMMU，来将不同的流量进行区分，并且在PF和VF之间实现终端和内存翻译。
 > - 这样就允许流量直接送达Hyper-V对应的父分区或孩子分区，并且不会相互干扰，绕开了软件层面的路由层控制和Hyper-V虚拟化协议栈。
 > 个人理解：本质上就是对PCIe总线物理资源的虚拟化使用，增加PCIe的使用效率，使得一个物理资源的利用效率提高（或者可以被多个资源共同利用）。
-> ![img](3143301-20250922150311197-1827585075.png)
+> ![img](/assets/img/posts/essay-reading-2025/3143301-20250922150311197-1827585075.png)
 > [参考来源： Microsoft](https://learn.microsoft.com/en-us/windows-hardware/drivers/network/overview-of-single-root-i-o-virtualization--sr-iov-)
 
 
@@ -64,7 +63,7 @@ media_subpath: /assets/img/posts/essay-reading-2025
 >
 > 为了更好对比，左图是已有的架构。右图是本文提出的架构。
 >
-> ![img](3143301-20250929140045062-1073268831.png)
+> ![img](/assets/img/posts/essay-reading-2025/3143301-20250929140045062-1073268831.png)
 >
 > - 一个或者多个RunD容器将会在主机OS上运行，每个将会具有至少一个NIC以及一个GPU。其中，位于容器内的NIC是通过SRIOV技术从PF中虚拟化得到的VF，将会具有一个专用的总线设备函数(BDF)标识和BAR空间（记录在HPA内允许CPU直接访问的对应设备地址空间）。
 > - PCIe设备（RNIC，GPU）将会通过VFIO（虚拟函数IO），通过Root Complex的IOMMU配置，来将硬件资源(BAR)映射到runD容器的GPA上。
@@ -75,7 +74,7 @@ media_subpath: /assets/img/posts/essay-reading-2025
 
 ### 旧有网络架构所具有的问题
 
-![img](3143301-20250930104733069-1240325686.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20250930104733069-1240325686.png)
 
 #### host层级
 
@@ -135,9 +134,9 @@ media_subpath: /assets/img/posts/essay-reading-2025
 > ToR优化架构和Rail优化架构
 > [source](https://drivenets.com/blog/rail-vs-tor-architectures-which-is-best-for-ai-clusters/)
 > ToR优化架构:
-> ![img](3143301-20251009151205517-1696674600.png)
+> ![img](/assets/img/posts/essay-reading-2025/3143301-20251009151205517-1696674600.png)
 > Rail优化架构:
-> ![img](3143301-20251009151330235-1438516431.png)
+> ![img](/assets/img/posts/essay-reading-2025/3143301-20251009151330235-1438516431.png)
 
 ## Insights：洞察
 
@@ -147,7 +146,7 @@ media_subpath: /assets/img/posts/essay-reading-2025
 
 ## 提出的解决方案
 
-![img](3143301-20251009152558075-783645987.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20251009152558075-783645987.png)
 
 - Stellar，新一代的针对云AI的RDMA网络。
 - 具有以下三个创新：
@@ -178,7 +177,7 @@ media_subpath: /assets/img/posts/essay-reading-2025
 
 #### PVDMA：参数虚拟化DMA
 
-![img](3143301-20251009194439162-1495145670.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20251009194439162-1495145670.png)
 
 > 为了能够根据请求实现内存固定，PVDMA大量减少了主机内存开销，减少了安全容器的启动时延。
 
@@ -192,7 +191,7 @@ media_subpath: /assets/img/posts/essay-reading-2025
 
 ##### 带来的问题：PVDMA的动态映射与MMU中存在的映射具有冲突
 
-![img](3143301-20251009201228554-642140963.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20251009201228554-642140963.png)
 
 这样的动态配置在避免了全量内存固定的同时也带来了GPU不正常访问NIC内存的风险。这是因为PVDMA的动态映射与MMU中存在的映射具有冲突。主要具有上图的五步，位于图(a,b,c,d,e)。主要的矛盾是**由于GPU的DMA操作可能会错误访问RNIC的已经执行结束DMA操作后释放的对应的内存区域**。
 
@@ -215,7 +214,7 @@ media_subpath: /assets/img/posts/essay-reading-2025
 
 > 什么是GPUDirectAsync？[参考](https://developer.nvidia.com/blog/improving-network-performance-of-hpc-systems-using-nvidia-magnum-io-nvshmem-and-gpudirect-async/)
 > GDR(GPU Direct RDMA)中，使用InfiniBand协议的RDMA采用GPUDirect Async(GPU直接异步)的方式来直接和网卡进行互动。我们可以看下图来了解其工作流程。
-> ![img](3143301-20251010153541582-931071738.png)
+> ![img](/assets/img/posts/essay-reading-2025/3143301-20251010153541582-931071738.png)
 >
 > 1. 应用唤起一个cuda核，生产数据到GPU内存中。
 > 2. 应用调用NVSHMEM操作，与其他处理单元进行通信。NVSHMEM操作将使用一个SM(流式多处理器, streaming multiprocessor)，创建一个NIC工作描述符，直接写入到WQ缓冲区中。与CPU代理方式不同，WQ缓冲区位于GPU内存中。
@@ -232,7 +231,7 @@ media_subpath: /assets/img/posts/essay-reading-2025
 
 > 将RDMA网卡内的内存转换表进行拓展，记录一段内存地址的设备类型。这样允许RNIC绕过PCIe总线不必要的内存地址映射查询，以及持续提供良好的GDR表现。
 
-![img](3143301-20250929134127494-715743432.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20250929134127494-715743432.png)
 
 - 受限于PCIe地址翻译缓存，RNIC的针对IOMMU的多余的请求需要重新取回地址，造成较高的缺失率，从而导致性能波动。
 - 并且，MTT-ATC两层的非间接翻译是没有必要的（回顾上面的图，我们运行在rund容器里的cpu需要通过PCIe switch，在RNIC中进行GVA-GPA(MTT)，GPA-HPA(ATC)的两次映射翻译）。我们可以直接缓存最终的翻译结果来绕过ATC缺失问题。
@@ -240,7 +239,7 @@ media_subpath: /assets/img/posts/essay-reading-2025
 
 stellar将会管理两种不同的DMA操作，例如下图所示。其具体的写操作流程如下。
 
-![img](3143301-20251011123956169-1076895332.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20251011123956169-1076895332.png)
 
 对于一个GDR写操作，我们有以下的步骤：
 
@@ -257,7 +256,7 @@ stellar将会管理两种不同的DMA操作，例如下图所示。其具体的�
 
 作者对比了stellar和标准PCIe地址翻译服务/缓存的性能，通过不同的消息大小衡量了GDR吞吐率与IOMMU内存读取-PCIe延迟的对比。
 
-![img](3143301-20251011133346537-1195809772.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20251011133346537-1195809772.png)
 
 #### RDMA Packet Spray
 
@@ -298,22 +297,22 @@ stellar将会管理两种不同的DMA操作，例如下图所示。其具体的�
 - RNIC执行内部的，基于窗口的拥塞控制算法，基于ECN和RTT调整。
 - RTO设置为 $250\mu s$ 来监测丢包。
 
-![img](3143301-20251011144301006-999882611.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20251011144301006-999882611.png)
 
 - 排列流量。表现如上图所示。30GPU服务器来自于两个网络段，注入排列RDMA写流量，创建120条流量。每个RNIC向随机的目的地发送流量，测试了4-路和128-路配置（是不是太少了）。在4路中，RR和OBS队列长度最小。128路下除了BestRTT外其他多路算法表现相近。
 
-![img](3143301-20251011144347195-1664865332.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20251011144347195-1664865332.png)
 
 - 静态流量。512-GPU all-reduce流量中表现如上图所示。RR和PS都可以完全利用50GB/s的带宽，然而BestRTT和DWRR只能激活一小部分路径，导致拥塞和表现较差。
 - 爆发式流量。循环跑5s all-reduce，然后暂停5s。OPS表现较RR更嗨，是因为OPS的伪随机选路与作者的CC算法更加易于交互。
 
-![img](3143301-20251011145042111-1731445995.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20251011145042111-1731445995.png)
 
 剩下就是链路故障，路径等价性的相关评估。
 
 ## 评估
 
-![img](3143301-20251011150033004-1244763195.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20251011150033004-1244763195.png)
 
 其实想看源码，但是好像没找到仓库～就放张图好了。
 

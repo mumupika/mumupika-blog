@@ -4,7 +4,6 @@ date: 2026-04-05 12:49:05 +0800
 categories: ["Essay-Reading", "2025"]
 math: true
 published: true
-media_subpath: /assets/img/posts/essay-reading-2025
 ---
 
 相关的代码在：[Code](https://github.com/NVIDIA/nccl/tree/master/contrib/nccl_ep)
@@ -40,7 +39,7 @@ NCCL-EP提供了一个NCCL原生的EP并行通信库API。
   - 统一了ncclEpDispatch和ncclEpCombine源语，基于工作负载特征选择合适的算法。
   - 提供了灵活性，具有C/Python接口，抽象了硬件复杂度。
 
-![img](3143301-20260319140527295-359440.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20260319140527295-359440.png)
 
 - HT模式：高吞吐模式，主要用于训练+prefill阶段。token数目在4096以上。使用了层次化的通信手段：NVLink在节点内聚合token，然后再通过RDMA传输。
 - LL模式：低延迟模式，主要用于decode阶段。使用了完全的alltoall mesh连接性，以及双缓冲区通信模式。
@@ -71,7 +70,7 @@ NCCL-EP提供了一个NCCL原生的EP并行通信库API。
 
 Device API主要有这三个部分，本图片来自于[GPU Initiated Network](https://arxiv.org/abs/2511.15076)
 
-![img](3143301-20260319142248473-250210708.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20260319142248473-250210708.png)
 
 - LSA部分：提供通过PCIe或者Nvlink直接访问远程GPU的内存方式。这种一般都是机内的片间通信。通过 `ncclCommGetLocalSymm` 来获取伙伴GPU的内存地址，再通过经典的load/store来进行远程内存访问。
 - GIN部分：允许GPU直接对远程节点执行RDMA操作，具有put/get/SignalAdd/WaitOnSignal操作，主要负责单边写，单边读，原子增加远程信号量用于同步，等待信号量叨叨预值的作用。这些操作完全在GPU上执行，减轻了CPU代理县城的开销，允许在核内细粒度交叠通信和计算。这对于Moe的逐token的工作负载非常有效。（CPU上下文不需要频繁切换）
@@ -83,7 +82,7 @@ Device API主要有这三个部分，本图片来自于[GPU Initiated Network](h
 
 ### 与其他现有EP并行库的对比
 
-![img](3143301-20260321000059985-256437114.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20260321000059985-256437114.png)
 
 ### 主要设计想法
 
@@ -133,7 +132,7 @@ Device API主要有这三个部分，本图片来自于[GPU Initiated Network](h
     - 精准的buffer大小需要通过在初始化Handle的时候交换元数据。
     - 数据维度呈现**2维**模式，并且带有每个专家拥有的token数目信息，保证了可重现的训练下的确定性排序。
 
-![img](3143301-20260328203253298-119716668.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20260328203253298-119716668.png)
 
 - **张量抽象**
   - 为了实现前面所述的不同的数据维度和排布方式，以及显式的计数，NCCL设计了多维数据布局来描述数据并且区分他们的功能。
@@ -160,7 +159,7 @@ Device API主要有这三个部分，本图片来自于[GPU Initiated Network](h
       - 在高吞吐模式下为2D的数据，`[total_recv_tokens x hidden]` 为其布局。来自所有的专家的token都将被拼接起来。另一个输出将会带有每个expert token的计数信息，表明了tensor边界。
       - Dispatch模式和Combine模式下的输出张量都根据算法的对应具有上述的张量布局。
 
-![img](3143301-20260328213913055-9383355.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20260328213913055-9383355.png)
 
 - 使用方式：HT下的训练和LL下的推理
 
@@ -176,9 +175,9 @@ Device API主要有这三个部分，本图片来自于[GPU Initiated Network](h
 > - [双批次重叠](https://docs.vllm.com.cn/en/latest/design/dbo/#introduction)
 > - [融合Moe模块化内核](https://docs.vllm.com.cn/en/latest/design/fused_moe_modular_kernel/)
 
-![img](3143301-20260328215019169-1400522786.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20260328215019169-1400522786.png)
 
-![img](3143301-20260329135511400-262334017.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20260329135511400-262334017.png)
 
 在论文中，给出了HT模式使用时的示例代码和LL模式使用的示例代码。
 
@@ -235,13 +234,13 @@ Key 2: **`send_only`实现了专家计算和数据传输过程的重叠**。
 
 在开启`send_only`的情况下，send和recv阶段将分开成两个GPU Kernel进行执行。这样结合代码，我们的运行流水线如下图所示，可以实现“专家计算和数据传输”的交叠。
 
-![img](3143301-20260322110359218-1048082827.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20260322110359218-1048082827.png)
 
 Key 3: **结合双buffer实现真正的计算/通信融合**
 
 这和我们看到过的DeepEP的那张图是一样的。只不过需要注意的是实际上Dispatch和combine的send/recv的执行时间很短（只进行快速的处理和解包与内存搬运），因此实际上的宏观时间占比非常少。这样我们在实际上的GPU执行流程是这样的，也就是现有DeepEP/ncclEP的在LL下的可能执行模式：
 
-![img](3143301-20260322120426712-533849632.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20260322120426712-533849632.png)
 
 ### 低延迟Kernel
 
@@ -268,7 +267,7 @@ NCCL建立的模型如下：
 - 通信buffer
   - LL模式分配了两个内部的buffer，用于双缓冲区模式来交叠 dispatch 和 combine 操作。具体的交叠方式可以看前面的[双buffer部分](#send_only与双buffer下的执行流水线简介)。
   - 在DeepEP中，我们的buffer分布（不要看论文了，论文写的太抽象，以下是作者的理解）
-  ![img](3143301-20260329221119855-1051522643.png)
+  ![img](/assets/img/posts/essay-reading-2025/3143301-20260329221119855-1051522643.png)
   - 注意：此处在recv中的msg则对应了发送端的slot.
   - 对于DeepSeek v3来说，我们的 `hidden = 7168`，这样我们就有：
     - 对于Dispatch: 14352Bytes(BF16) 或者 7408Bytes(FP8)
@@ -296,9 +295,9 @@ NCCL建立的模型如下：
   - 在接收的时候，rank r将会观测所有有效的专家-rank通信对的计数器。当计数器更新时，说明对端写入操作已经完成，这时候我们就可以从中提取数据了。
 
 > DeepEP怎么做的？我们结合代码简单分析了他们的通信方式。
-> ![img](3143301-20260330224323671-1132146971.png)
+> ![img](/assets/img/posts/essay-reading-2025/3143301-20260330224323671-1132146971.png)
 > 我们需要注意：图上是针对了dispatch过程中的send和recv过程分别进行讲解而做的示意图。实际上所有需要执行dispatch的设备sm都会参与两个过程。并且，在使用了 `send_only=1` (DeepEP中是recv_hook来决定是否需要分阶段进行)的时候，不需要block sync（因为block会退出）。
-> ![img](3143301-20260403132159325-343980010.png)
+> ![img](/assets/img/posts/essay-reading-2025/3143301-20260403132159325-343980010.png)
 
 - 并行模式：我们分成三个部分：Dispatch/send, Dispatch/recv+Combine/send, Combine/recv 来进行分析。
   - 并行模式通用：自下而上的并行的层级为 lane 0 -> warp -> warp group(expert) -> SM(block). 每个rank上将会分配多个 warp group，也就是多个专家。
@@ -317,7 +316,7 @@ NCCL建立的模型如下：
 
 - 设备唤起的通信：
   - DeepEP采用IBGDA+nvshmem的方式，GPU唤起IB协议通信发送token和信号，并通过nvshmem这种跨rank共享内存的方式来实现rank之间的同步。主要的原理如下：GPU的SM直接将数据生产写入显存(1)，通过nvshmem的方式发起通信。此时，nvshmem直接在GPU显存中构造WQ(2)，SM更新DBR(3)并直接通知网卡DB(4)，网卡从WQ中poll得到WQE(5)，根据WQE中的元数据去获取显存中的Data(6)并发送出去(7)，发送完成后写入CQ。
-  - ![img](3143301-20260403141744431-1924178701.png)
+  - ![img](/assets/img/posts/essay-reading-2025/3143301-20260403141744431-1924178701.png)
   - NCCL-EP采用的是自己的[设备侧API](#设备apigin)。通过GIN来实现将不同的设备侧API整合形成网络，并通过(1)数据移动操作 (2)完成追踪操作(本地完成counter，远程完成signal, rank同步屏障barrier) (3) 状态管理操作(重置计数器/信号)来建立与DeepEP对等的语义。后端主要采用了GDAKI+DOCA GPUNetIO的方式执行。（在RDMA下GDAKI就是IBGDA，但是这里GDAKI可以控制以太网，也就意味着普通的网络协议也可以采用GDAKI）
 - 通信buffer的布局优化：
   - 我们的DeepEP中采用的是双buffer机制，将分配所有专家，所有batch，所有rank-expert对的双缓冲区大小$O(EBP)$。但是，不是所有的专家都会占用所有的slot，这样将会导致通信buffer的浪费。
@@ -342,7 +341,7 @@ NCCL建立的模型如下：
 
 此处的图片来源于 [Scalable Training of Mixture-of-Experts Models with Megatron Core](https://arxiv.org/abs/2603.07685).
 
-![img](3143301-20260403171744188-439773793.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20260403171744188-439773793.png)
 
 - 初始化异步屏障。`mbarrier` 用于实现在CTA中的thread异步机制。这主要是为了TMA的异步拷贝进行细粒度的同步。
 - RDMA warp group: 在具有多个节点的时候，节点间的传输将通过 `N2N_warp_group_device_function` 来进行传输。在这其中，元数据将首先在具有相同的本地id的node之间进行交换，随后才会在节点内转发数据。这样实现了**降低跨节点流量**同时**允许跨节点和节点内传输的交叠**。后端是GPUNetIO。
@@ -353,7 +352,7 @@ NCCL建立的模型如下：
 
 #### Combine Kernel
 
-![img](3143301-20260403190538254-2078261560.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20260403190538254-2078261560.png)
 
 在combine中，因为涉及到规约操作，因此此处设计的warp group将进一步细分。我们主要还是把握住三类warp: RDMA warp组，G2S组，规约warp组。但是此处，对于G2S和规约warp组将有节点内和节点间的区别。因此总共有五类warp groups。
 
@@ -401,24 +400,24 @@ NCCL建立的模型如下：
 
 与megatron的集成如下：
 
-![img](3143301-20260403195354760-1905016704.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20260403195354760-1905016704.png)
 
 与vllm的集成猜测应该大致如下，参考[fused Moe Kernel](https://docs.vllm.ai/en/latest/design/fused_moe_modular_kernel/)
 
 对应的结构简单来说大致如下（忽略了很多细节）
 
-![img](3143301-20260403204720881-222541355.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20260403204720881-222541355.png)
 
 ## 性能评估
 
 - 在Dispatch吞吐上，仅有8节点表现略低于DeepEP。在combine上则表现不如DeepEP。
 - 在延时上，vllm集成后的DeepEP表现均优于NCCLep。
 
-![img](3143301-20260403205228572-235568593.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20260403205228572-235568593.png)
 
 他们声称这是因为kernel唤起有开销，而DeepEP采用的是pytorch kineto的性能检测。NCCLEP反应的是主机侧C API的时间。（emm...这个难道不能通过预热+多次iteration取平均来得到结果吗？对这个evaluation抱有怀疑）
 
-![img](3143301-20260403205249555-1230304603.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20260403205249555-1230304603.png)
 
 ## 总结
 

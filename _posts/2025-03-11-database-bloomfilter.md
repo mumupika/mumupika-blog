@@ -4,7 +4,6 @@ date: 2025-03-11 22:01:54 +0800
 categories: ["DataBase"]
 math: true
 published: true
-media_subpath: /assets/img/posts/database
 ---
 
 参考资料：

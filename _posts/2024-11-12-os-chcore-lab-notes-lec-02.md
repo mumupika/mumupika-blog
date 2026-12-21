@@ -4,7 +4,6 @@ date: 2024-11-12 16:10:12 +0800
 categories: ["OS", "Chcore-Lab-Notes"]
 math: true
 published: true
-media_subpath: /assets/img/posts/os-chcore-lab-notes
 ---
 
 ## Contents
@@ -18,7 +17,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 
 1.令人困惑的应用表现
 
-![困惑](upload_58bf8d5c20480e6c9d51b34d70329f04.png)
+![困惑](/assets/img/posts/os-chcore-lab-notes/upload_58bf8d5c20480e6c9d51b34d70329f04.png)
 
 2.指令集架构ISA(Instruction Set Architecture)
 
@@ -42,8 +41,8 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 (3)二进制编码
 
 2.编译过程
-![link](upload_deb65ce0cabc55ab062dfec1b8a590f7.png)
-![hex](upload_1650c3709bfcc4dec07ab980d2f15baf.png)
+![link](/assets/img/posts/os-chcore-lab-notes/upload_deb65ce0cabc55ab062dfec1b8a590f7.png)
+![hex](/assets/img/posts/os-chcore-lab-notes/upload_1650c3709bfcc4dec07ab980d2f15baf.png)
 二进制文件难以理解->汇编较为适合阅读。
 
 ### 2.3 理解arm汇编
@@ -51,39 +50,39 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 1. 在完成程序编写后，程序被储存在磁盘中。
 2. OS加载程序，将其放入内存，CPU中的PC指向当前需要执行的第一个汇编指令。每执行一个指令，PC=PC+4.
 3. 数据刚开始存储在磁盘。后来会加载到内存当中。CPU中具有特殊的存储单元：寄存器，用于临时存储数据。可以用load/store指令来搬运数据。
-![general reg](upload_843225a75888463cd48d854a17341e78.png)
-![vector reg](upload_00c9ddb5334b5f95e93cd8268c302e64.png)
+![general reg](/assets/img/posts/os-chcore-lab-notes/upload_843225a75888463cd48d854a17341e78.png)
+![vector reg](/assets/img/posts/os-chcore-lab-notes/upload_00c9ddb5334b5f95e93cd8268c302e64.png)
 
 ### 2.4 常用汇编
 
 #### 2.4.1 数据搬运
 
-![mov](upload_743602afacf23f7ca982f4a8ef2c9a5e.png)
+![mov](/assets/img/posts/os-chcore-lab-notes/upload_743602afacf23f7ca982f4a8ef2c9a5e.png)
 
 #### 2.4.2 算术指令
 
-![arith](upload_069df11ea0e8024fdd4d49745876a982.png)
+![arith](/assets/img/posts/os-chcore-lab-notes/upload_069df11ea0e8024fdd4d49745876a982.png)
 
 #### 2.4.3 移位指令
 
-![mov](upload_f67193c13e53f493a81d726bd0b6ef54.png)
+![mov](/assets/img/posts/os-chcore-lab-notes/upload_f67193c13e53f493a81d726bd0b6ef54.png)
 
 #### 2.4.4 逻辑运算指令
 
-![logic](upload_03b90c69952224de0e3fbd3277255b2a.png)
+![logic](/assets/img/posts/os-chcore-lab-notes/upload_03b90c69952224de0e3fbd3277255b2a.png)
 
 #### 2.4.5 Modified Register
 
 1. z=z\*48分解成z=z\*3与z=z\*16,这样可以采用右移，减少运行时间。(浮点乘法消耗时间远大于位移)
-![alt](upload_4246e492d92a045ade65c9d4aee00e68.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_4246e492d92a045ade65c9d4aee00e68.png)
 2. Modified register 优势
-![alt](upload_1d396fabb8dd8bb08d5fcc065dd2d060.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_1d396fabb8dd8bb08d5fcc065dd2d060.png)
 3. 对操作数进行移位/位扩展。
-![alt](upload_a0fd555a4562325c50bd0e629c020ab9.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_a0fd555a4562325c50bd0e629c020ab9.png)
 
 #### 2.4.6 访存指令
 
-![alt](upload_999b44f506d2ae3ddf33e04c4aaabc8b.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_999b44f506d2ae3ddf33e04c4aaabc8b.png)
 
 #### 2.4.7 内存结构
 
@@ -91,7 +90,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 
 - 内存可以被视为一个很大的字节数组。
 - 数组每个元素可以由唯一的地址来索引。
-![a](upload_cb345b0350617af4d449686ed0b16e9f.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_cb345b0350617af4d449686ed0b16e9f.png)
 
 2.内存地址
 
@@ -123,16 +122,16 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 
 (4)example:
 
-![alt](upload_a0df68758354062423ec3468d4159c07.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_a0df68758354062423ec3468d4159c07.png)
 
 #### 2.4.8 条件码，分支指令
 
-![alt](upload_ade9c5304b481d25f3863d1af86fe47c.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_ade9c5304b481d25f3863d1af86fe47c.png)
 
 标签：`.L3`,`.L1`
 分支指令 `.cbz`,`bne`
 
-![alt](upload_940024c4f20659c5c048c4a78d1ac357.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_940024c4f20659c5c048c4a78d1ac357.png)
 
 1.条件码
 
@@ -143,7 +142,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 - 带有s后缀的算术/逻辑指令(`subs`,`adds`)
 - 比较指令
 
-![a](upload_3943652bce8a2101a34ccc21f66dc5d2.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_3943652bce8a2101a34ccc21f66dc5d2.png)
 
 2.条件码的设置
 
@@ -178,7 +177,7 @@ cmp src1, src2
 - V:当运算产生有符号溢出时被设置。
 
 3.跳转条件
-![alt](upload_5ff8509599fd4d409a659ea7ad9a9d1c.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_5ff8509599fd4d409a659ea7ad9a9d1c.png)
 
 4.跳转指令
 
@@ -189,13 +188,13 @@ cmp src1, src2
 - 间接分支指令
 - 寄存器中地址作为跳转目标。`br reg`。
 
-![alt](upload_dd98c80dd536849cfb515336c5155b6b.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_dd98c80dd536849cfb515336c5155b6b.png)
 
 ### 2.5 函数调用
 
 #### 2.5.1 函数调用=无条件跳转
 
-![alt](upload_f40d94dc7e2a6b096e4794fef8f89ec2.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_f40d94dc7e2a6b096e4794fef8f89ec2.png)
 
 #### 2.5.2 基本概念
 
@@ -204,13 +203,13 @@ cmp src1, src2
 1. Caller 调用者
 2. Callee 被调用者
 
-![alt](upload_fcb9b25e2cf7c40d413666fb9ae24214.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_fcb9b25e2cf7c40d413666fb9ae24214.png)
 
 #### 2.5.3 函数调用与返回指令
 
 函数调用`bl <label>`，返回`ret`
 
-![alt](upload_a78e02bcbb552d5b0e481632c9e6653d.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_a78e02bcbb552d5b0e481632c9e6653d.png)
 
 #### 函数调用
 
@@ -234,11 +233,11 @@ cmp src1, src2
 
 1. 跳转到返回地址X30
 
-![alt](upload_45e2f7d6f0670e639a5a609eb3cefcad.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_45e2f7d6f0670e639a5a609eb3cefcad.png)
 
 #### 2.5.4 多级函数调用
 
-![alt](upload_2871fc532cfb33a16c2451c74e7686d4.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_2871fc532cfb33a16c2451c74e7686d4.png)
 
 - [ ]一级：cube调用square
 - cube中的bl指令将返回地址保存在LR(X30)中
@@ -266,13 +265,13 @@ cmp src1, src2
 SP: Stack Pointer
 指向栈顶（低地址）
 
-![alt](upload_bc4f0344913e346c67addcc81c9e88c1.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_bc4f0344913e346c67addcc81c9e88c1.png)
 
 #### 2.5.6 函数调用返回过程中栈的变化
 
-![alt](upload_ad61061d77c821a96eab4c6bf170669c.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_ad61061d77c821a96eab4c6bf170669c.png)
 
-![alt](upload_a85ab4ac052abe2012a1a45de51762f1.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_a85ab4ac052abe2012a1a45de51762f1.png)
 
 #### 2.5.7 帧指针FP：X29寄存器
 
@@ -281,11 +280,11 @@ SP: Stack Pointer
 - 如何找到上一个栈桢（如调试）
 (1) 保存x29（上一个栈桢的SP）
 (2) 将当前SP写入x29（让callee能保存）
-![alt](upload_a142c4c703c29adc1bdaac4c373359ef.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_a142c4c703c29adc1bdaac4c373359ef.png)
 
 #### 2.5.8 函数的调用，返回与栈
 
-![alt](upload_88d874c5ccba33eb1d4bd80f2b48e4cc.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_88d874c5ccba33eb1d4bd80f2b48e4cc.png)
 
 ### 2.6 函数参数与返回值
 
@@ -294,7 +293,7 @@ SP: Stack Pointer
 1. x0-x7寄存器传递前8个参数
 2. x0作为返回值
 
-![alt](upload_6dc514d31ba2fbed65993dde1f9adc45.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_6dc514d31ba2fbed65993dde1f9adc45.png)
 
 #### 2.6.2 传递数据
 
@@ -305,7 +304,7 @@ Why？ 因为参数的数量无法确定。而编译器读取参数时只是读�
 - 所有数据对齐到8字节
 - 被调用者通过SP+
 
-![alt](upload_b889b278973bc322b0568f371dd24f1b.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_b889b278973bc322b0568f371dd24f1b.png)
 
 举例说明：
 
@@ -372,7 +371,7 @@ void caller(long *n)
 
 #### 2.7.2 寄存器使用约定
 
-![alt](upload_9be6c737c224e214f08778012db8a768.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_9be6c737c224e214f08778012db8a768.png)
 
 - 调用者保存的寄存器包括 X9~X15
 - 调用者在调用前按需（仅考虑自己是否需要）进行保存
@@ -385,7 +384,7 @@ void caller(long *n)
 - 被调用者在返回前进行恢复
 - 调用者视角：这些寄存器的值在函数调用前后不会改变
 
-![alt](upload_b162117da402aaebf92af7c02e4f59f9.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_b162117da402aaebf92af7c02e4f59f9.png)
 
 #### 2.7.3 举例理解
 
@@ -426,6 +425,6 @@ void caller(long *n)
 
 #### 2.8.3 小结
 
-![alt](upload_31656cf3c41b7853b301e0d97a0214c4.png)
-![alt](upload_96c727117b4e69cfa198c6d4e4c39faa.png)
-![alt](upload_d5cbdcce32902890c442e5d95583013a.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_31656cf3c41b7853b301e0d97a0214c4.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_96c727117b4e69cfa198c6d4e4c39faa.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_d5cbdcce32902890c442e5d95583013a.png)

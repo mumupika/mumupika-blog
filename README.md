@@ -83,7 +83,6 @@ date: 2026-01-15 10:00:00 +0800
 categories: [分类, 子分类]
 math: true
 published: false
-media_subpath: /assets/img/posts/my-post
 ---
 
 正文从这里开始。
@@ -94,7 +93,6 @@ media_subpath: /assets/img/posts/my-post
 - `categories`：一或两个分类，见下面“分类”。
 - `math: true`：为这篇文章加载 MathJax。没有公式时可改成 `false` 或删掉这一行。
 - `published: false`：草稿。正式站不显示，但 dev 预览会显示。
-- `media_subpath`：可选。文章有本地图片时设置，图片文件放在 `assets/img/posts/my-post/`，正文里只写文件名。
 - 还可以使用 `description: "..."` 自定义摘要、`toc: false` 关闭右侧目录、`tags: [tag1, tag2]` 添加标签。
 
 ### 2.2 推送到 dev 看预览
@@ -166,21 +164,24 @@ categories: [Database]              # 只有一级分类
 
 ## 4. 图片
 
-推荐使用 `media_subpath`：
+图片路径使用**以仓库根目录为基准的绝对路径**（以 `/` 开头）。这种写法同时兼容 VS Code 内置 Markdown 预览和 Chirpy：
 
-1. 建立目录 `assets/img/posts/<组名>/`，把图片放进去；
-2. 文章 front matter 设置 `media_subpath: /assets/img/posts/<组名>`；
-3. 正文只引用文件名：
+1. 把图片放入 `assets/img/posts/<组名>/`（或 `assets/img/` 下的其他位置）；
+2. 在 Markdown 里写从仓库根开始的路径：
 
 ```markdown
-![图片说明](diagram.png)
+![图片说明](/assets/img/posts/<组名>/diagram.png)
 ```
 
-主题会自动生成带 `baseurl` 的完整图片地址，例如 `/my-blog/assets/img/posts/<组名>/diagram.png`。
+为什么两边都能用：
 
-- 如果有多篇文章共用同一组图片，它们可以使用相同的 `media_subpath`。
-- 不使用 `media_subpath` 时，可以在 Markdown 中直接写 `assets` 下图片的站点根路径（例如 `/assets/img/posts/foo/diagram.png`）；主题会自动补上 `baseurl`。
-- 不要使用 `./assets/xxx.png` 这种相对于源文件的路径，`_posts` 里的文章和资源不在同一个目录。
+- **VS Code**：内置 Markdown 预览会把以 `/` 开头的路径相对于当前打开的 workspace 根目录解析。因此要用 VS Code 的「打开文件夹」打开仓库根目录，而不是只打开 `_posts` 或单独的文件。
+- **网站**：Jekyll 构建时，主题会自动给这个路径加上 `site.baseurl`，线上地址变成 `/<仓库名>/assets/img/posts/<组名>/diagram.png`。
+
+注意：
+
+- 不要使用 `media_subpath` front matter；也不要写 `diagram.png`、`./assets/xxx.png` 这类相对路径。它们在 VS Code 中会相对 `_posts/<文章>.md` 解析，找不到 `assets`；线上也无法正确转换。
+- 不要写 `/<仓库名>/assets/...`，仓库名由主题自动补上。
 - 远程图片地址可以直接写 `https://...`，主题不会改写它。
 
 ## 5. MathJax 与 Markdown
@@ -200,9 +201,19 @@ $$
 - 代码块用三反引号并注明语言；表格、脚注、列表、引用和图片都使用标准 Markdown。
 - 右侧目录由主题自动生成（`_config.yml` 默认 `toc: true`）；不需要在正文里写 `[TOC]`。
 
-## 6. 本地预览（可选）
+## 6. 本地预览
 
-需要 Ruby 3.4 和 Bundler。在仓库根目录执行：
+### 6.1 VS Code 内置 Markdown 预览
+
+用 **文件 → 打开文件夹** 打开仓库根目录（不是只打开 `_posts` 或单个 `.md` 文件）。打开任意文章后按 `Cmd+Shift+V`（Windows/Linux 为 `Ctrl+Shift+V`）即可打开内置 Markdown 预览。图片按上一节的 `/assets/...` 路径书写，就会正常显示。
+
+内置预览只渲染 Markdown，不执行 Jekyll/Liquid：它不会套用 Chirpy 主题，不会生成分类页、归档页和文章列表，也不会因为 front matter 写了 `math: true` 就加载 MathJax。适合检查正文和图片；完整效果请用下一节。
+
+参考：[VS Code 官方 Markdown 文档](https://code.visualstudio.com/docs/languages/markdown)。
+
+### 6.2 Jekyll 本地服务（完整站点效果）
+
+需要 Ruby 3.4 和 Bundler（macOS 可 `brew install ruby@3.4` 并把它的 `bin` 目录加入 `PATH`）。在仓库根目录执行：
 
 ```bash
 bundle install
@@ -241,7 +252,9 @@ http://127.0.0.1:4000/<仓库名>/
 - **正式站没有新文章**：确认 `published` 为 `true`、`date` 已经到、且 `dev` 已合并进 `master`。
 - **push 后没有触发 Action**：检查是否推到了其他分支，以及 Actions 是否被禁用。
 - **分类页面不对**：检查 `categories` 是否超过两级、名字是否在全站重复。
-- **公式显示为原文**：确认该文章有 `math: true`，然后强制刷新页面以清除旧缓存。
+- **VS Code 中图片不显示**：确认是用「打开文件夹」打开仓库根目录，并且路径是 `/assets/...`（不是 `./assets/...`、文件名或带仓库名的路径）。
+- **VS Code 中公式显示为原文**：内置 Markdown 预览不会根据 `math: true` 加载 MathJax；完整效果请用 Jekyll 本地服务，或给 VS Code 安装支持数学公式的 Markdown 扩展。
+- **线上公式显示为原文**：确认该文章有 `math: true`，然后强制刷新页面以清除旧缓存。
 - **想改站点名称、简介或社交链接**：修改 `_config.yml` 的 `title`、`tagline`、`description`、`social`、`github.username`。
 - **想改导航页简介**：修改 `_tabs/about.md`；其他导航页在 `_tabs/` 中。
 

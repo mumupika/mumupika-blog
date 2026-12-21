@@ -4,7 +4,6 @@ date: 2026-11-09 21:20:05 +0800
 categories: ["SystemVerilog"]
 math: true
 published: true
-media_subpath: /assets/img/posts/systemverilog
 ---
 
 [Arm AMBA 3 AHB-Lite Protocol Specification](https://support.arm.com/documentation/ihi0033/a)
@@ -22,7 +21,7 @@ media_subpath: /assets/img/posts/systemverilog
   - 外部内存接口；
   - 高带宽外周设备；
 
-![img](3143301-20261029160718940-1713682769.png)
+![img](/assets/img/posts/systemverilog/3143301-20261029160718940-1713682769.png)
 
 接下来关注各个部分的结构。
 
@@ -38,7 +37,7 @@ media_subpath: /assets/img/posts/systemverilog
 
 ### Master 信号
 
-![img](3143301-20261029163056435-455587547.png)
+![img](/assets/img/posts/systemverilog/3143301-20261029163056435-455587547.png)
 
 - **`HADDR[31:0]`**
   - 目的地：Slave 和译码器
@@ -93,7 +92,7 @@ media_subpath: /assets/img/posts/systemverilog
 
 ### Slave 信号
 
-![img](3143301-20261029163112014-960754819.png)
+![img](/assets/img/posts/systemverilog/3143301-20261029163112014-960754819.png)
 
 - **`HRDATA[31:0]`ᵃ**
   - 目的地：多路选择器
@@ -130,7 +129,7 @@ media_subpath: /assets/img/posts/systemverilog
 >
 > 通常，解码器还会向多路复用器提供 HSELx 信号，或者从 HSELx 信号派生的信号/总线，以使多路复用器能够将适当的信号从选定的从机路由到主机。重要的是，这些额外的多路复用器控制信号必须重新定时到数据阶段 (data phase)。
 
-![img](3143301-20261102100944315-997505638.png)
+![img](/assets/img/posts/systemverilog/3143301-20261102100944315-997505638.png)
 
 ### 多路复用器信号
 
@@ -146,7 +145,7 @@ media_subpath: /assets/img/posts/systemverilog
   - **目标**：主机 (Master)
   - **描述**：传输响应，由解码器选择。
 
-![img](3143301-20261102100956602-1980005501.png)
+![img](/assets/img/posts/systemverilog/3143301-20261102100956602-1980005501.png)
 
 ## 传输
 
@@ -161,7 +160,7 @@ media_subpath: /assets/img/posts/systemverilog
   - HIGH, master->[HWDATA]->slave;
   - LOW, slave->[HRDATA]->master
 
-![img](3143301-20261029164724972-2083717194.png)
+![img](/assets/img/posts/systemverilog/3143301-20261029164724972-2083717194.png)
 
 1. HCLK上升沿 #1：驱动地址与控制信号到总线；
 2. HCLK上升沿 #2：slave采样地址与控制信号。
@@ -169,7 +168,7 @@ media_subpath: /assets/img/posts/systemverilog
 
 通过 HREADY 信号可以实现等待周期。
 
-![img](3143301-20261029165421569-2085734385.png)
+![img](/assets/img/posts/systemverilog/3143301-20261029165421569-2085734385.png)
 
 ### 传输类型
 
@@ -199,7 +198,7 @@ media_subpath: /assets/img/posts/systemverilog
   - 地址等于前一个传输的地址加上以字节计的传输大小；传输大小由 `HSIZE[2:0]` 信号指示。
   - 对于回绕 burst，传输地址在地址边界处回绕。
 
-![img](3143301-20261030103620492-348036222.png)
+![img](/assets/img/posts/systemverilog/3143301-20261030103620492-348036222.png)
 
 ### 锁传输 (Locked transfers)
 
@@ -265,11 +264,11 @@ media_subpath: /assets/img/posts/systemverilog
 
 这里大部分都是很重要的波形图了。
 
-![img](3143301-20261102100616851-540005760.png)
-![img](3143301-20261102100626438-1586184612.png)
-![img](3143301-20261102100634225-2016674232.png)
-![img](3143301-20261102100642865-2115147055.png)
-![img](3143301-20261102100651144-528042226.png)
+![img](/assets/img/posts/systemverilog/3143301-20261102100616851-540005760.png)
+![img](/assets/img/posts/systemverilog/3143301-20261102100626438-1586184612.png)
+![img](/assets/img/posts/systemverilog/3143301-20261102100634225-2016674232.png)
+![img](/assets/img/posts/systemverilog/3143301-20261102100642865-2115147055.png)
+![img](/assets/img/posts/systemverilog/3143301-20261102100651144-528042226.png)
 
 - wrap4 的例子：可以看到 HSIZE 是 word (32 bits)，wrap4 就需要在 4x4 = 16 Byte 边界进行回卷。这样对于0x38:
   - 0x38 & ~(0x10 - 1) = 0x30
@@ -298,17 +297,17 @@ media_subpath: /assets/img/posts/systemverilog
 
 - 允许从 IDLE->NONSEQ。转变后必须在等待周期内保持不变，直到 HREADY 拉高（等待周期结束）。
 
-![img](3143301-20261102103821769-586638269.png)
+![img](/assets/img/posts/systemverilog/3143301-20261102103821769-586638269.png)
 
 ##### BUSY 传输，定长爆发
 
 - 允许从BUSY->SEQ。转变后必须在等待周期内保持不变。
 - 注意只有在 INCR4/8/16 与 WRAP4/8/16 中才有 BUSY。因此不适用于 single。
 
-![img](3143301-20261102104607069-1635906885.png)
+![img](/assets/img/posts/systemverilog/3143301-20261102104607069-1635906885.png)
 
 ##### BUSY 传输，不定长爆发
 
 - 允许从 BUSY->NONSEQ。转变后必须在等待周期内保持不变，直到 HREADY 拉高。
 
-![img](3143301-20261102104709421-2006684809.png)
+![img](/assets/img/posts/systemverilog/3143301-20261102104709421-2006684809.png)

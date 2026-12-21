@@ -4,7 +4,6 @@ date: 2026-04-05 22:27:14 +0800
 categories: ["Essay-Reading", "2025"]
 math: true
 published: true
-media_subpath: /assets/img/posts/essay-reading-2025
 ---
 
 [论文原文 DWDP: Distributed Weight Data Parallelism for High-Performance LLM Inference on NVL72](https://arxiv.org/pdf/2604.01621v1)
@@ -30,7 +29,7 @@ media_subpath: /assets/img/posts/essay-reading-2025
 
 如上图所示，当我们的工作负载不均衡时，我们的跨rank的同步开销就成为了问题。为什么会出现这样的不均呢？是因为我们推理过程中，request的长度总是不同的，就很容易造成某些rank开销很长，某些rank开销很少。
 
-![img](3143301-20260405105404500-786363133.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20260405105404500-786363133.png)
 
 上图左侧的阴影部分就是因为**工作负载不均衡**造成的开销，这就是本次重点解决的**层间跨rank同步开销问题**。
 
@@ -52,7 +51,7 @@ media_subpath: /assets/img/posts/essay-reading-2025
 
 ## 运行时方法
 
-![img](3143301-20260405132837001-1879494624.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20260405132837001-1879494624.png)
 
 - 如上图所示，最核心的想法是：在执行第 l 层的 Moe 计算和 l+1 层的注意力机制DP时，异步加载第 l + 1 层的远程专家到本地的显存中。在执行第 l+1 层的Moe时，需要等待远程权重加载完成。
 
@@ -81,7 +80,7 @@ media_subpath: /assets/img/posts/essay-reading-2025
 
 ## 分析方法与建模
 
-![img](3143301-20260405141355278-674190542.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20260405141355278-674190542.png)
 
 分析方法也很好理解——就是分析如上图所示的时间模型，每一层执行的时间。
 
@@ -114,7 +113,7 @@ $B$: 内存占用流量。
 
 首先文章对4-rank下的传统DP+EP与DWDP进行了分解分析。我们可以看到下表：
 
-![img](3143301-20260405145149234-380268853.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20260405145149234-380268853.png)
 
 我们可以从表中发现DWDP带来的优劣：
 
@@ -123,7 +122,7 @@ $B$: 内存占用流量。
 
 #### 运行时tracing分析
 
-![img](3143301-20260405194716842-65045508.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20260405194716842-65045508.png)
 
 上图通过nsight分析可以看到多对一带来的通信开销。可以看到，当多个rank同时从一个rank获取专家的时候，这个rank将会序列化执行pull请求，导致prefetch时间超出了计算时间。这样就会导致气泡的出现。
 
@@ -219,7 +218,7 @@ return copy_plan
 
 以下就是整体的工作流程：
 
-![img](3143301-20260405205803416-1976534181.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20260405205803416-1976534181.png)
 
 我就不赘述流程了。
 
@@ -374,7 +373,7 @@ return torch.ops.trtllm.cute_dsl_nvfp4_gather_grouped_gemm_swiglu_blackwell_mult
 
 events在列表中如下图分布：
 
-![img](3143301-20260405214809276-1608394982.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20260405214809276-1608394982.png)
 
 用于记录对应层的对应chunk块是否完成。
 
@@ -386,7 +385,7 @@ events在列表中如下图分布：
 
 为什么DWDP造成了计算效率的下降呢？这是因为硬件内部存在了冲突。我们可以看下图所示的通路示意图：
 
-![img](3143301-20260405215510851-1148468638.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20260405215510851-1148468638.png)
 
 这张图显示的是**目的端GPU通过CE拉取源端GPU的专家权重**的过程图。CE专注于数据搬运，因此它无需占用SM。
 

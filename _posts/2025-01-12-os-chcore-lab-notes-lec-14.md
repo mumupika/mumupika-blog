@@ -4,7 +4,6 @@ date: 2025-01-12 21:45:35 +0800
 categories: ["OS", "Chcore-Lab-Notes"]
 math: true
 published: true
-media_subpath: /assets/img/posts/os-chcore-lab-notes
 ---
 
 ## License
@@ -32,7 +31,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
   - MKDIR, CHDIR, CHROOT
   - MOUNT, UNMOUNT
 
-![img](3143301-20250112153108876-2042676468.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112153108876-2042676468.png)
 
 ### INODE：文件的元数据
 
@@ -50,7 +49,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
     - 文件删除：不支持
 
 将磁盘抽象成一个大数组，块号为磁盘的索引，每个块的大小为4KB。
-![img](3143301-20250112153235164-2125343520.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112153235164-2125343520.png)
 
 - 改进简单文件系统
   - 增加文件的数量
@@ -60,7 +59,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
   - 每个bit对应一个文件，若bit为0表示不存在，bit为1表示存在
   - 删除文件时，将该文件对应的bit设置为0
 
-![img](3143301-20250112153409369-2010204887.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112153409369-2010204887.png)
 
 - 仍然存在限制
   - 文件大小固定
@@ -81,7 +80,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
   - 根据offset计算出对应的磁盘块号
   - 若offset超出size则返回错误
 
-![img](3143301-20250112153550350-165093641.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112153550350-165093641.png)
 
 - inode表：记录所有inode
   - 可以看成inode的大数组
@@ -109,7 +108,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
   - inode大小：4GB/4KB * 8 = 8MB
   - 若文件大小为4TB，则inode大小为8GB！
 
-![img](3143301-20250112154035826-1746368734.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112154035826-1746368734.png)
 
 - 一个多级inode占用的空间很少。我们设计一个inode，假设如下：
   - 一共只有15个指针（即记录磁盘块），这些指针占用120-Byte
@@ -140,7 +139,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
     - 目录本身也是一个文件，同样有inode
   - 复用inode机制来实现目录！
 
-![img](3143301-20250112161117242-902014651.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112161117242-902014651.png)
 
 - 目录中的每条映射称为一个目录项
   - 每一条目录项记录了一个inode号与文件名字符串的映射
@@ -161,7 +160,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
   - 绝对路径：如“/home/alice/test.md”
   - 相对路径：如“./test.md”
 
-![img](3143301-20250112161415248-708132872.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112161415248-708132872.png)
 
 1. 寻找根目录。我们的根目录在inode表中的第一个inode。
 2. 文件路径还没有结束，继续索引。inode-1的最后一项指向索引块。前往数据块33.
@@ -170,9 +169,9 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 5. 在29号数据块内找到了对应的文件，其在inode表内存储为58号。
 6. 依次读取表内的数据块号，如果遇到了索引号则继续读取，直到文件读取结束。
 
-![img](3143301-20250112162937831-220606325.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112162937831-220606325.png)
 
-![img](3143301-20250112162956118-1636609619.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112162956118-1636609619.png)
 
 ### 软链接和硬链接
 
@@ -197,7 +196,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
     - 用来表明当前目录和上一层目录而不需要知道它们实际的名字
 
 为什么LINK不能成环？
-![img](3143301-20250112163319966-226398365.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112163319966-226398365.png)
 
 - /a/b是一个目录，a的引用次数为1。a的inode号为25.
 - 执行`LINK(/a/b/c, a)`，形成了一个环，a的引用次数为2。
@@ -214,7 +213,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
   - SYMLINK
   - 增加一种新的 inode 类型
 
-![img](3143301-20250112163940733-592147640.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112163940733-592147640.png)
 
 - 目录上下文转变的例子。设当前目录为Desktop。
 - 假设有一个目录: "./Scholarly/programs/www"
@@ -228,7 +227,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 - cd -p ..
   - programs
 
-![img](3143301-20250112165212296-511223016.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112165212296-511223016.png)
 
 #### 文件系统的细节
 
@@ -268,7 +267,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
   - 最后一次 inode 更新 (如：LINK 操作)
 
 POSIX定义的部分文件元数据
-![img](3143301-20250112165632033-279068321.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112165632033-279068321.png)
 
 #### 被打开文件的元数据（内存中）
 
@@ -288,7 +287,7 @@ POSIX定义的部分文件元数据
 - 情况 2: 非共享游标
   - 两个不同的进程打开同一个文件
 
-![img](3143301-20250112165838004-1007635366.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112165838004-1007635366.png)
 
 - write() 与 read() 类似
   - 可能需要分配新的 block
@@ -318,7 +317,7 @@ POSIX定义的部分文件元数据
 - SYNC
   - 保证对文件的所有修改被写入到存储设备
 
-![img](3143301-20250112170218336-673310803.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112170218336-673310803.png)
 
 ### 文件系统的崩溃一致性
 
@@ -330,7 +329,7 @@ POSIX定义的部分文件元数据
   - 所有inode分配表中标记为空闲的inode均未被使用；标记为已用的inode均可以通过文件系统操作访问
 - 突发状况（崩溃）可能会造成这些一致性被打破！
 
-![img](3143301-20250112185434425-614401267.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112185434425-614401267.png)
 
 - 重启并恢复后
 
@@ -384,7 +383,7 @@ POSIX定义的部分文件元数据
   - 数据依然写入原本的位置
   - 日志和数据之间没有顺序保证
 
-![img](3143301-20250112190134039-1357267300.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112190134039-1357267300.png)
 
 - 崩溃后基于日志恢复
 - 启动后首先检查日志区域
@@ -411,11 +410,11 @@ POSIX定义的部分文件元数据
 
 #### OS分层设计
 
-![img](3143301-20250112212528368-1092030430.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112212528368-1092030430.png)
 
 #### 设备基本抽象
 
-![img](3143301-20250112212600897-516302654.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112212600897-516302654.png)
 
 #### 传统I/O流程
 
@@ -439,7 +438,7 @@ POSIX定义的部分文件元数据
 - 中断处理程序是一段运行在内核态的代码，负责响应设备中断
   - 例如，读取设备数据，亦或是读取设备返回的状态码，进而唤醒等待I/O的进程，完成后续工作
 
-![img](3143301-20250112212804712-651251433.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112212804712-651251433.png)
 
 - 键盘使用中断技术
 - 当用户按下/释放某个键时，键盘设备向CPU发送包含该键值的信息
@@ -493,7 +492,7 @@ POSIX定义的部分文件元数据
   - MMU将物理地址转换为虚拟地址
     - 物理地址就是总线地址
   - I/O模块负责将总线地址转换为设备的寄存器地址
-![img](3143301-20250112213244241-1996031529.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112213244241-1996031529.png)
 - 应该使用`volatile`关键字
 - 若不加volatile，编译器会认为这两个 “cid = *pcid” 多余，并消除第二个内存加载操作
 
@@ -522,7 +521,7 @@ void main(void)
 - 显著提升网络性能
   - 减少数据拷贝
   - 去除特权级切换
-![img](3143301-20250112213540350-1241556287.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112213540350-1241556287.png)
 
 ### DMA，IOMMU
 
@@ -534,7 +533,7 @@ void main(void)
 - 磁盘控制器将数据直接读取到磁盘的内存缓冲区
   - 直接读取物理内存中的目标数据
   - 不需要CPU的参与
-![img](3143301-20250112213700812-1645357135.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112213700812-1645357135.png)
 - DMA优点
   - 减轻CPU负载
     - 执行其他程序
@@ -558,7 +557,7 @@ void main(void)
 
 #### 访问设备方式小结
 
-![img](3143301-20250112213947600-1726175526.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112213947600-1726175526.png)
 
 - Load/Store 指令（ARM）
   - 用于CPU读写内存
@@ -585,7 +584,7 @@ void main(void)
     - 广泛用于DMA隔离
       - 用户态驱动、虚拟化等
   
-![img](3143301-20250112214128755-1093685617.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112214128755-1093685617.png)
 
 ### I/O子系统
 
@@ -608,7 +607,7 @@ void main(void)
 - 提供I/O硬件的抽象层
   - 管理硬件资源；隐藏硬件细节
 
-![img](3143301-20250112214329517-846459774.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250112214329517-846459774.png)
 
 - 三类常见的设备接口：
   - 字符设备

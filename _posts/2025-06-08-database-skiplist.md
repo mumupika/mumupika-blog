@@ -4,7 +4,6 @@ date: 2025-06-08 14:07:11 +0800
 categories: ["DataBase"]
 math: true
 published: true
-media_subpath: /assets/img/posts/database
 ---
 
 经典的数据结构。这里我们借用CMU15445 2025 Spring的仓库来实现我们的跳表结构。相关的论文可以查看：
@@ -94,7 +93,7 @@ SKIPLIST_TEMPLATE_ARGUMENTS struct SkipList<K, Compare, MaxHeight, Seed>::SkipNo
 
 整个跳表可以用这样一张经典的图来概括：
 
-![img](3143301-20250608105108326-1845294637.png)
+![img](/assets/img/posts/database/3143301-20250608105108326-1845294637.png)
 
 ### 初始化
 
@@ -158,7 +157,7 @@ SKIPLIST_TEMPLATE_ARGUMENTS auto SkipList<K, Compare, MaxHeight, Seed>::Contains
 1. 首先进行contains操作，判断节点是否存在。在contains操作中逐层记录我们需要的前驱和后缀节点信息。
 2. 如果没有找到当前节点，我们则需要将节点插入到跳表当中，根据先前的操作寻找到我们需要的前驱和后缀信息，将前驱节点指向插入节点，插入节点的后缀指向后缀节点即可。
 
-![img](3143301-20250608110838486-1478567340.png)
+![img](/assets/img/posts/database/3143301-20250608110838486-1478567340.png)
 
 例如上述的图片，我们首先逐层遍历，这样我们的前驱节点自上而下记录为{6,6,9,12}，后缀节点记录为{NULL, 25, 25, 19}.这样我们就有：
 

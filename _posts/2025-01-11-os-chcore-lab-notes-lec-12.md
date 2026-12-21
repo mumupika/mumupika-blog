@@ -4,7 +4,6 @@ date: 2025-01-11 22:00:38 +0800
 categories: ["OS", "Chcore-Lab-Notes"]
 math: true
 published: true
-media_subpath: /assets/img/posts/os-chcore-lab-notes
 ---
 
 ## License
@@ -54,17 +53,17 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 
 #### 信息的发送
 
-![img](3143301-20250111200809548-133631808.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250111200809548-133631808.png)
 
 发送者和消费者都依赖于一个通信连接channel，作为媒介进行信息的传输。
 
 #### 信息的接收
 
-![img](3143301-20250111201545078-235835798.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250111201545078-235835798.png)
 
 #### 信息的远程方法调用（receiver）
 
-![img](3143301-20250111201700970-334101242.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250111201700970-334101242.png)
 
 #### 简单IPC的两个阶段
 
@@ -78,7 +77,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
     - 两个消息保存在共享内存中：发送者消息、接收者消息
     - 发送者和接收者通过轮询消息的状态作为通知机制
 
-![img](3143301-20250111201855902-1270332320.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250111201855902-1270332320.png)
 
 #### 简单IPC数据传递的两种方法
 
@@ -99,7 +98,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
   - 内核控制进程的运行状态
   - 进程只有在条件满足下进行，避免CPU浪费。
 
-![img](3143301-20250111203157051-1136154589.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250111203157051-1136154589.png)
 
 #### 简单IPC的方向：单向&双向
 
@@ -121,7 +120,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
   - 进程发起IPC操作后，立即返回。无需等待完成。
   - 通过轮询或回调函数（需要内核的支持）来获取返回结果
 
-![img](3143301-20250111203516727-1777521536.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250111203516727-1777521536.png)
 
 #### IPC超时机制
 
@@ -170,8 +169,8 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 
 #### IPC小结
 
-![img](3143301-20250111205523581-820168742.png)
-![img](3143301-20250111205533935-1131541273.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250111205523581-820168742.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250111205533935-1131541273.png)
 
 ### 管道（pipe）：文件接口的IPC
 
@@ -197,9 +196,9 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 
 ### 共享内存（内存接口的IPC）
 
-![img](3143301-20250111205807816-1309323353.png)
-![img](3143301-20250111205855061-1287881811.png)
-![img](3143301-20250111205904050-752096879.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250111205807816-1309323353.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250111205855061-1287881811.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250111205904050-752096879.png)
 
 - 存在问题
 - 缺少通知机制
@@ -229,7 +228,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 - 消息队列是间接消息传递方式
   - 通过共享一个队列来建立连接
 
-![img](3143301-20250111210912257-819396527.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250111210912257-819396527.png)
 
 #### 消息队列：具有类型的消息传递
 
@@ -275,14 +274,14 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
   - 控制流转换: Client进程快速通知Server进程
   - 数据传输: 将栈和寄存器参数传递给Server进程
 
-![img](3143301-20250111211357157-1241145905.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250111211357157-1241145905.png)
 
 - 控制流转换：调度不确定导致时延
 - 控制流转换需要下陷到内核
 - 内核系统为了保证公平等，会在内核中根据情况进行调度
   - Client和Server之间可能会执行多个不相关进程
 
-![img](3143301-20250111212012126-86019924.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250111212012126-86019924.png)
 
 - 迁移线程: 将Client运行在Server的上下文
 - 为什么需要做控制流转换?
@@ -297,7 +296,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
   - 慢: 拷贝本身的性能就不快 (内存指令)
   - 不可扩展: 数据量增大10x，时延增大10x
 
-![img](3143301-20250111212448306-2004939414.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250111212448306-2004939414.png)
 
 - 共享参数栈和寄存器
 - 参数栈 (Argument stack，简称A-stack)
@@ -320,7 +319,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 - 内核将参数栈交给Client进程，作为一个绑定成功的标志
   - 在通信过程中，通过检查A-stack来判断Client是否正确发起通信
 
-![img](3143301-20250111214523931-1870168536.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250111214523931-1870168536.png)
 
 #### 一次调用过程：轻量远程调用
 

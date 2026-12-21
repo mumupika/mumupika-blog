@@ -4,7 +4,6 @@ date: 2025-03-24 12:27:34 +0800
 categories: ["Essay-Reading", "2025"]
 math: true
 published: true
-media_subpath: /assets/img/posts/essay-reading-2025
 ---
 
 ## Abstract
@@ -130,9 +129,9 @@ $$
 >   - 6.2 计算 $S_{ij}=Q_iK^T_j\in\mathbb{R}^{B_r\times B_c}$
 >   - 6.3 $\tilde{m}_{ij}=\max_j(S_{ij})\in\mathbb{R}^{B_r}, \tilde{P}_{ij}=\exp(S_{ij}-\tilde{m}_{ij})\in\mathbb{R}^{B_r\times B_c},\tilde{l}_{ij}=\sum_{j}P_{ij}\in\mathbb{R}^{B_r}$
 >   - 6.4 将计算出来的新值用于更新。$m^{\text{new}}_i\leftarrow\max(m_i,\tilde{m}_{ij})\in\mathbb{R}^{B_r}$. $l_i^{\text{new}}\leftarrow e^{m_{i}-m_i^{\text{new}}}l_i+e^{\tilde{m}_{ij}-m_i^{\text{new}}}\tilde{l}_{ij}$
-> (Why?) ![img](3143301-20250309220254815-306827671.jpg)
+> (Why?) ![img](/assets/img/posts/essay-reading-2025/3143301-20250309220254815-306827671.jpg)
 >   - 6.5 $O_i\leftarrow \text{diag}(l_i^{\text{new}})^{-1}\left(\text{diag}(l_i)e^{m_i-m_i^{\text{new}}}O_i+e^{\tilde{m}_{ij}-m_i^{\text{new}}}\tilde{P}_{ij}V_j\right)$，将 $O_i,l_i,m_i$ 写回HBM。
-> ![img](3143301-20250310154210305-940722124.jpg)
+> ![img](/assets/img/posts/essay-reading-2025/3143301-20250310154210305-940722124.jpg)
 
 ### 分析IO的复杂度
 

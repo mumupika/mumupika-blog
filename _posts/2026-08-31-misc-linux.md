@@ -4,7 +4,6 @@ date: 2026-08-31 11:01:08 +0800
 categories: ["misc"]
 math: true
 published: true
-media_subpath: /assets/img/posts/misc
 ---
 
 本来想在 leetcode 上一展宏图，没想到被拉去做服务器运维去了 :sob: 记录一下今天踩的坑 :pig_face:
@@ -33,7 +32,7 @@ sudo mkfs.ext4 /dev/sda  # 格式化硬盘
 
 手动挂载会导致服务器重新上电后不自动挂载。因此我们将挂载规则写入 `etc/fstab`
 
-![img](3143301-20250619144057549-615352124.png)
+![img](/assets/img/posts/misc/3143301-20250619144057549-615352124.png)
 
 ```bash
 /dev/sda /disk1 ext4 defaults 0 0
@@ -55,7 +54,7 @@ resize2fs dev/mapper/ubuntu--vg-ubuntu--lv  # 重新调整大小进行扩容
 
 这样就成功扩容系统盘大小。效果图如下：
 
-![img](3143301-20250619144127325-1390222330.png)
+![img](/assets/img/posts/misc/3143301-20250619144127325-1390222330.png)
 
 接下来解决启动过程中等待时间过长问题，经过排查得知是强行等待网络连接直至 2min30s 超时导致，于是手动修改 `systemd-networkd-wait-online.service` 规则。
 
@@ -66,7 +65,7 @@ sudo vim systemd-networkd-wait-online.service
 
 在 [Services] 一栏添加 `TimeoutSec=5`，强制超时 5s 后立刻启动。
 
-![img](3143301-20250619144146797-1304115725.png)
+![img](/assets/img/posts/misc/3143301-20250619144146797-1304115725.png)
 
 这样无需等待启动。
 此时另一位同学加入战场，于是失去了学习配置 ssh 公钥私钥的机会，去安装相关 nvidia 驱动，cuda 编译相关工具。
@@ -86,7 +85,7 @@ sudo ubuntu-drivers autoinstall
 成功安装 nvidia 相关驱动。接着安装相关工具链，这也很简单，也就是`sudo apt install nvidia-cuda-toolkit`
 很顺利，和第一次一样成功安装。
 
-![img](3143301-20250619144206129-1418638810.png)
+![img](/assets/img/posts/misc/3143301-20250619144206129-1418638810.png)
 
 接下来进行 gpu 压力测试，我们采用最经典的 gpu-burn。
 
@@ -103,12 +102,12 @@ make
 ./gpu-burn -tc -m 90% 300  # tc 启用 tensorCore
 ```
 
-![img](3143301-20250619144231939-591050857.png)
+![img](/assets/img/posts/misc/3143301-20250619144231939-591050857.png)
 
 
 接下来检查 cpu 是否在上次的挖矿中受损。因此采用 `stress --cpu 64` 对全部 cpu 进行压测。温度在 85 摄氏度左右，表现正常。
 
-![img](3143301-20250619144307163-1028315535.png)
+![img](/assets/img/posts/misc/3143301-20250619144307163-1028315535.png)
 
 此时同学已经将公，私钥配好并进行分发。于是在配置好中央 windows 跳板机后，利用跳板机配置代理转发功能，实现跳板机登录服务器。首先将私钥存入本机中。`/User/xxx/.ssh/id_jump` 中。随后在 vscode 内写入规则。
 
@@ -182,7 +181,7 @@ netplan apply
 
 开机音乐很好设置。在 `startup application` 里面，增加一个选项如下：
 
-![img](3143301-20260831105601051-2108376514.png)
+![img](/assets/img/posts/misc/3143301-20260831105601051-2108376514.png)
 
 命令为：
 
