@@ -4,12 +4,11 @@ date: 2025-03-20 11:35:36 +0800
 categories: ["misc"]
 math: true
 published: true
-media_subpath: /assets/img/posts/misc
 ---
 
 为了备考，最近一直在刷leetcode。在做每日一题[2080.区间内查询数字的频率](https://leetcode.cn/problems/range-frequency-queries/solutions/)的时候，使用哈希表和二分查找。于是慢悠悠地写完之后，交上去一发，发现：
 
-![img](3143301-20250218101438201-188595659.png)
+![img](/assets/img/posts/misc/3143301-20250218101438201-188595659.png)
 
 ```c++
 class RangeFreqQuery {
@@ -92,7 +91,7 @@ int rightBound = upperBound(vec,value,right);
 
 于是我们直接传入哈希表对应的vector引用即可。
 
-![img](3143301-20250218102846705-1324380330.png)
+![img](/assets/img/posts/misc/3143301-20250218102846705-1324380330.png)
 
 ```c++
 class RangeFreqQuery {
@@ -182,7 +181,7 @@ _LIBCPP_NODISCARD _LIBCPP_HIDE_FROM_ABI _LIBCPP_CONSTEXPR_SINCE_CXX20 _Iter __lo
 
 我们可以发现它接受了vector的begin和end前向迭代器，并且从中计算出迭代器之间的距离(std::distance)来得到一个区间长度。利用区间长度和起始迭代器的移动进行二分，直到长度为0，返回第一个迭代器。于是我们将代码优化成：
 
-![img](3143301-20250218103527438-1638585038.png)
+![img](/assets/img/posts/misc/3143301-20250218103527438-1638585038.png)
 
 ```c++
 class RangeFreqQuery {

@@ -4,7 +4,6 @@ date: 2025-04-29 16:31:34 +0800
 categories: ["DataBase"]
 math: true
 published: true
-media_subpath: /assets/img/posts/database
 ---
 
 这是一份对Lab3的实验总结报告。(基于OceanBase库)
@@ -17,7 +16,7 @@ media_subpath: /assets/img/posts/database
 为了方便我们进行debug，首先我们先对vscode中的`launch.json`进行修改。
 在.vscode中将会有`task.json`，该文件的作用是在debug线程开始前执行build工作。我们需要记住其label。
 
-![img](3143301-20250425142411720-1644491600.png)
+![img](/assets/img/posts/database/3143301-20250425142411720-1644491600.png)
 
 接着，针对我们需要进行的单元测试文件`build_debug/bin/pax_storage_test`,编写针对它的`launch.json`。编写的部分如下：
 
@@ -64,19 +63,19 @@ media_subpath: /assets/img/posts/database
 ---
 
 > N-ary 存储模型
-> ![img](3143301-20250425141520407-691351600.png)
+> ![img](/assets/img/posts/database/3143301-20250425141520407-691351600.png)
 > 我们直接将Cache中的记录一个一个直接存入实际的物理页中。
 
 ---
 
 > Decomposition（分解模型） 存储模型
-> ![img](3143301-20250425141810536-1643170985.png)
+> ![img](/assets/img/posts/database/3143301-20250425141810536-1643170985.png)
 > 将表按列拆分，形成主码+一列数据，将子关系模型分别存储到实际的物理页中。
 
 ---
 
 > PAX 存储模型
-> ![img](3143301-20250425143112887-1824046590.png)
+> ![img](/assets/img/posts/database/3143301-20250425143112887-1824046590.png)
 > 将一个record拆分成多个部分分别放入不同的小页中。
 
 ### 实验过程
@@ -347,7 +346,7 @@ RC new_record(int len)
 
 接下来就是`set_field`.我们注意到，我们的数据按照这样的方式进行拆分和回收，如下图所示。
 
-![img](3143301-20250427220758373-750780899.jpg)
+![img](/assets/img/posts/database/3143301-20250427220758373-750780899.jpg)
 
 这样我们就明白了为什么需要采用`set_field_data`.我们需要根据前面的column的定长来计算我们恢复记录时数据保存的起始位置点。然后将记录拷贝到定长的内存空间中。
 

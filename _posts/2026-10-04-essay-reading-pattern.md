@@ -4,10 +4,9 @@ date: 2026-10-04 15:44:31 +0800
 categories: ["Essay-Reading"]
 math: true
 published: true
-media_subpath: /assets/img/posts/essay-reading
 ---
 
-![img](3143301-20260921224805607-2103910113.png)
+![img](/assets/img/posts/essay-reading/3143301-20260921224805607-2103910113.png)
 
 ## 总结
 
@@ -53,7 +52,7 @@ media_subpath: /assets/img/posts/essay-reading
 
 ### 分类方式：时间与空间关系
 
-![img](3143301-20260921231706452-1178154607.png)
+![img](/assets/img/posts/essay-reading/3143301-20260921231706452-1178154607.png)
 
 - **时间关系**：分析当前专家选择模式对未来专家选择模式的影响。
   - 效果：根据相关模式，通过**预取、缓存、数据迁移**实现单元级优化策略。
@@ -72,7 +71,7 @@ media_subpath: /assets/img/posts/essay-reading
   - 结合空间关系中的单专家激活情况，可以分析出激活较多的专家。
 - 方法：通过条件 CDF 衡量给定当前层激活专家 $e_i$ 时，下一层激活专家 $e_j$ 的条件概率 $P(e_j \mid e_i)$ 的累积和。
 
-![img](3143301-20260920175205930-1936510290.png)
+![img](/assets/img/posts/essay-reading/3143301-20260920175205930-1936510290.png)
 
 - 论文结果：关注下一层排名前 20% 的候选专家，就能捕获：
   - DeepSeek V3：50%
@@ -89,7 +88,7 @@ media_subpath: /assets/img/posts/essay-reading
   - 浅层时对角现象不明显，深层更明显。
 - 方法：同样用条件 CDF 分析 $P(e_j \mid e_i)$。
 
-![img](3143301-20260921201504262-1198406069.png)
+![img](/assets/img/posts/essay-reading/3143301-20260921201504262-1198406069.png)
 
 - 论文结果：关注下一个 token 排名前 20% 的专家可捕获：
   - DeepSeek V3：47%
@@ -100,7 +99,7 @@ media_subpath: /assets/img/posts/essay-reading
 
 ##### Prefill-Decode 层的相关性（论文 Ob3）
 
-![img](3143301-20260921201944012-1287774385.png)
+![img](/assets/img/posts/essay-reading/3143301-20260921201944012-1287774385.png)
 
 - prefill 和 decode 在前后层激活的专家对模式高度相近。
 - 意味着可以在 prefill 阶段收集信息，提高最初 decode 效率，直到 decode 阶段收到足够信息。
@@ -115,7 +114,7 @@ media_subpath: /assets/img/posts/essay-reading
   - top-20 时约 **90%**。
 - 这意味着 prefill 阶段信息可以用于预测 decode 阶段专家。
 
-![img](3143301-20260921225240195-1655319414.png)
+![img](/assets/img/posts/essay-reading/3143301-20260921225240195-1655319414.png)
 
 #### 系统层面对时间关系的洞察
 
@@ -167,7 +166,7 @@ media_subpath: /assets/img/posts/essay-reading
   - 对经常使用的专家**复制**或**去中心化**。
   - 根据任务特征优化专家分布，减少数据搬运。
 
-![img](3143301-20260922101419862-926231494.png)
+![img](/assets/img/posts/essay-reading/3143301-20260922101419862-926231494.png)
 
 ##### 专家对之间激活的亲和性（论文 Ob5）
 
@@ -239,9 +238,9 @@ media_subpath: /assets/img/posts/essay-reading
 - die（晶粒）：晶圆上蚀刻或印刷的单个集成电路。
 - chip（芯片）：经过封装后的晶粒，封装提供保护、电气连接和安装点。
 
-![img](3143301-20260927205243489-820026031.png)
+![img](/assets/img/posts/essay-reading/3143301-20260927205243489-820026031.png)
 
-![img](3143301-20260927205809723-1688076392.png)
+![img](/assets/img/posts/essay-reading/3143301-20260927205809723-1688076392.png)
 
 ### 未来 GPU 架构的趋势
 
@@ -262,7 +261,7 @@ media_subpath: /assets/img/posts/essay-reading
   - 远程数据访问跨芯片间链路多跳实现，导致更高延迟。
   - 多个芯片同时远程 HBM 访问导致带宽冲突与流量拥塞，进一步降低表现。
 
-![img](3143301-20260922143419462-618890738.png)
+![img](/assets/img/posts/essay-reading/3143301-20260922143419462-618890738.png)
 
 #### 晶圆级别 GPU 编程模型的背景
 
@@ -300,7 +299,7 @@ media_subpath: /assets/img/posts/essay-reading
 
 ### 框架设计
 
-![img](3143301-20260922143419462-618890738.png)
+![img](/assets/img/posts/essay-reading/3143301-20260922143419462-618890738.png)
 
 结合代码：
 - [wafer_scale_gpu_moe_sim](https://github.com/zhongkaiyu/waferscale_gpu_moe_sim)
@@ -330,13 +329,13 @@ media_subpath: /assets/img/posts/essay-reading
 
 - 全局 CP 数据与 PDU 预测表。
 
-![img](3143301-20260927213915590-427505221.png)
+![img](/assets/img/posts/essay-reading/3143301-20260927213915590-427505221.png)
 
 - 全局 CP 数据：
   - 专家分布表存储**专家的初始所在芯片 ID 与分布状况**。分布状况用 n 位二进制码表示，1 表示专家出现在对应位的芯片上。
   - 跨 token 热力图记录专家随时间的激活模式，提供预测生成的历史数据。
 
-![img](3143301-20260927214157956-1061388799.png)
+![img](/assets/img/posts/essay-reading/3143301-20260927214157956-1061388799.png)
 
 - PDU 预测表：
   - `cp_en`：代表“专家是否需要缓存到本地”。由全局 CP 计算并传递到每个芯片。
@@ -344,7 +343,7 @@ media_subpath: /assets/img/posts/essay-reading
 
 #### kernel 启动时的工作流
 
-![img](3143301-20260927214942944-1689895313.png)
+![img](/assets/img/posts/essay-reading/3143301-20260927214942944-1689895313.png)
 
 - (1) kernel 启动。
   - CP 执行**任务分配算法**，将 MoE kernel 分解成**每个芯片的子 kernel**。
@@ -356,7 +355,7 @@ media_subpath: /assets/img/posts/essay-reading
 
 #### 远程数据访问与本地数据访问的数据流
 
-![img](3143301-20260927215522100-253960991.png)
+![img](/assets/img/posts/essay-reading/3143301-20260927215522100-253960991.png)
 
 远程数据访问，关注图中**绿色**数字与箭头：
 
@@ -421,7 +420,7 @@ media_subpath: /assets/img/posts/essay-reading
   - TSMC SoW：8×3 2D mesh。
   - 每个 chiplet H100-like：1000 TFLOPs FP16，80GB HBM，3.35TB/s 本地 HBM 带宽，1.7TB/s inter-die 带宽。
   - Dojo-Enhanced：每 die B300-like，8TB/s DRAM BW，2TB/s D2D BW，180GB，4500 TFLOPs。
-  - ![img](3143301-20261004152641474-959058597.png)
+  - ![img](/assets/img/posts/essay-reading/3143301-20261004152641474-959058597.png)
 - Baseline：
   - Base：EP-like 数据放置，每个 die 等量专家，但不考虑专家放置，所有 die 处理相同专家计算。
   - EP：每个专家计算分配到其所在 die，消除 D2D 通信，但可能严重负载不均。
@@ -431,7 +430,7 @@ media_subpath: /assets/img/posts/essay-reading
 - 模型与工作负载：Qwen3 与 DeepSeek V3 真实 trace，MMLU、MMLU Pro、ChineseSimpleQA、LiveCodeBench，>24,000 请求/模型。
 - 结果：
   - Allo+Pred 吞吐提升：Allo 为本文的分配策略，pred 为本文的预测策略。
-    - ![img](3143301-20261004152848561-1694518954.png)
+    - ![img](/assets/img/posts/essay-reading/3143301-20261004152848561-1694518954.png)
   - 芯片架构：
     - Dojo：6.0×
     - TSMC：7.5×
@@ -440,15 +439,15 @@ media_subpath: /assets/img/posts/essay-reading
     - Pred Only 降低 4.5×。
     - Allo Only 降低 142×。
     - Allo+Pred 降低 213×。
-    - ![img](3143301-20261004152900458-1255457205.png)
+    - ![img](/assets/img/posts/essay-reading/3143301-20261004152900458-1255457205.png)
   - DRAM 访问分解。：
     - 分解成本地读，远程读和本地写。
     - 多数远程读转为本地读。
-    - ![img](3143301-20261004153133329-1882676774.png)
+    - ![img](/assets/img/posts/essay-reading/3143301-20261004153133329-1882676774.png)
   - Host CPU 实现开销：
     - Dojo：DeepSeek 5.2%–6.4%，Qwen3 11.1%–14.2%。
     - Dojo-Enhanced：DeepSeek 19.3%–23.8%，Qwen3 42.0%–51.6%。
-    - ![img](3143301-20261004153217373-1064852251.png)
+    - ![img](/assets/img/posts/essay-reading/3143301-20261004153217373-1064852251.png)
   - 面积与功耗：总开销 <0.04%。
 
 ## Case Study II: 真实 GPU 集群上的 Prefill-Guided Decode 专家放置
@@ -493,7 +492,7 @@ media_subpath: /assets/img/posts/essay-reading
 
 ### 结果
 
-![img](3143301-20261004153633307-1954826543.png)
+![img](/assets/img/posts/essay-reading/3143301-20261004153633307-1954826543.png)
 
 - Remap 与 Dup 相对 Default 分别加速 **15.5%** 和 **12.5%**。
 - 相对 Worst 超过 **2×**。

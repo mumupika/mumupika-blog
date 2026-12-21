@@ -4,7 +4,6 @@ date: 2026-11-28 19:31:42 +0800
 categories: ["Notes", "Computer-Arch"]
 math: true
 published: true
-media_subpath: /assets/img/posts/notes-computer-arch
 ---
 
 ## 计算机
@@ -46,7 +45,7 @@ media_subpath: /assets/img/posts/notes-computer-arch
 
 > 很多人认为 TPU 是 MISD 的代表——数据二维流动，激励与权重流经每一个 MAC 单元，相当于执行单一的指令运算（乘累加），多条数据流。但是笔者认为 TPU 应该是 SIMD 架构 或者 MIMD 架构。对于脉动阵列，唯一的指令就是对多条数据流进行乘累加。
 
-![img](3143301-20261120143959729-1583346557.png)
+![img](/assets/img/posts/notes-computer-arch/3143301-20261120143959729-1583346557.png)
 
 
 ## 编程语言层级

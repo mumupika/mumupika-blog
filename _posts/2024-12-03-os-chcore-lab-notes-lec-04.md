@@ -4,7 +4,6 @@ date: 2024-12-03 11:38:24 +0800
 categories: ["OS", "Chcore-Lab-Notes"]
 math: true
 published: true
-media_subpath: /assets/img/posts/os-chcore-lab-notes
 ---
 
 (参考来源：上海交通大学并行与分布式系统研究所+操作系统课程ppt)
@@ -19,11 +18,11 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 (1) 用户与操作系统之间，类似于过程调用的接口
 (2) 通过受限的方式访问内核提供的服务
 
-![alt](upload_cb06ea284206ed0e2d6a1f59bed800f7.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_cb06ea284206ed0e2d6a1f59bed800f7.png)
 
 #### 4.1.2 AArch64下常见的Linux系统调用
 
-![alt](upload_da2ced7825e173b5eb91a960fb8851d8.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_da2ced7825e173b5eb91a960fb8851d8.png)
 
 #### 4.1.3 系统调用举例
 
@@ -79,11 +78,11 @@ main:
 
 #### 4.1.4 如何跟踪系统调用
 
-![alt](upload_8469d20e2a8859e2820dc97f94bc770b.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_8469d20e2a8859e2820dc97f94bc770b.png)
 
 #### 4.1.5 系统调用流程图
 
-![alt](upload_717f54ef289f7a731d7c79682eb3f94c.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_717f54ef289f7a731d7c79682eb3f94c.png)
 
 ### 4.2 系统调用优化(Virtual Dynamic Shared Object)
 
@@ -111,7 +110,7 @@ main:
 
 #### 4.2.3 Linux的vDSO
 
-![alt](upload_97573f2ab9b56482460afb376e3170cd.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_97573f2ab9b56482460afb376e3170cd.png)
 
 ### 4.3 系统调用优化：FLEX-SC
 
@@ -136,15 +135,15 @@ main:
 
 #### 4.3.3 exception less system call
 
-![alt](upload_bda7d15f6a1f44abbc0c5b61dcdf1d8e.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_bda7d15f6a1f44abbc0c5b61dcdf1d8e.png)
 
 #### 举例
 
-![alt](upload_7e7d113fc3f3847aff52e9ea5773fa05.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_7e7d113fc3f3847aff52e9ea5773fa05.png)
 
 #### Kernel 填充syscall的返回值
 
-![](upload_32860a640493336740aeaccaf6d7b93d.png)
+![](/assets/img/posts/os-chcore-lab-notes/upload_32860a640493336740aeaccaf6d7b93d.png)
 
 #### 4.3.4 单核上的单线程/多线程系统调用
 
@@ -159,13 +158,13 @@ main:
 
 ### 4.4 从应用视角看操作系统抽象
 
-![alt](upload_ac74cca6ef2ffc84dcf1e5327b0f94eb.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_ac74cca6ef2ffc84dcf1e5327b0f94eb.png)
 
 #### 4.4.1 进程
 
 ##### 1. 分时复用有限的CPU资源
 
-![alt](upload_58dac4fc34b3465760e7761c57bedf18.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_58dac4fc34b3465760e7761c57bedf18.png)
 
 (1) CPU核心数量少于应用程序数量，如何运行？
 (2) 单个CPU核心如何运行多个应用程序？
@@ -176,7 +175,7 @@ main:
 -- 运行时间片（例如100ms）
 (3) 高频切换：看起来是多个应用“同时”执行
 
-![alt](upload_656b68a5f627f13f37d930c749c34310.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_656b68a5f627f13f37d930c749c34310.png)
 
 ##### 2. 应用程序与进程
 
@@ -229,11 +228,11 @@ main:
 
 #### 举例1
 
-![alt](upload_270abea050efa217301e919da3d54794.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_270abea050efa217301e919da3d54794.png)
 
 #### 举例2
 
-![alt](upload_8694384f71351505eb1ef4c7f10bf221.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_8694384f71351505eb1ef4c7f10bf221.png)
 
 ### 4.6 进程相关接口
 
@@ -247,17 +246,17 @@ main:
 (1) 返回调用进程父进程的PID
 (2) 父进程：创建该进程的进程
 
-![alt](upload_52f0b05fa5d6baf5b8a685fc8e158637.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_52f0b05fa5d6baf5b8a685fc8e158637.png)
 
 #### 4.6.2 Exit 函数
 
-![alt](upload_b3d0545ad77cd5c672ee37febd7d0a91.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_b3d0545ad77cd5c672ee37febd7d0a91.png)
 
 exit函数终止进程并带上一个status状态
 
 #### 4.6.3 Fork 函数
 
-![alt](upload_9323d623ca2fa00eb92e2220230f118d.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_9323d623ca2fa00eb92e2220230f118d.png)
 
 - 调用一次
 (1) 在父进程中
@@ -266,14 +265,14 @@ exit函数终止进程并带上一个status状态
 (2) 在子进程中，返回0
 - **返回值**提供了唯一明确地区分父进程和子进程执行的方法
 
-![alt](upload_b43419cf6b3fbef06d3405ea447717ad.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_b43419cf6b3fbef06d3405ea447717ad.png)
 
-![alt](upload_af9c19a9846b69077e1437df5b825947.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_af9c19a9846b69077e1437df5b825947.png)
 
 #### 4.6.4 execve 函数
 
-![alt](upload_1f8d9d3fb3106e394ab7d63b281fc355.png)
-![alt](upload_d712f95ff41c901f6f39cda11534eb3b.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_1f8d9d3fb3106e394ab7d63b281fc355.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_d712f95ff41c901f6f39cda11534eb3b.png)
 
 - 加载和运行
 (1) filename:可执行文件名;argv:参数列表，envp:环境变量列表
@@ -298,8 +297,8 @@ exit函数终止进程并带上一个status状态
 
 #### 4.6.6 waitpid函数
 
-![alt](upload_d4397fe6fe016395b24cadcf6d8f2e4d.png)
-![alt](upload_7d4e185386c66d99987ee6168017ce6a.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_d4397fe6fe016395b24cadcf6d8f2e4d.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_7d4e185386c66d99987ee6168017ce6a.png)
 
 返回值：成功返回子进程 PID，出错返回 -1
 
@@ -324,12 +323,12 @@ exit函数终止进程并带上一个status状态
 
 #### 4.6.7 小结
 
-![alt](upload_7de33d86ae26053d6f9839e193da161c.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_7de33d86ae26053d6f9839e193da161c.png)
 
 ### 4.7 内存
 
-![alt](upload_98a946e3de862bf2a00d4bfb056fca08.png)
-![alt](upload_38443622f076d2e73f71c27fe607d24d.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_98a946e3de862bf2a00d4bfb056fca08.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_38443622f076d2e73f71c27fe607d24d.png)
 
 #### 4.7.1 虚拟内存
 
@@ -343,11 +342,11 @@ exit函数终止进程并带上一个status状态
 
 #### 4.7.2 虚拟内存和物理内存
 
-![alt](upload_ed945430091b2142f8d1945a51300ce2.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_ed945430091b2142f8d1945a51300ce2.png)
 
 #### 虚拟内存具有独立而统一的地址空间
 
-![alt](upload_1b608dc7315547940b42c21db4a47daf.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_1b608dc7315547940b42c21db4a47daf.png)
 
 ### 5. ELF 文件格式
 
@@ -369,7 +368,7 @@ exit函数终止进程并带上一个status状态
 
 #### 5.3 ELF格式：可重定位目标文件
 
-![alt](upload_3c18c78f54f8d13a840c55f968276c23.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_3c18c78f54f8d13a840c55f968276c23.png)
 
 (1) ELF 头部(ELF Header)
 
@@ -390,7 +389,7 @@ exit函数终止进程并带上一个status状态
 - 每一个节都有一个节头部描述
 -- 节头部的一项
 
-![alt](upload_4d842291de3d3f9193438ed4234a366f.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_4d842291de3d3f9193438ed4234a366f.png)
 
 - sh_name
 -- 节名称（在.strtab节中的偏移）
@@ -410,7 +409,7 @@ exit函数终止进程并带上一个status状态
 - 表示符号名或节名
 -- 使用时记录字符串在表中的偏移（index）
 
-![alt](upload_0901d643d24c9cf15226fbce38e15eb8.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_0901d643d24c9cf15226fbce38e15eb8.png)
 
 (4) 用以调试的节
 
@@ -432,9 +431,9 @@ exit函数终止进程并带上一个status状态
 
 #### 5.4 可执行目标文件
 
-![alt](upload_e4b4b7ba63a535a20f9647a3f55f0cc6.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_e4b4b7ba63a535a20f9647a3f55f0cc6.png)
 
-![alt](upload_5265182de00589a21d3b2089d0078862.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_5265182de00589a21d3b2089d0078862.png)
 
 - ELF头部（ELF header）
 -- 整体信息
@@ -445,7 +444,7 @@ exit函数终止进程并带上一个status状态
   - 每个条目的大小（e_phentsize）
   - 条目数量（e_phnum）
 
-![alt](upload_06fef7f4fdeb92f289ac8130fd6d02d5.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_06fef7f4fdeb92f289ac8130fd6d02d5.png)
 
 #### 程序头部表
 
@@ -467,9 +466,9 @@ p_flags
 -- 段起始地址的对齐要求
 通常为2^12 (4K) 或 2^21 (2M)
 
-![alt](upload_ab75f250ee4130e35b954fba70c97fa7.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_ab75f250ee4130e35b954fba70c97fa7.png)
 
-![alt](upload_9ae8cb836b18dfd45ea7774c9e389a7e.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_9ae8cb836b18dfd45ea7774c9e389a7e.png)
 
 ### 6. 文件
 
@@ -507,7 +506,7 @@ p_flags
 -- /：代表根目录
 -- 每个文件都是根目录直接或间接的后代
 
-![alt](upload_99d1d6efa01e001cb584f454a72ce552.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_99d1d6efa01e001cb584f454a72ce552.png)
 
 #### 6.5 文件类型3
 
@@ -528,7 +527,7 @@ p_flags
   - 应用可以通过seek函数，显式改变当前文件内偏移k
   - 应用只需要记录内核返回的文件标识符
 
-![alt](upload_08817623ef3b3f8f746b64d23d5829c1.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_08817623ef3b3f8f746b64d23d5829c1.png)
 
 #### 6.7 关闭文件
 
@@ -540,7 +539,7 @@ p_flags
 -- 内核关闭所有打开的文件
 -- 内核释放内存资源
 
-![alt](upload_c0dd576f1bf13cda10d808cb326cdb38.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_c0dd576f1bf13cda10d808cb326cdb38.png)
 
 #### 6.8 读写文件
 
@@ -551,9 +550,9 @@ p_flags
   - EOF可以被应用检测
   - 但是文件末尾实际上不存在EOF字符
 
-![alt](upload_f3204ebe611050eda78bbbbe53632594.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_f3204ebe611050eda78bbbbe53632594.png)
 
-![alt](upload_e40193dc77d551ae4b4756b930dccbf2.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_e40193dc77d551ae4b4756b930dccbf2.png)
 
 #### 6.9 文件：对所有设备的抽象
 
@@ -564,10 +563,10 @@ p_flags
 - 其他设备
 -- 同样是fd
 
-![alt](upload_6be02c10e55acbdb16f7dc060a807178.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_6be02c10e55acbdb16f7dc060a807178.png)
 
 #### 6.10 操作系统设备的示例
 
-![alt](upload_4411a998450e70c79afdcb453723c116.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_4411a998450e70c79afdcb453723c116.png)
 
-![alt](upload_a95ee425457ba64c116c69ada892a92b.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_a95ee425457ba64c116c69ada892a92b.png)

@@ -4,7 +4,6 @@ date: 2025-03-04 20:57:42 +0800
 categories: ["DataBase"]
 math: true
 published: true
-media_subpath: /assets/img/posts/database
 ---
 
 参考书目：《数据库系统概念》第7版，机械工程出版社
@@ -69,7 +68,7 @@ Reference: *Database System Concepts, 7th Edition*
   - **逻辑层(logical level)**。描述了存储什么数据，以及存储数据的相互关系。逻辑层不需要了解物理层的具体实现，称为*物理数据独立性（physical data independence）*。
   - **视图层(view level)**。最高层次的抽象，只描述数据库的某个部分。
 
-![img](3143301-20250223154418718-494789532.png)
+![img](/assets/img/posts/database/3143301-20250223154418718-494789532.png)
 
 ### 1.3.4 实例和模式
 
@@ -169,9 +168,9 @@ where instructor.dept_name = 'history';
 
 ## 1.7 数据库和应用体系结构
 
-![img](3143301-20250224205708111-2032505299.png)
+![img](/assets/img/posts/database/3143301-20250224205708111-2032505299.png)
 
 - 进行并行/分布式部署。
 - 二层和三层体系结构，现在一般为三级体系结构。
 
-![img](3143301-20250224205801634-846356118.png)
+![img](/assets/img/posts/database/3143301-20250224205801634-846356118.png)

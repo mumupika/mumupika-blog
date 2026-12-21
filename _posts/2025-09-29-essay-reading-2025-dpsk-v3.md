@@ -4,7 +4,6 @@ date: 2025-09-29 23:46:26 +0800
 categories: ["Essay-Reading", "2025"]
 math: true
 published: true
-media_subpath: /assets/img/posts/essay-reading-2025
 ---
 
 加班快乐...
@@ -50,15 +49,15 @@ $$
 
 下面是新旧结构的对比。上图为新的结构。下图为曾经的旧结构。
 
-![img](3143301-20250929224831916-806254405.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20250929224831916-806254405.png)
 
-![img](3143301-20250919093414089-1126982522.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20250919093414089-1126982522.png)
 
 #### 在MLA下实例化DSA
 
 为了考虑从v3.1继续训练，需要基于MLA上实例化DSA。在kernel层面，每一个KV项都需要在多个查询之间共享，提升计算效率。因此，我们在MLA的MQA模式上部署了DSA。这样每一个**潜在层(latent vector)**将会在每个头之间共享（多个头共用一个潜在向量 $c_i$， 也就是多个头——多个Query， 共用一个KV）。
 
-![img](3143301-20250929234420657-483858818.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20250929234420657-483858818.png)
 
 ## 训练
 
@@ -120,4 +119,4 @@ $$
 
 - 推理开销从原先的 $O(L^2)$ (原先需要计算所有的 token，长度为 L) 变成 $O(Lk)$ (Q token长度不变，但是KV低秩投影token通过lightning indexer选择K个)。对于lightning indexer，其计算复杂度仍然为 $O(L^2)$，但是因为其具有的头数量比原先的MLA头数量少，因此常数因子的减少也显著提升了其计算效率。
 
-![img](3143301-20250929234138558-1072446238.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20250929234138558-1072446238.png)

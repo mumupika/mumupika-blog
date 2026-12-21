@@ -4,7 +4,6 @@ date: 2024-12-04 17:03:23 +0800
 categories: ["OS", "Chcore-Lab-labs"]
 math: true
 published: true
-media_subpath: /assets/img/posts/os-chcore-lab-labs
 ---
 
 前言：timeout情况不再赘述。
@@ -165,7 +164,7 @@ Chcore通过能力组机制管理所有的系统资源，能力组本身只是�
 4. 对所有对象的取用和返还都使用引用计数进行追踪。当引用计数为0后，当内核垃圾回收器唤醒后，会自动回收.
 5. 能力组内的能力具有权限，表明该能力是否能被共享(CAP_RIGHT_COPY)以及是否能被删除(CAP_RIGHT_REVOKE)
 
-![img](3143301-20241122110857244-1356922620.jpg)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241122110857244-1356922620.jpg)
 
 ```c
 struct object {
@@ -336,19 +335,19 @@ ramdisk_cpio-->chcore_libc
 
 我们首先先看一下我们的能力组和对象的相关结构。
 
-![img](3143301-20241202182100097-73770301.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241202182100097-73770301.png)
 
 我们可以看见，object（对象）可以看作是一切系统资源的基类，其中在`object_type`中有着其派生出来的类别，包括能力组，线程，连接，提示，中断请求(irq)，物理内存对象(pmo),虚拟地址空间等。object对象中，`type`指明了该对象的类型，`size`是大小，`copies_head`提供了从链表中获取该资源的方式（可以说是后门hhh），`copies_lock`是锁结构，用于保证多线程访问和共享安全。`refcount`可以用于垃圾回收装置(gc)，而真正的内容存储在64位的`opaque`内存中。
 
 接下来我们来看`cap_group`的相关定义。
 
-![img](3143301-20241202182909830-1569002373.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241202182909830-1569002373.png)
 
 首先是有关object的链表结构的定义，这里定义了能力组指向的链表，以及链表的每个槽slot指向的object。object_slot内储存着slot的id，所属于的能力组，所含有的object，索引方式copies，以及对象所拥有的权力(不是“利”)。在`kernel/user-include/uapi/types.h`中的注释中我们可以发现：该权力分为两类,一种是对象独有的权力，一种是普遍的权力。这会在后面有所体现。
 
 ![img](https://img2023.cnblogs.com/blog/3143301/202412/3143301-20241202183358523-799994843.png)
 
-![img](3143301-20241122110857244-1356922620.jpg)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241122110857244-1356922620.jpg)
 
 接下来就是有关能力组的定义。如上图所示，首先，能力组包含了slot_table. 其次，`thread_cnt`记录了该能力组所拥有的线程的数目。`badge`是全局的id，由procmgr设置,也可以视为内核态的id。`pid`则是用户态中该进程的id。
 
@@ -517,7 +516,7 @@ struct cap_group *create_root_cap_group(char *name, size_t name_len)
 ---
 > 附录：不想阅读这部分的可以跳过。我们将会结合`capability.c`来梳理整个流程。创建一个进程后，用户态下陷到内核态，接下来就会在内核态创建该进程的PCB内核态部分。
 
-![img](3143301-20241202195423675-1536867569.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241202195423675-1536867569.png)
 
 1. 判断内核是否能够唤起创建能力组。采用`hook_sys_create_cap_group`。
 2. 从用户态中的`proc_cap`部分获取信息，传递到内核态。
@@ -554,21 +553,21 @@ struct cap_group *create_root_cap_group(char *name, size_t name_len)
 接下来我们需要完成3，4，5步来完成我们根进程的第一个线程。
 首先，我们先了解我们的ELF文件。可以参见[咪啪魔女的blog](https://www.cnblogs.com/timothy020/p/18579740), 也可以参见[Lec 04 系统调用](https://www.cnblogs.com/mumujun12345/p/18541614)的第五节。我们的ELF文件具有如下的格式：
 
-![img](3143301-20241202214841476-8699258.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241202214841476-8699258.png)
 
 其次，我们来到我们的`create_root_thread`函数中。
 
 1.我们需要将我们的启动服务（也就是`procmgr`）的ELF头部加载进入我们的内存中。因为这是我们的根进程。如下图所示。
 
-![img](3143301-20241202215428796-236333116.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241202215428796-236333116.png)
 
 2.然后为我们的根进程内的第一个线程创建所属于的能力组，并且分配和初始化虚拟内存空间。
 
-![img](3143301-20241202215753219-1615527760.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241202215753219-1615527760.png)
 
 3.接下来创建物理内存对象，创建页表，建立物理内存与虚拟内存之间的映射。
 
-![img](3143301-20241202215606731-2117167845.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241202215606731-2117167845.png)
 
 4.创建线程（线程也是对象），然后正式进入加载程序ELF的程序头部表部分。
 其实程序都给我们一个例子。我们有：
@@ -651,7 +650,7 @@ struct cap_group *create_root_cap_group(char *name, size_t name_len)
 
 6.接下来设置虚拟空间的权限。因为这是程序头部表部分，需要让程序能够对虚拟空间进行读写和执行。回顾我们在lab2中设置flag的经验，我们采用或的方式设置。（位于`OS-Course-Lab/lab2/kernel/mm/vmspace.c`）中。
 
-![img](3143301-20241202223719100-1193538380.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241202223719100-1193538380.png)
 
 因此我们有：
 
@@ -689,7 +688,7 @@ int procmgr_launch_process(int argc, char **argv, char *name,
 
 接下来从文件中读取elf的文件头，再根据文件头读取elf程序文件。
 
-![img](3143301-20241202230309734-546764617.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241202230309734-546764617.png)
 
 随后进入到启动进程部分。首先检查是否有父节点（是否是一个进程唤起的子线程，例如fork）。接着就是创建线程节点。一样的过程（分配object，初始化进程节点）。
 
@@ -707,13 +706,13 @@ int procmgr_launch_process(int argc, char **argv, char *name,
 
 首先，我们需要回顾我们的上下文结构。
 
-![img](3143301-20241203003731523-1896720741.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241203003731523-1896720741.png)
 
 在进行上下文切换时，我们需要保存上述的通用寄存器，特殊寄存器中的用户栈寄存器（我们的stack虚拟地址）以及系统寄存器中用于保存PC（也就是我们传进来的**函数的虚拟地址**）和PSTATE的寄存器。此时进行初始化的时候，应该设定我们的PSTATE在用户态上，也就是`SPSR_EL0t`.
 
-![img](3143301-20241203014403899-1740491752.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241203014403899-1740491752.png)
 
-![img](3143301-20241203014437001-1940346148.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241203014437001-1940346148.png)
 
 这样初始化就可以直接完成如下：
 
@@ -795,7 +794,7 @@ end
 
 在 AArch64 架构中，异常是指低特权级软件（如用户程序）请求高特权软件（例如内核中的异常处理程序）采取某些措施以确保程序平稳运行的系统事件，包含**同步异常**和**异步异常**：
 
-![img](3143301-20241203083601711-1578959773.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241203083601711-1578959773.png)
 
 - 同步异常：通过直接执行指令产生的异常。同步异常的来源包括同步中止（synchronous abort）和一些特殊指令。当直接执行一条指令时，若取指令或数据访问过程失败，则会产生同步中止。此外，部分指令（包括 `svc` 等）通常被用户程序用于主动制造异常以请求高特权级别软件提供服务（如系统调用）。
 - 异步异常：与正在执行的指令无关的异常。异步异常的来源包括普通中 IRQ、快速中断 FIQ 和系统错误 SError。IRQ 和 FIQ 是由其他与处理器连接的硬件产生的中断，系统错误则包含多种可能的原因。本实验不涉及此部分。
@@ -852,9 +851,9 @@ Hello userland!
 首先我们先完成异常进入和异常退出部分。
 这一部分可以直接参照书本上的内容。首先，进入异常处理前需要进行**保存上下文**，然后进行异常处理。最后**恢复上下文**。我们有：
 
-![img](3143301-20241203084441800-1926808768.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241203084441800-1926808768.png)
 
-![img](3143301-20241203085030447-1836903086.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241203085030447-1836903086.png)
 
 先保存x0——x29通用寄存器，再保存x30和三个寄存器(用户栈寄存器SP_EL0,PC寄存器ELR_EL1和用户状态寄存器SPSR_EL0)。恢复时先恢复x30和三个寄存器，再恢复x0-x29.
 
@@ -936,7 +935,7 @@ Hello userland!
 
 需要注意的是，在sync_el1h类型的异常，跳转到C函数后，退出异常前需要保存好返回值。（如注释里所说）。因为大部分的sync错误来源于以下四种情况,因此需要储存好我们的返回值。
 
-![img](3143301-20241203092703610-162908534.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241203092703610-162908534.png)
 
 这样我们将会有以下方式：
 
@@ -971,7 +970,7 @@ sync_el1h:
 需要注意的是，我们是**直接将数据存入内存（内核栈）中**。我们可以发现，x22负责与ELR_EL1进行交互，而x22读写的内存为`[sp, #16 * 16]`。在多线程情况下，线程将会对**内存（内核栈）进行读写**，而当前核内的系统寄存器对其他核（其他线程）不可见。这就意味着给ELR_EL1传递值时，应当存入其**访问的内存地址（内核栈）**，而不能存入当前的寄存器。否则可能会导致新的线程无法读取到ELR_EL1出现上下文丢失。
 严格按照下图进行上下文切换即可。
 
-![img](3143301-20241203182235057-1253640372.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241203182235057-1253640372.png)
 
 #### 用户态libc支持
 
@@ -996,37 +995,37 @@ sync_el1h:
 2.使用`printf_core()`函数检查相关的输入格式是否正确。
 3.调用`f->write`函数。此时，因为传入的流为`stdout`。这个定义于`stdout.c`文件中：
 
-![img](3143301-20241203114538497-59886005.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241203114538497-59886005.png)
 
 因此将会调用`__stdout_write`函数。随后调用到`__stdio_write`函数。
 
-![img](3143301-20241203121601724-775333678.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241203121601724-775333678.png)
 
 ![img](https://img2023.cnblogs.com/blog/3143301/202412/3143301-20241203115112185-450427677.png)
 
 4.此时将会调用系统服务，也就是定义在`syscall_dispatcher`中。`syscall`有宏定义：
 
-![img](3143301-20241203115001422-1022015255.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241203115001422-1022015255.png)
 
 5.这里首先根据宏定义确定具体的系统调用(syswritev)，随后确定参数量为3，因此最终调用`__syscall3`，随后在`case SYS_writev`下调用`__syscall6`.所以实际上对于需要x个参数的系统调用，需要传入x+1个参数，其中第一个参数为需要内核进行的具体系统调用函数类型。
 
-![img](3143301-20241203115304725-1059404721.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241203115304725-1059404721.png)
 
-![img](3143301-20241203130223272-351363867.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241203130223272-351363867.png)
 
 6.调用`chcore_write`函数，需要从我们的描述符中判断应该调用哪种write函数。我们有：
 
-![img](3143301-20241203115629444-485493376.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241203115629444-485493376.png)
 
-![img](3143301-20241203121212127-1319580597.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241203121212127-1319580597.png)
 
 7.此时我们的文件描述符是`STDOUT`，因此执行的`fd_ops`类中的`write`时，应该执行的是`stdout_ops`对象描述的`write`。我们再观察`stdout_ops`.
 
-![img](3143301-20241203121337541-387176071.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241203121337541-387176071.png)
 
 因此执行到了`chcore_stdout_write`函数。其相对地址在`user/chcore-libc/libchcore/porting/overrides/src/chcore-port/stdio.c`中。
 
-![img](3143301-20241203122752688-1352883188.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241203122752688-1352883188.png)
 
 > 在其中添加一行以完成系统调用，目标调用函数为内核中的 `sys_putstr`。使用 `chcore_syscallx` 函数进行系统调用。
 
@@ -1067,8 +1066,8 @@ int main()
 
 直接运行程序。
 
-![img](3143301-20241203123714065-1379846256.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241203123714065-1379846256.png)
 
 我们可以看到我们在userland后运行了hello chcore。
 
-![img](3143301-20241203123747894-1899458482.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20241203123747894-1899458482.png)

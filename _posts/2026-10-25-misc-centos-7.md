@@ -4,7 +4,6 @@ date: 2026-10-25 15:23:17 +0800
 categories: ["misc"]
 math: true
 published: true
-media_subpath: /assets/img/posts/misc
 ---
 
 在修复问题后，我把修复过程丢给 AI，让他帮助我总结了一下在编译 git-2.56 的过程中存在的问题与解决方法。其中，readelf 与 patchelf 起到了用户态下更换 glibc 的重要作用。编译过程中的 include 顺序也非常重要。

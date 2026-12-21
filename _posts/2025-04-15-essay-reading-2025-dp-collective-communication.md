@@ -4,7 +4,6 @@ date: 2025-04-15 15:33:56 +0800
 categories: ["Essay-Reading", "2025"]
 math: true
 published: true
-media_subpath: /assets/img/posts/essay-reading-2025
 ---
 
 - 数据并行，分布式数据并行和集合通信
@@ -12,9 +11,9 @@ media_subpath: /assets/img/posts/essay-reading-2025
 ## 常见的集合通信原语
 
 - pytorch DDP.
-- ![img](3143301-20250413141240883-702475544.png)
+- ![img](/assets/img/posts/essay-reading-2025/3143301-20250413141240883-702475544.png)
 - NCCL: 我们只需要再关注一个Reduce-scatter。
-- ![img](reducescatter.png)
+- ![img](/assets/img/posts/essay-reading-2025/reducescatter.png)
 
 ## DP 和 DDP 分别是怎么工作的？
 
@@ -31,7 +30,7 @@ Data Parallel数据并行存在主节点和工作节点。主要的工作方式�
 9. 将梯度规约到主节点上。（Reduce）
 10. 主节点更新模型。
 
-![img](3143301-20250413144744279-2033229842.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20250413144744279-2033229842.png)
 
 ### 很明显，代价是什么呢？
 
@@ -47,7 +46,7 @@ Data Parallel数据并行存在主节点和工作节点。主要的工作方式�
 - 前向传播。(并行地)前向传播计算，输出并计算损失。
 - **反向传播**。饭向传播过程中不仅计算梯度，也要对梯度进行**all-reduce**操作。
 
-![img](3143301-20250413145755575-215993256.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20250413145755575-215993256.png)
 
 - 并行地更新梯度。因为每个GPU上具有相同的模型初始参数，具有相同的梯度和更新策略，因此不需要进行同步。
 
@@ -55,8 +54,8 @@ Data Parallel数据并行存在主节点和工作节点。主要的工作方式�
 
 ### Ring 算法：基本形式
 
-![img](3143301-20250415152853242-768232964.png)
-![img](3143301-20250415152938347-1147353950.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20250415152853242-768232964.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20250415152938347-1147353950.png)
 
 - Step1: 针对于rank=r的worker：
   - 发送block r给rank=r+1的worker

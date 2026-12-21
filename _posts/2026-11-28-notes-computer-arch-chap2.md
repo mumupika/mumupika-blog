@@ -4,7 +4,6 @@ date: 2026-11-28 19:29:14 +0800
 categories: ["Notes", "Computer-Arch"]
 math: true
 published: true
-media_subpath: /assets/img/posts/notes-computer-arch
 ---
 
 **Memory Hierarchy Design.**
@@ -25,7 +24,7 @@ media_subpath: /assets/img/posts/notes-computer-arch
   - 局部性包括：**时间(temporal)** 和 **空间(spatial)**
   - 自上而下：**访问速度递减，内存大小递增，内存造价降低。**
 
-![img](3143301-20261121164603714-725673611.png)
+![img](/assets/img/posts/notes-computer-arch/3143301-20261121164603714-725673611.png)
 
 - 传统设计**优化内存访问时间**，考虑**缓存读写时间**、**命中率**、**未命中惩罚**。
 - 现代设计也需要考虑**功耗问题**
@@ -52,9 +51,9 @@ media_subpath: /assets/img/posts/notes-computer-arch
     - Tag 帮助我们找到对应组内的块；
     - offset 找到具体的数据在块内的地址。
 
-![img](3143301-20261121194335823-1245508825.png)
+![img](/assets/img/posts/notes-computer-arch/3143301-20261121194335823-1245508825.png)
 
-![img](3143301-20261121194618388-905360492.png)
+![img](/assets/img/posts/notes-computer-arch/3143301-20261121194618388-905360492.png)
 
 - 组通过取模方式寻找。每组有 n 个块/行 -> n 路组关联策略。
   - 只有一个组：全关联策略。
@@ -64,7 +63,7 @@ $$
 \text{(Block Address)}~MOD~\text{(Num of sets in Cache)}
 $$
 
-![img](3143301-20261121194028120-1771572676.png)
+![img](/assets/img/posts/notes-computer-arch/3143301-20261121194028120-1771572676.png)
 
 ### Cache Miss: 需要替换缓存块/行
 
@@ -78,7 +77,7 @@ $$
 - 除此之外还有很多 Cache Replacement 算法，见 Wikipedia[^3]。
 - 下图是每1000条指令的数据缓存在**不同关联策略+不同替换策略**下未命中次数。
 
-![img](3143301-20261121203304345-120907165.png)
+![img](/assets/img/posts/notes-computer-arch/3143301-20261121203304345-120907165.png)
 
 ### 写策略
 
@@ -230,7 +229,7 @@ $$
 - Flash 非易失存储，作为硬盘的替代
 - HBM 高带宽内存，用于搬运数据。
 
-![img](3143301-20261126125504816-911162964.png)
+![img](/assets/img/posts/notes-computer-arch/3143301-20261126125504816-911162964.png)
 
 ### 相关技术指标
 
@@ -242,7 +241,7 @@ $$
 
 ### SRAM
 
-![img](3143301-20261126160936347-456646819.png)
+![img](/assets/img/posts/notes-computer-arch/3143301-20261126160936347-456646819.png)
 
 - 6T 形成一个单元，这样可以防止信息在读取的时候被干扰。
 - 需要一定的功耗来维持数据。
@@ -251,26 +250,26 @@ $$
 
 ### DRAM
 
-![img](3143301-20261122182255328-279935685.png)
+![img](/assets/img/posts/notes-computer-arch/3143301-20261122182255328-279935685.png)
 
 - 1T 形成一块，作为一个电容来存储数据。一个 DRAM 阵列如下图所示：
 
-![img](3143301-20261126160927867-840078098.png)
+![img](/assets/img/posts/notes-computer-arch/3143301-20261126160927867-840078098.png)
 
 - 地址将分解成两部分：行地址选择与列地址选择。
   - 首先先根据行的解码器选择对应的行
   - 再根据对应的列解码器选择对应的列
   - 我们可以从下面的简单时序图中了解到这一点。图中 tRCD 表明了打开行以后，多久才能打开一列。CL 表示打开列之后，多久才能读写数据。
 
-![img](3143301-20261122184739510-1617389398.png)
+![img](/assets/img/posts/notes-computer-arch/3143301-20261122184739510-1617389398.png)
 
 - 打开行是破坏性操作，因此在关闭行的时候，我们需要进行 precharge（重新上电）操作，因此在打开下一行前需要有 tRP 上电时间。如下图所示。
 
-![img](3143301-20261122191445200-1761227509.png)
+![img](/assets/img/posts/notes-computer-arch/3143301-20261122191445200-1761227509.png)
 
 - 同时，在打开了当前bank的行后，想要打开相邻bank的行也需要 tRRD 时间。[^7]
 
-![img](3143301-20261122191712757-1092638638.png)
+![img](/assets/img/posts/notes-computer-arch/3143301-20261122191712757-1092638638.png)
 
 - 因为存在**行选择->下一行选择**的时间延迟，因此利用**局部性**能够降低访存开销。
 
@@ -314,7 +313,7 @@ $$
 - 一个周期内执行多次读写指令（前文的AMD Ryzen 9 9950X3D每周期 4 load + 2 store）导致我们需要 Cache 能够在一个周期内进行多次读写。因此需要增加多个读写端口。
 - 但是读写端口太贵 -> 折中方法时采用多内存组(bank)的方式。如下图所示：
 
-![img](3143301-20261122205902172-953248697.png)
+![img](/assets/img/posts/notes-computer-arch/3143301-20261122205902172-953248697.png)
 
 - 当单周期内的多次读写需要访问同一个bank的时候，我们就遇到了 bank conflict （组冲突）。根据**空间局部性**，如果相邻的 block 放在同一个 bank 中，这样的问题将大大增加。因此将它们分散开来时一种很好的选择。例如上图的取模分布：也称为顺序交叠。
 - 实际上CPU不会遇到很严重的 Cache bank conflict:
@@ -590,11 +589,11 @@ for (int i = 0; i < 3; i++) {
   - **解决**：L-H Scheme: Tag 和数据放置在同一行。打开行后寻找 Tag，再根据命中 Tag 寻找 data。
   - 利用的是前面我们说过的：访问一行内不同列的时间只需要 $tRCD$，而访问其他行则需要 $tRCD+tRP+tRCD$，差不多是 1/3 的时间差。
 
-![img](3143301-20261126111119514-1699747284.png)
+![img](/assets/img/posts/notes-computer-arch/3143301-20261126111119514-1699747284.png)
 
 - 更进一步：采用 **alloy Cache**。将 Tag 和 数据放在一个缓存块内，如下图所示。这样不仅降低了访问次数，也保住了命中率。
 
-![img](3143301-20261126111229184-890877094.png)
+![img](/assets/img/posts/notes-computer-arch/3143301-20261126111229184-890877094.png)
 
 - 当然，**权衡**一直存在。命中情况下的 Hit Time 减少了，Miss 的时候带来的惩罚也提升了。为了解决缺失时的两次访问的惩罚，加入了一个小型的**缺失预测**来实现在**预测缺失**情况下，第一次的 HBM 访问。
 
@@ -688,7 +687,7 @@ for (int i = 0; i < 3; i++) {
 
 #### 2. 怎么找到主存中的块？
 
-![img](3143301-20261126185854977-113513612.png)
+![img](/assets/img/posts/notes-computer-arch/3143301-20261126185854977-113513612.png)
 
 - 虚拟地址的组成：虚拟页号 + 页偏移。
 - 存储**下一级页表地址**或者**物理块起始地址**
@@ -700,7 +699,7 @@ for (int i = 0; i < 3; i++) {
 
 - 最常用的策略是 LRU 策略。在 Linux 操作系统中，通过两个双链表 `active` 和 `inactive` 来实现。通过标记位来实现页表在不同链表间的移动。
 
-![img](3143301-20261128103539870-1069794853.png)[^17]
+![img](/assets/img/posts/notes-computer-arch/3143301-20261128103539870-1069794853.png)[^17]
 
 - 但是最新的 Linux 系统已经采用了 MGLRU[^16] 的方式。我们这里不做过多的介绍。
 
@@ -718,11 +717,11 @@ for (int i = 0; i < 3; i++) {
   - 包含一个 Data，对应了翻译后的物理页号，保护域，使用位和脏位。
 - 下面是虚拟地址翻译->缓存结构的一张流程图[^18]。
 
-![img](3143301-20261128130611940-1079208683.png)
+![img](/assets/img/posts/notes-computer-arch/3143301-20261128130611940-1079208683.png)
 
 - 下面是采用了 VA->PA，以及 TLB 与 Page Table 的一张示意图。
 
-![img](3143301-20261128133002864-244485893.png)
+![img](/assets/img/posts/notes-computer-arch/3143301-20261128133002864-244485893.png)
 
 ### 权衡页面大小
 
@@ -753,7 +752,7 @@ for (int i = 0; i < 3; i++) {
   - 规定了四个特权级别：EL0~EL3，特权级别分别是：User Space, Kernel Space, Hypervisor 和 Secure Monitor. 权限级别由低到高。
   - 规定了四个安全状态：Secure, Non-secure, Realm, Root。
 
-![img](3143301-20261128160812243-1585689482.png)
+![img](/assets/img/posts/notes-computer-arch/3143301-20261128160812243-1585689482.png)
 
 - 翻译阶段。从阶段一的 VA->IPA/PA，到阶段二的 IPA->PA，形成交集权限。
 - 物理页的归属。翻译完成后，粒度保护检查(Granule Protection Check, GPC)再按照PA检查粒度保护表(Granule Protection Table, GPT)，判断粒度是否属于本次访问的物理地址空间，
@@ -812,7 +811,7 @@ for (int i = 0; i < 3; i++) {
 
 #### Arm Cortex A720 分页虚拟内存例子
 
-![img](3143301-20261128170516893-2015376274.svg)
+![img](/assets/img/posts/notes-computer-arch/3143301-20261128170516893-2015376274.svg)
 
 图中展示的是 4KB 页大小的情况下，Arm v9 架构确定的阶段一 VA->PA 的五级页表的一个翻译过程。PA 支持 48 位或者 52 位，每级页表有 512 个表项，因此每层 L{n} 都有 9 位。VA 的 63～48 位指定了储存第一级初始页表的页表基地址的页表基地址寄存器 TTBR。
 
@@ -825,15 +824,15 @@ for (int i = 0; i < 3; i++) {
 
 - 上述 4KB 页大小 PA 48 位的情况下的**下一级页表项**如下：
 
-![img](3143301-20261128172957148-1622917342.png)
+![img](/assets/img/posts/notes-computer-arch/3143301-20261128172957148-1622917342.png)
 
 - 大物理页块项如下：
 
-![img](3143301-20261128173159780-1947433007.png)
+![img](/assets/img/posts/notes-computer-arch/3143301-20261128173159780-1947433007.png)
 
 - 最后一级页表中的实际物理页项如下：
 
-![img](3143301-20261128173943816-811442969.png)
+![img](/assets/img/posts/notes-computer-arch/3143301-20261128173943816-811442969.png)
 
 Armv8-64 的表项描述符也通过 Upper 和 Lower Attributes 给出了不同的信息。主要包括（这部分通过文档表述，AI总结如下）：
 
@@ -849,11 +848,11 @@ Armv8-64 的表项描述符也通过 Upper 和 Lower Attributes 给出了不同�
 | Page level cache disabled | AttrIndx → MAIR | 用 Device/Non-cacheable 属性表达 |
 | Page level write through | AttrIndx → MAIR | 用 Write-Through 属性表达 |
 
-![img](3143301-20261128174153451-886781427.png)
+![img](/assets/img/posts/notes-computer-arch/3143301-20261128174153451-886781427.png)
 
 #### 总结：Arm Cortex A725 相关内存架构
 
-![img](3143301-20261128164142050-1733618069.png)
+![img](/assets/img/posts/notes-computer-arch/3143301-20261128164142050-1733618069.png)
 
 数据来自[^20]
 

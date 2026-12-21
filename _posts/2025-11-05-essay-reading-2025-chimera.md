@@ -4,7 +4,6 @@ date: 2025-11-05 13:38:17 +0800
 categories: ["Essay-Reading", "2025"]
 math: true
 published: true
-media_subpath: /assets/img/posts/essay-reading-2025
 ---
 
 针对大语言模型混合并行的通信融合
@@ -64,7 +63,7 @@ media_subpath: /assets/img/posts/essay-reading-2025
 分析了Megatron：在TP+SP时可以通过前向reduce-scatter反向all-gather的算子融合实现，减少all-reduce开销。（all-reduce需要进行两次ring，reduce-scatter只需要进行一次ring）。
 分析了S-Lora，将All-gather和All-reduce通过调整计算和通信顺序，减少一次通信开销。（实际上并没有减少，因为必然地baseline的Add操作需要等待All-reduce，All-reduce的时间开销大于All-gather，但是能够减少IDLE的时间占比）。
 
-![img](3143301-20251105110749503-1150441965.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20251105110749503-1150441965.png)
 
 文章指出这些都是基于观察而没有进行系统性的定义，或者提供一个全局的方法来消灭这些这些通信冗余。
 
@@ -84,7 +83,7 @@ media_subpath: /assets/img/posts/essay-reading-2025
 有关ring算法参见附录。
 更进一步地衡量所有的混合并行算法的开销：
 
-![img](3143301-20251105111806195-320895949.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20251105111806195-320895949.png)
 
 
 ### Chimera
@@ -97,17 +96,17 @@ media_subpath: /assets/img/posts/essay-reading-2025
 
 下图展示了融合算子的表现情况。
 
-![img](3143301-20251105113132689-2002411678.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20251105113132689-2002411678.png)
 
 #### Case I: PP + EP
 
-![img](3143301-20251105113239055-182184468.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20251105113239055-182184468.png)
 
 调整gating函数这样就可以融合P2P+all2all成为M2MS。
 
 #### Case II: SP + EP + SP
 
-![img](3143301-20251105133754429-130477217.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20251105133754429-130477217.png)
 
 重排+融合算子。
 
@@ -125,17 +124,17 @@ DP,TP,EP 在megatron LM中有详细介绍。笔者的学习：[megatron LM](http
 
 对于专家并行：专家并行最早来源于[Gshard](https://arxiv.org/abs/2006.16668)这篇论文，其中最为常用的通信为[alltoall](https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/usage/collectives.html#alltoall)通信。
 
-![img](3143301-20251028144827420-534999441.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20251028144827420-534999441.png)
 
 [上下文并行(CP, context parallelism)](https://arxiv.org/pdf/2411.01783)，主要也是针对不同rank上的运算。利用Q不变，KV流动或者Q流动，KV不变的方式，通过ring p2p attention的方式来获得运算的输出，一般用于推理，是序列并行的一种方式。
 
-![img](3143301-20251028145604358-1900123907.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20251028145604358-1900123907.png)
 
 序列并行SP主要有两篇文章进行了介绍: [Essay 1](https://arxiv.org/pdf/2105.13120)和[Essay 2](https://arxiv.org/pdf/2205.05198)。两篇文章虽然都是序列并行但解决的侧重点有所不同。前者主要解决**模型上下文过长**的问题，后者主要解决**模型的显存占用**问题。
 
 在文章一中，类似于CP，我们也采用ring p2p的方式传递K和V，Q不变。
 
-![img](3143301-20251028150225672-1518759089.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20251028150225672-1518759089.png)
 
 而在Megatron中，原本的TP将只会在Attention层执行。通过将权重Tensor进行纵向切割，输入tensor不切割的方式减少显存占用。
 
@@ -146,11 +145,11 @@ DP,TP,EP 在megatron LM中有详细介绍。笔者的学习：[megatron LM](http
 
 反向传播则与前向完全对偶。
 
-![img](3143301-20251028152321213-2031328637.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20251028152321213-2031328637.png)
 
 这里文章给我们提供了一张完整的图。
 
-![img](3143301-20251028164558893-613851740.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20251028164558893-613851740.png)
 
 ### 有关激活量分析(非论文部分)
 
@@ -166,7 +165,7 @@ DP,TP,EP 在megatron LM中有详细介绍。笔者的学习：[megatron LM](http
 
 接下来，我们根据原论文图中经典的方式来对各个层进行激活量的分析。这里采用**最经典的MHA模式**，不考虑MQA，GQA，MLA等KVCache优化方式和NSA，DSA等主流稀疏化操作。这一部分参考来源于[Essay 2](https://arxiv.org/pdf/2205.05198)。
 
-![img](3143301-20251029131905847-1945718950.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20251029131905847-1945718950.png)
 
 #### Part 1: 输入前的预处理部分(Input Embeddings)
 
@@ -178,7 +177,7 @@ DP,TP,EP 在megatron LM中有详细介绍。笔者的学习：[megatron LM](http
 
 对于LayerNorm，我们需要保留激励用于方向传播。因此这里将出现 $bsh$.
 接着，我们将进入attention块中。首先我们将进行的就是self-attention模块，而这一部分我们将会有如下的结构。
-![img](3143301-20251029132600886-1029082450.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20251029132600886-1029082450.png)
 
 - 对于投影矩阵变换，我们将需要 $bsh$ 保存输入。
 - 对于Q, K在执行 $QK^T$ 前，我们需要 $2bsh$ 的保存输入。
@@ -223,7 +222,7 @@ DP,TP,EP 在megatron LM中有详细介绍。笔者的学习：[megatron LM](http
 
 对于TP和SP，我们将具有相同的并行度t，并且在以下的层进行均分。我们具有如下的分割方式：
 
-![img](3143301-20251029190800295-299204297.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20251029190800295-299204297.png)
 
 这样对于所有的Layernorm,Dropout,attention,FFN(Moe)部分都将拥有 $t$ 的并行度。为此我们只需要将上面各个部分均除以 t 即可。需要注意的是，TP和SP的并行度虽然相同，但是**切割方式不同**，**通信方式**也完全不同。这里我们可以理解为：
 
@@ -238,14 +237,14 @@ DP,TP,EP 在megatron LM中有详细介绍。笔者的学习：[megatron LM](http
 
 NCCL提供了8种集合通信操作：`ncclAllReduce`, `ncclBroadcast`, `ncclReduce`, `ncclAllGather`, `ncclReduceScatter`, `ncclAlltoAll`, `ncclGather`, `ncclScatter`.
 
-- All Reduce: ![img](3143301-20251021202603220-1091515.png)
-- Broadcast: ![img](3143301-20251021202645452-1498682453.png)
-- Reduce: ![img](3143301-20251021202713739-783212292.png)
-- AllGather: ![img](3143301-20251021202739360-1176565227.png)
-- ReduceScatter: ![img](3143301-20251021202808030-677955788.png)
-- AlltoAll: ![img](3143301-20251021202832840-1084315329.png)
-- Gather: ![img](3143301-20251021202855474-275560023.png)
-- Scatter: ![img](3143301-20251021202916849-1182960889.png)
+- All Reduce: ![img](/assets/img/posts/essay-reading-2025/3143301-20251021202603220-1091515.png)
+- Broadcast: ![img](/assets/img/posts/essay-reading-2025/3143301-20251021202645452-1498682453.png)
+- Reduce: ![img](/assets/img/posts/essay-reading-2025/3143301-20251021202713739-783212292.png)
+- AllGather: ![img](/assets/img/posts/essay-reading-2025/3143301-20251021202739360-1176565227.png)
+- ReduceScatter: ![img](/assets/img/posts/essay-reading-2025/3143301-20251021202808030-677955788.png)
+- AlltoAll: ![img](/assets/img/posts/essay-reading-2025/3143301-20251021202832840-1084315329.png)
+- Gather: ![img](/assets/img/posts/essay-reading-2025/3143301-20251021202855474-275560023.png)
+- Scatter: ![img](/assets/img/posts/essay-reading-2025/3143301-20251021202916849-1182960889.png)
 
 除此之外，文章也介绍了p2p通信和many-to-many通信。这里我们只需要知道many-to-many scatter通信类似于**矩阵转置**即可。与all-to-all不同，many-to-many scatter并不是一个通信域内的通信，而是跨通信域的通信。
 
@@ -262,11 +261,11 @@ NCCL提供了8种集合通信操作：`ncclAllReduce`, `ncclBroadcast`, `ncclRed
 
 有关TP的通信模式解释如下图所示。
 
-![img](3143301-20251029203628368-220245451.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20251029203628368-220245451.png)
 
 对于SP：我们有 g：
 
-![img](3143301-20251030095201765-1477604092.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20251030095201765-1477604092.png)
 
 - 前向：$[Y, Y] = [[Y_1^s, Y_2^s], [Y_1^s, Y_2^s]]$ (all-gather)
 - 反向：$[\dfrac{\partial L}{\partial Y_1^s}, \dfrac{\partial L}{\partial Y_2^s}] = [\dfrac{\partial (L_1 + L_2)}{\partial Y_1^s}, \dfrac{\partial (L_1+L_2)}{\partial Y_2^s}]$ (Reduce-scatter)

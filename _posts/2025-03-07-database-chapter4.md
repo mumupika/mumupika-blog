@@ -4,7 +4,6 @@ date: 2025-03-07 14:24:13 +0800
 categories: ["DataBase"]
 math: true
 published: true
-media_subpath: /assets/img/posts/database
 ---
 
 参考书目：《数据库系统概念》第7版，机械工程出版社

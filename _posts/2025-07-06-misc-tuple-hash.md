@@ -4,7 +4,6 @@ date: 2025-07-06 23:14:38 +0800
 categories: ["misc"]
 math: true
 published: true
-media_subpath: /assets/img/posts/misc
 ---
 
 首先我们知道，对于一个哈希的重载，`std::hash` 是一个结构体，我们需要重载他的 `()` 来实现自己的哈希函数。我们的大概想法如下：

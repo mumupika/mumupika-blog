@@ -4,7 +4,6 @@ date: 2026-11-21 09:59:45 +0800
 categories: ["Notes", "Computer-Arch"]
 math: true
 published: true
-media_subpath: /assets/img/posts/notes-computer-arch
 ---
 
 > 教材：**第 7 版**（Hennessy / Patterson / Kozyrakis，2026，ISBN 978-0-443-15406-5）

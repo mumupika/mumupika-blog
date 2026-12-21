@@ -4,7 +4,6 @@ date: 2026-04-16 10:44:13 +0800
 categories: ["misc"]
 math: true
 published: true
-media_subpath: /assets/img/posts/misc
 ---
 
 二分查找是排列组合？总是写出死循环？笔者给出自认为的正确的二分查找思考方式。
@@ -181,13 +180,13 @@ return left;
 
 那么，我们有如下的示例：
 
-![img](3143301-20260416103252460-200458545.png)
+![img](/assets/img/posts/misc/3143301-20260416103252460-200458545.png)
 
-![img](3143301-20260416103846980-353099168.png)
+![img](/assets/img/posts/misc/3143301-20260416103846980-353099168.png)
 
 如果后者我们继续沿用左闭右开区间呢？稍微改一下循环不变量就好了。
 
-![img](3143301-20260416104411005-1193871807.png)
+![img](/assets/img/posts/misc/3143301-20260416104411005-1193871807.png)
 
 
 [^1]: [cpp_reference, Binary search operations (on partitioned ranges)](https://en.cppreference.com/w/cpp/algorithm.html)

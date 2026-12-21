@@ -4,7 +4,6 @@ date: 2025-01-11 13:16:37 +0800
 categories: ["OS", "Chcore-Lab-Notes"]
 math: true
 published: true
-media_subpath: /assets/img/posts/os-chcore-lab-notes
 ---
 
 ## License
@@ -32,7 +31,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 - 调度器分时复用，增加计算资源利用的效率
   - 通过调度策略，在进程需要等待的时候切换到其他进程执行。
 
-![img](3143301-20250111092554670-184488608.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250111092554670-184488608.png)
 
 - 局限： 但一进程无法利用多核资源
   - 一个进程同一时刻只能被调度到其中一个核上运行
@@ -56,7 +55,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 - 需要什么支持？
   - 处理器上下文：不同核心执行状态不同，需要独立处理器的上下文。
 
-![img](3143301-20250111093158400-1831707218.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250111093158400-1831707218.png)
 
 #### 1.4 线程：更加轻量级的运行时抽象
 
@@ -115,7 +114,7 @@ int main(int args, char *argv[])
 - exit会导致主线程和子线程全部终止。有可能会导致没有执行完成`printf`。
 - 解决办法：加入join操作。
 
-![img](3143301-20250111102317620-450363598.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250111102317620-450363598.png)
 
 #### 2.1 基于join的方法存在问题
 
@@ -167,7 +166,7 @@ int main() {
 - 内核中也有为线程准备的内核栈
 - 其他区域共享（数据，代码，堆）
 
-![img](3143301-20250111103625887-98874267.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250111103625887-98874267.png)
 
 #### 3.3 对比进程与线程
 
@@ -232,9 +231,9 @@ main:errno=12
 
 - 每个线程适应独立的内核栈
 
-![img](3143301-20250111105423439-609480893.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250111105423439-609480893.png)
 
-![img](3143301-20250111105522252-1194455896.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250111105522252-1194455896.png)
 
 #### 5.2 进行线程创建
 
@@ -244,7 +243,7 @@ main:errno=12
 2. 维护进程，线程关系
 3. 准备运行环境。
 
-![img](3143301-20250111105612288-1781250589.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250111105612288-1781250589.png)
 
 Linux中采用`clone`（本用于创建进程）实现。
 创建进程需要多个特殊标记。
@@ -258,8 +257,8 @@ Linux中采用`clone`（本用于创建进程）实现。
 
 不需要销毁虚拟地址空间vmspace
 
-![img](3143301-20250111111030414-1782654480.png)
-![img](3143301-20250111111036859-986063482.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250111111030414-1782654480.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250111111036859-986063482.png)
 
 #### 5.4 与进程管理接口的关系
 
@@ -284,7 +283,7 @@ Linux中采用`clone`（本用于创建进程）实现。
 
 #### 5.6 线程模型
 
-![img](3143301-20250111130956646-1687733327.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250111130956646-1687733327.png)
 
 ##### 多对一模型
 
@@ -314,4 +313,4 @@ Linux中采用`clone`（本用于创建进程）实现。
 - 内核态和PCB结构相似，进程和线程在linux中使用的是同一种数据结构，线程切换中使用
 - 应用态使用线程库定义。例如`pthread`结构体，可以认为是TCB（内核）的扩展
 
-![img](3143301-20250111131624607-352655058.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250111131624607-352655058.png)

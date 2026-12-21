@@ -4,7 +4,6 @@ date: 2025-01-11 18:11:44 +0800
 categories: ["OS", "Chcore-Lab-Notes"]
 math: true
 published: true
-media_subpath: /assets/img/posts/os-chcore-lab-notes
 ---
 
 ## License
@@ -22,7 +21,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 - 系统中的任务（线程，单线程进程）多于处理器数目
 - 对象：CPU执行的最小单元，可以是进程或线程，统一用“任务”描述。
 
-![img](3143301-20250111161648273-15513212.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250111161648273-15513212.png)
 
 - 决策：
   1. 下一个执行的任务
@@ -79,9 +78,9 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
     - SCHED_FIFO
     - SCHED_RR
 
-![img](3143301-20250111162602638-1013290119.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250111162602638-1013290119.png)
 
-![img](3143301-20250111162704700-214411414.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250111162704700-214411414.png)
 
 ### 2 经典调度
 
@@ -90,14 +89,14 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 - 简单，直观。
 - 平均周转，响应时间过长。
 
-![img](3143301-20250111162821692-1660694752.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250111162821692-1660694752.png)
 
 #### 2.2 短任务优先
 
 - 平均周转时间短
 - 不公平，任务饿死。平均响应时间过长。
 
-![img](3143301-20250111162919459-510574819.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250111162919459-510574819.png)
 
 #### 2.3 抢占式调度(Preemptive Scheduling)
 
@@ -111,7 +110,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 - 轮询：公平，平均响应时间短
 - 牺牲了周转时间。
 
-![img](3143301-20250111163948089-1066765196.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250111163948089-1066765196.png)
 
 - 当每个任务执行时间差不多时，周转时间问题会很明显。
 - 时间片过长，退化成“先到先得”。
@@ -163,7 +162,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 
 ##### 饥饿（低优先级）
 
-![img](3143301-20250111165246942-1390292648.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250111165246942-1390292648.png)
 
 - 目前存在的调度策略限制：
 - 周转时间、响应时间过长
@@ -213,8 +212,8 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 - 执行时间长的任务
   - CPU密集型计算任务
 
-![img](3143301-20250111165716799-1121250280.png)
-![img](3143301-20250111165736052-688623248.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250111165716799-1121250280.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250111165736052-688623248.png)
 
 ##### 基本算法（规则1-规则4b）存在问题一
 
@@ -233,7 +232,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 - 针对任务特征动态变化的场景
   - MLFQ会定时地重新审视每个任务
 
-![img](3143301-20250111170101380-2120273385.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250111170101380-2120273385.png)
 
 ##### 基本算法（规则1-5）存在问题二
 
@@ -250,7 +249,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
   - 记录每个任务在当前优先级使用的时间片
   - 当累计一个完整时间片被用完后，降低其优先级
 
-![img](3143301-20250111170459726-933029889.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250111170459726-933029889.png)
 
 ##### 参数调试
 
@@ -284,7 +283,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 
 响应比（Response Ratio）是一个任务的响应时间与运行时间的比值。
 
-![img](3143301-20250111170906772-1669733059.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250111170906772-1669733059.png)
 
 结合了先到先得和最短工作时间优先的策略，避免了后者的公平性问题。
 
@@ -299,8 +298,8 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
   - 设定“份额"以确定相对比例（绝对值不重要）
   - 例：份额为4的用户使用资源，是份额为2的用户的2倍
 
-![img](3143301-20250111171729298-47041700.png)
-![img](3143301-20250111171735769-974710418.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250111171729298-47041700.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250111171735769-974710418.png)
 
 #### 4.2 彩票调度(Lottery Scheduling)
 
@@ -316,7 +315,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
   - 确保服务端可以尽可能使用更多资源，迅速处理
 - 同样适用于其他需要同步的场景
 
-![img](3143301-20250111172020825-807785886.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250111172020825-807785886.png)
 
 - 份额影响任务对CPU的占用比例
   - 不会有任务饿死
@@ -341,9 +340,9 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
   - 可以将其设为所有份额的最小公倍数
 - Pass：累计执行的虚拟时间
 
-![img](3143301-20250111180048879-2004051986.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250111180048879-2004051986.png)
 
-![img](3143301-20250111180111005-952203842.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250111180111005-952203842.png)
 
 #### 4.4 Linux完全公平调度器
 
@@ -352,7 +351,7 @@ CFS同样采用了公平共享的思想，其vruntime 等价于步幅调度的pa
 - CFS达成公平共享的方式
   - 通过调整任务每次执行的时间
 
-![img](3143301-20250111180235136-1893540243.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250111180235136-1893540243.png)
 
 - 假设份额为ticket的任务某次执行了T单位时间，应该如何更新其虚拟时间？
 - 步幅调度更新虚拟时间的方式：
@@ -379,7 +378,7 @@ CFS同样采用了公平共享的思想，其vruntime 等价于步幅调度的pa
     - 切换开销大：Cache、TLB、…
     - 缓存局部性差
 
-![img](3143301-20250111180708019-224244426.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250111180708019-224244426.png)
 
 - 制定线程在CPU上执行会出现**负载不均衡**的问题。
 - 需要追踪CPU负载情况，进行迁移。
@@ -397,7 +396,7 @@ CFS同样采用了公平共享的思想，其vruntime 等价于步幅调度的pa
   - 例如，他希望某个线程独占一个CPU核心
 - 通过操作系统暴露的任务亲和性接口，可以指定任务能够使用的CPU核心
 
-![img](3143301-20250111180901523-848696662.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250111180901523-848696662.png)
 
 `cpu_set_t`为指定目标CPU集合的bitmask
 

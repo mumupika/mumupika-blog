@@ -4,7 +4,6 @@ date: 2024-11-21 16:59:04 +0800
 categories: ["OS", "Chcore-Lab-Notes"]
 math: true
 published: true
-media_subpath: /assets/img/posts/os-chcore-lab-notes
 ---
 
 本内容版权归上海交通大学并行与分布式系统研究所所有
@@ -26,7 +25,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
   - 时间片：每个程序每次最长连续运行时间。
 - 高频切换：看起来是多个应用“同时”执行
 
-![img](3143301-20241121133857885-1707381842.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20241121133857885-1707381842.png)
 
 ### 应用程序和进程
 
@@ -88,7 +87,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
   - 进程进入内核后，自动完成栈寄存器切换。
   - x86直邮一个栈寄存器，需要保存恢复。
 
-![img](3143301-20241121142319417-384923641.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20241121142319417-384923641.png)
 
 ## 2 进程的创建
 
@@ -99,7 +98,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
   - 内核视角：PCB，虚拟地址空间，上下文
   - 创建进程就是创建和初始化以上内容的过程
 
-![img](3143301-20241121142459023-200938769.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20241121142459023-200938769.png)
 
 ### 进程创建1:PCB相关初始化
 
@@ -111,7 +110,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
   - 内核栈：分配物理页，作为进程内核栈
   - 处理器上下文在应用运行前才进行初始化。
 
-![img](3143301-20241121142723522-193374406.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20241121142723522-193374406.png)
 
 ### 进程创建2:可执行文件的加载
 
@@ -121,7 +120,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
   - 通常只有代码段和数据端需要被加载(loadable)
   - 加载即从ELF文件中映射到虚拟地址空间的过程
 
-![img](3143301-20241121144110398-443600592.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20241121144110398-443600592.png)
 
 ### 进程创建3:准备运行环境
 
@@ -131,7 +130,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
     - main函数:
     `int main(int argc, char *argv[], char *envp[])`
 
-![img](3143301-20241121144620479-2096404076.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20241121144620479-2096404076.png)
 
 ### 进程创建4:处理器上下文初始化
 
@@ -141,7 +140,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
     - PC（保存在ELR_EL1）：加载ELF后才了解到入口地址。
   - 大部分的寄存器初始值可以直接赋予0
 
-![img](3143301-20241121144649247-1713826576.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20241121144649247-1713826576.png)
 
 ## 3 进程退出，等待
 
@@ -150,18 +149,18 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 - 销毁PCB以及内部所有内容。
 - 告知内核选择其他进程执行。
 
-![img](3143301-20241121145155809-299587325.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20241121145155809-299587325.png)
 
 - 假设内核使用进程列表维护所有进程
   - 仍然调用*schedule*，让其他进程执行，自己在*while*循环中等待。
 
-![img](3143301-20241121145336953-1752050126.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20241121145336953-1752050126.png)
 
 **缺陷**：
 
 - 信息太少，ls进程退出时的返回值，shell进程无法获取。
 
-![img](3143301-20241121145510916-1202877399.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20241121145510916-1202877399.png)
 
 #### 改进-1: 为进程添加退出状态支持
 
@@ -172,7 +171,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 - 如果进程已经设置为退出，则记录其退出状态并回收。
   - 进程资源的回收操作从*exit*移到了*waitpid*。
 
-![img](3143301-20241121145905641-1597040738.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20241121145905641-1597040738.png)
 
 #### 改进-3: 安全性，限制进程等待的范围
 
@@ -181,7 +180,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 - 进程之间的创建关系构建了进程树
   - 第一个进程（树根）通常由内核主动创建。
 
-![img](3143301-20241121150135864-719177515.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20241121150135864-719177515.png)
 
 ### 关于process_waitpid的疑问
 
@@ -196,7 +195,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 
 - 等待其他事件：进入进程睡眠。轮询方式查看时间，没有到达规定的时间则继续等待。
 
-![img](3143301-20241121150759565-159526157.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20241121150759565-159526157.png)
 
 ### 进程的五种典型执行状态
 
@@ -206,14 +205,14 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 - 僵尸(zombie): 退出但未回收
 - 终止(terminated): 退出且被回收
 
-![img](3143301-20241121151548185-1470748846.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20241121151548185-1470748846.png)
 
 ### 调度
 
 - 目的：选出下一个**可以执行** 的进程
   - 可以执行=就绪(ready)
 
-![img](3143301-20241121151649808-1200454823.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20241121151649808-1200454823.png)
 
 ## 5 案例分析：Linux进程创建
 
@@ -269,7 +268,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 - 将资源（进程，内核栈，虚拟地址空间）均抽象成为对象
 - 访问对象的凭证成为**能力**，而进程时分配和管理资源的基本单位。
 
-![img](3143301-20241121163928746-1020473626.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20241121163928746-1020473626.png)
 
 - 用户态：proc
 - 除内核中的资源（如vmspace）均移动到用户态管理
@@ -278,7 +277,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 
 - 逻辑和process_state相似，但使用微内核风格，很多功能都在用户态完成。
 
-![img](3143301-20241121164311516-2047538295.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20241121164311516-2047538295.png)
 
 ## 7 Chcore 进程切换
 
@@ -292,14 +291,14 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 4. 进程2处理器上下文恢复
 5. 进程2返回用户态
 
-![img](3143301-20241121164423644-999185195.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20241121164423644-999185195.png)
 
 ### 处理器上下文和进程上下文
 
 - 处理器上下文：用于保存切换时的寄存器状态（硬件），每个PCB中均有保存。
 - 进程上下文：表示目前操作系统正在以哪个进程的身份运行（软件），通常使用一个指向PCB的全局指针表示。
 
-![img](3143301-20241121164614159-2002742118.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20241121164614159-2002742118.png)
 
 切换节点位于所有调用schedule的地方。告知内核选择下一个执行的进程，涉及到进程的切换。
 
@@ -330,8 +329,8 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 - 从处理器上下文中加载各个寄存器的值，放入对应的寄存器中。
 - 硬件自动恢复部分寄存器，将ELR_EL1和SPSR_EL1中的值自动保存到PC和PSTATE中。
 
-![img](3143301-20241121165738440-1658080038.jpg)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20241121165738440-1658080038.jpg)
 
 ## 8.附加：ChCore进程切换实现
 
-![img](3143301-20241121165850358-1891646263.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20241121165850358-1891646263.png)

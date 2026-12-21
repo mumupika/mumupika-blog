@@ -4,7 +4,6 @@ date: 2025-01-04 20:59:18 +0800
 categories: ["OS", "Chcore-Lab-labs"]
 math: true
 published: true
-media_subpath: /assets/img/posts/os-chcore-lab-labs
 ---
 
 共同阅读：[IPADS OS Course Lab Manual](https://sjtu-ipads.github.io/OS-Course-Lab/Lab5.html)
@@ -20,22 +19,22 @@ media_subpath: /assets/img/posts/os-chcore-lab-labs
 
 在你成功进行了所有实验后，执行`make qemu`后出现以下类似场景后说明你已经成功了。
 
-![img](3143301-20250103193137849-1816305520.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20250103193137849-1816305520.png)
 
 为了获得更快的执行速度，你可以进行以下操作：回到实验根目录，修改文件 `Scripts/extras/lab5.mk` 中的Line 41:（也就是qemu-grade）处。注释掉clean所在的行。
 
-![img](3143301-20250103192804933-1713973399.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20250103192804933-1713973399.png)
 
 接着，你需要对脚本`Scripts/extras/lab5/grader.sh`进行修改。主要修改的地方如下：
 
 注释掉Line 25，36，49，61.
 修改Line 27，38，51，63行后-t的时间为你成功时需要的最大时间。这里笔者采用了240s。如果你不想注释掉Line 25，36，49，61，则需要按照make clean后再make qemu进行计时。在没进行注释的情况下，笔者需要设置时间为840s。（毕竟是qemu套amd64套qemu套aarch64）
 
-![img](3143301-20250103192924334-1776907730.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20250103192924334-1776907730.png)
 
 最后，修改总体超时时间，修改的地方在lab5目录下。`Makefile`
 
-![img](3143301-20250103193411711-1520689256.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20250103193411711-1520689256.png)
 
 ## Posix适配
 
@@ -56,7 +55,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-labs
 - 查看`struct fs_request`的结构来了解虚拟文件系统中包含的各种基础文件操作方式，查看`struct fsm_request`的结构来了解文件系统中的相关结构：`user/chcore-libc/libchcore/porting/overrides/include/chcore-internal/fs_defs.h`.
 - 这里仍然遵循Lab4中进行的client-server式ipc通信模式。
 - 实际上是进行了如下的对接，这样可以用于适配各类文件系统：
-![img](3143301-20250102143114926-680304773.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20250102143114926-680304773.png)
 - **未来会补充read和write等相关系统调用**。
 
 ## FSM
@@ -73,11 +72,11 @@ media_subpath: /assets/img/posts/os-chcore-lab-labs
 这里我们仅需要完成的就是注册ipc进行申请ipc通信一块。
 首先，注册ipc客户端需要利用服务端线程的能力组中，调用`ipc_register_client`参数获得对应的ipc通信结构，填充到挂载点对应的ipc通信结构中。我们来查看需要使用的挂载点`mp_node`，具有如下结构：(`user/system-services/system-servers/fsm/mount_info.h`)
 
-![img](3143301-20250102145654933-643624939.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20250102145654933-643624939.png)
 
 我们可以发现我们需要填充的就是其中的`ipc_struct_t *_fs_ipc_struct`字段。该字段需要通过将服务端能力组信息传入函数`ipc_register_client`中获取。我们来回顾lab4中的说法：
 
-![img](3143301-20250102145853778-1921643347.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20250102145853778-1921643347.png)
 
 再结合当前`fsm_mount_fs`中设定挂载操作点的函数`set_mount_point`(位于`user/system-services/system-servers/fsm/mount_info.c`)中，我们发现我们的服务端线程能力组就是`fs_cap`。
 接着不要忘记处理返回值为0，以及增加挂载函数。
@@ -118,7 +117,7 @@ pthread_rwlock_rdlock(&mount_point_infos_rwlock);
 
 首先我们先进行很重要的概念区分。查看`struct fsm_request`如下：
 
-![img](3143301-20250103194620325-575844592.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20250103194620325-575844592.png)
 
 这里的path_len和我们所理解的**路径长度**有所不同。这里，无论是挂载点路径，还是路径的len，都指的是**盘径深度**而非真实长度。例如：`/`的len为0，`/dir/`的len则为1。以示区分，我们将路径的**字符串长度**称为长度，**路径深度**称为深度。
 
@@ -149,7 +148,7 @@ struct list_head fsm_client_cap_table;
 
 这样很明显我们就需要从这个链表中获取对应的能力组节点。回顾上次Lab4我们获取能力组的方式，我们需要迭代寻找在该链表中寻找属于我们进程的节点，因此我们需要用到`list.h`中定义的`for_each_in_list`函数。 然后，判断是否属于我们的client（其实就是对应的一个文件系统，一个虚拟文件系统通过挂载来适配不同的文件系统）的能力组，通过`client_badge`进行判断。最后，判断在该节点中哪一个capability是我们对应需要的（根据`struct fsm_client_cap_node`注释我们可以发现，他会收集对应的client的所有cap（一个文件系统可能会有多个挂载到虚拟文件系统的挂载点）。我们还需要迭代他的能力组表来获得我们需要的对应的节点。
 
-![img](3143301-20250103200408907-755359485.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20250103200408907-755359485.png)
 
 这样我们需要走两次for循环来得到我们的cap，也就是我们的挂载点id。
 
@@ -223,7 +222,7 @@ struct list_head fsm_client_cap_table;
 
 将挂载点，挂载路径，挂载路径**深度**进行设置，也就是通过我们的挂载点信息`mpinfo`来进行设定。
 
-![img](3143301-20250103202022484-1757879916.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20250103202022484-1757879916.png)
 
 我们的mpinfo记录了：
 
@@ -549,7 +548,7 @@ void fs_wrapper_clear_server_entry(badge_t client_badge, int fid)
 
 首先我们还需要了解一下我们为什么需要获得这样的一个映射。我们的VFS是这样管理不同的FS的，为用户提供了一个统一的接口来管理和访问不同的文件系统。
 
-![img](3143301-20250104142330737-1073390441.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20250104142330737-1073390441.png)
 
 这样我们在进行文件访问时，需要进行从虚拟文件系统的标识符fd到真实文件系统标识符fid的转换，然后再通过该信息来逐级访问，获取挂载点，最终得到真实磁盘文件。同样访问的方式，挂载点信息等转换信息可以通过缓存的方式储存来提高访问速度。此处不涉及缓存设计因此按下不表。
 
@@ -731,7 +730,7 @@ S_IRUSR, S_IWUSR, S_IXUSR
 
 函数其实在底部调用了openat函数，主要是通过文件对象来访问目录项，随后获得目录项对象。我们可以参考这个图：
 
-![img](3143301-20250104163517843-363677166.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20250104163517843-363677166.png)
 
 - 接着根据返回的vnode_id来查找是否存在vnode节点。如果存在则增加该vnode节点的引用数，同时关闭vnode节点（但是不关闭真实文件），如果没有我们就创建一个新的vnode节点，将其加入到我们的vnode红黑树中。为我们后面建立映射做好准备。
 
@@ -897,7 +896,7 @@ int fs_wrapper_lseek(ipc_msg_t *ipc_msg, struct fs_request *fr)
 }
 ```
 
-![img](3143301-20250104203745432-1411899772.png)
+![img](/assets/img/posts/os-chcore-lab-labs/3143301-20250104203745432-1411899772.png)
 
 ## 写在最后
 

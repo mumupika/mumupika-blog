@@ -4,7 +4,6 @@ date: 2025-09-19 23:19:05 +0800
 categories: ["Essay-Reading", "2025"]
 math: true
 published: true
-media_subpath: /assets/img/posts/essay-reading-2025
 ---
 
 [文章来源](https://arxiv.org/pdf/2412.19437)
@@ -35,7 +34,7 @@ media_subpath: /assets/img/posts/essay-reading-2025
 
 ### MLA: Multi-latent Attention 多头潜在注意力机制
 
-![img](3143301-20250919090030469-1097306748.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20250919090030469-1097306748.png)
 
 基本的deepseek仍然是transformer架构的。也就是我们熟悉的(MHA)-(Add-Norm)-(FFN)-(Add-Norm)。通过MLA和deepseekMoe架构来增强模型训练速度和表现。同时引入了无辅助函数负载均衡的方式来减轻由于**负载均衡**而导致的表现下降。
 
@@ -94,7 +93,7 @@ u_t&=W^o\text{concat}(o_{t,i})
 \end{aligned}
 $$
 
-![img](3143301-20250919093414089-1126982522.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20250919093414089-1126982522.png)
 
 如上图所示，我们就完成了 MHA -> MLA -> RoPE+MLA 的变换。
 
@@ -109,7 +108,7 @@ $$
 - 稀疏的混合专家层：用于替代稠密的FFN网络。其中，我们将会有多个**专家**，每个专家都是一个FFN网络（也可以是更加复杂的神经网络，甚至是Moe本身！）
 - 一个门网络或者路由：用来判断和决定，当前的token**应该被传递给哪一个专家模型**。这样，对于路由来说，其参数的学习和预训练将会非常重要，会决定了我们模型的最终表现效果。
 
-![img](3143301-20250919231302009-1633514498.png)
+![img](/assets/img/posts/essay-reading-2025/3143301-20250919231302009-1633514498.png)
 
 这样，我们就将传统的FFN替换成了MoE层，包括了一个路由和一定数量的专家。但是，专家模型也曾经遭遇以下的困难。
 

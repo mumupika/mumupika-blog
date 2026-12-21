@@ -4,7 +4,6 @@ date: 2024-11-12 13:01:14 +0800
 categories: ["OS", "Chcore-Lab-Notes"]
 math: true
 published: true
-media_subpath: /assets/img/posts/os-chcore-lab-notes
 ---
 
 (参考来源：上海交通大学并行与分布式系统研究所+操作系统课程ppt)
@@ -27,11 +26,11 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 2. 高权限：集中运行能改变全局系统状态的操作，形成了操作系统
 3. 特权操作：操作设备（读取文件、发送网络包…）、调整CPU频率、提供进程间通信…
 
-![alt](upload_861f42472204950c8942841b017c6f01.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_861f42472204950c8942841b017c6f01.png)
 
 ### 3.2 ARM v8.4特权级别（Exception Level）
 
-![alt](upload_133a25939933e6477f11221979862c9f.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_133a25939933e6477f11221979862c9f.png)
 
 #### 3.2.1 系统状态寄存器：PSTATE
 
@@ -46,7 +45,7 @@ e.g.  DAIF
 4. 访问控制(Access control bits)
 例如PAN(Privileged Access Never)
 
-![alt](upload_9c2988cc12b38e71e265e4f1b2c5e68f.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_9c2988cc12b38e71e265e4f1b2c5e68f.png)
 
 #### 3.2.2 用户ISA和系统ISA
 
@@ -62,7 +61,7 @@ e.g.  DAIF
 1. 系统寄存器
 2. 系统指令
 
-![alt](upload_5ec131d1ad74e037eda395dbb1e04e50.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_5ec131d1ad74e037eda395dbb1e04e50.png)
 
 #### 3.2.3 用户态(EL0)与内核态(EL1)
 
@@ -74,7 +73,7 @@ e.g.  DAIF
 3.如：Unix包含内核态的kernel 与 用户态的 shell
 - aarch64中常见寄存器在不同特权级中的可见情况：
 
-![alt](upload_615f44636516f8adfe8e1475af205e2b.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_615f44636516f8adfe8e1475af205e2b.png)
 
 ### 3.3 特权级切换（EL0与EL1）
 
@@ -114,7 +113,7 @@ e.g.  DAIF
 1. 从外设发来的中断，例如屏幕点击、鼠标、收到网络包
 2. CPU时钟中断，例如定时器超时
 
-![alt](upload_5776c85a9ce4cb93e86a585f8695d43e.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_5776c85a9ce4cb93e86a585f8695d43e.png)
 
 OS处理完异常后一定返回到被打断执行的用户程序吗？
 不一定。原因如下。
@@ -143,7 +142,7 @@ OS处理完异常后一定返回到被打断执行的用户程序吗？
 1. 同步异常：主动下陷svc、指令执行出错
 2. 异步异常：中断（IRQ、FIQ）、SError
 
-![alt](upload_7bf6708287252b72f42c6c026c80654d.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_7bf6708287252b72f42c6c026c80654d.png)
 
 #### 3.3.6 CPU执行逻辑
 
@@ -179,13 +178,13 @@ Q：内核如何识别出是系统调用（而不是其他异常）？
 A：执行`mrs x1, esr_el1`，内核通过 ESR_EL1 寄存器读取陷入内核的原因
 3. 处理来自外部设备的中断：如收取网络包、获取键盘输入等
 
-![alt](upload_a12175571142b0440da1652368fc4adb.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_a12175571142b0440da1652368fc4adb.png)
 
 ### 3.4 用户态和内核态的切换
 
 #### 3.4.1 处理器状态变化
 
-![alt](upload_fd1c1c253c26bdc443e6dd663d09db6f.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_fd1c1c253c26bdc443e6dd663d09db6f.png)
 
 #### 3.4.2 处理器的任务
 

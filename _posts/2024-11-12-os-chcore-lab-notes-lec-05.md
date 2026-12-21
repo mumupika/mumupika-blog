@@ -4,7 +4,6 @@ date: 2024-11-12 14:11:44 +0800
 categories: ["OS", "Chcore-Lab-Notes"]
 math: true
 published: true
-media_subpath: /assets/img/posts/os-chcore-lab-notes
 ---
 
 (参考来源：上海交通大学并行与分布式系统研究所+操作系统课程ppt)
@@ -14,7 +13,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 
 ### 1. 内存管理
 
-![a](upload_415c24a585d702a66cf2167ee0785cc2.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_415c24a585d702a66cf2167ee0785cc2.png)
 
 #### 1.1 物理内存
 
@@ -32,7 +31,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 -- 直接面对物理内存编程
 -- 各自使用物理内存的一部分
 
-![a](upload_4d014105e5d5d6b60bf3af149d58b44c.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_4d014105e5d5d6b60bf3af149d58b44c.png)
 
 #### 1.3 多重编程时代
 
@@ -51,11 +50,11 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 -- 缺乏安全性/隔离性
 -- 如何不被物理内存容量限制？
 
-![a](upload_48766793517a9b0940a160aad1a1d65f.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_48766793517a9b0940a160aad1a1d65f.png)
 
 在编译语言中，编译器会对每一行指令，生成一个地址编码
 
-![a](upload_00a1d004eacd4501079722d1ab0e5659.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_00a1d004eacd4501079722d1ab0e5659.png)
 
 #### 1.4 虚拟地址空间易于程序开发
 
@@ -75,14 +74,14 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 - 物理内存可以看成由连续字节组成的数组
 -- 每个字节都有唯一的物理地址
 
-![a](upload_b737fa993611efc96f96fe59dd9d9cc8.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_b737fa993611efc96f96fe59dd9d9cc8.png)
 
 #### 1.6 虚拟地址(virtual address, va)
 
 - Memory Management Unit （MMU）
 -- 按照规则将虚拟地址翻译成物理地址
 
-![a](upload_4d6b4f785561b00ac5c79684050f5656.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_4d6b4f785561b00ac5c79684050f5656.png)
 
 #### 1.7 主流翻译规则：分页机制
 
@@ -96,7 +95,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 
 #### 1.8 页表：分页机制的核心数据结构
 
-![a](upload_f0ba287f9aeb16211f2a176efd30d1d4.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_f0ba287f9aeb16211f2a176efd30d1d4.png)
 
 #### 1.9 分页机制的特点
 
@@ -111,15 +110,15 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 
 #### 1.10 基于分页的地址翻译
 
-![a](upload_dd77ef3d85bd129a9dc464aa9f44d8d5.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_dd77ef3d85bd129a9dc464aa9f44d8d5.png)
 
 页内偏移不会因为翻译而改变，只会由页面大小决定。
 
-![a](upload_2e3b5a2c45943c2737d385f78efb9bd5.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_2e3b5a2c45943c2737d385f78efb9bd5.png)
 
 #### 1.11 通过页表进行地址翻译
 
-![a](upload_6330511cd9c529f32ff5729fc9efa07b.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_6330511cd9c529f32ff5729fc9efa07b.png)
 
 页表：
 
@@ -135,11 +134,11 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 
 1. 确定我们的虚拟地址(虚拟页号+虚拟页内偏移)以及物理地址(物理页号+物理页内偏移)
 
-![a](upload_00c5da18399580da4dbb3782a1718072.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_00c5da18399580da4dbb3782a1718072.png)
 
-![a](upload_50b7c61ec3d1eb167414f5e585985ca5.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_50b7c61ec3d1eb167414f5e585985ca5.png)
 
-![a](upload_c82e34ca2d2bc1441acca33b8ec0079e.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_c82e34ca2d2bc1441acca33b8ec0079e.png)
 
 我们有虚拟地址`0x03D4`.
 虚拟地址
@@ -174,11 +173,11 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 
 #### 2.3 AArch64 体系结构下4级页表
 
-![a](upload_ab4288cdfb2293471848a7f6865d822d.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_ab4288cdfb2293471848a7f6865d822d.png)
 
-![a](upload_512f72413b64c7b0b9d2fbbb9d3a6b6b.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_512f72413b64c7b0b9d2fbbb9d3a6b6b.png)
 
-![a](upload_e604d6ffcb69c4e972f13d8df23b44ba.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_e604d6ffcb69c4e972f13d8df23b44ba.png)
 
 页表占用16K，虚拟地址范围？
 
@@ -233,7 +232,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 -- CR4，第31位（PG位）置1，即使能页表!
 操作系统运行过程中使用虚拟地址。实际执行时通过页表等翻译成物理地址。
 
-![a](upload_93a774c8a97a14d7b9d1d8a200b11b75.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_93a774c8a97a14d7b9d1d8a200b11b75.png)
 
 ### 3 页表项
 
@@ -244,7 +243,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 - 每个页表页中有 512 个页表项
 -- 每项为 8 个字节（64位），用于存储物理地址和权限
 
-![a](upload_ae6eadf5a226d337d05301fbb9105257.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_ae6eadf5a226d337d05301fbb9105257.png)
 
 - V（Valid）：当访问时V=0，则触发缺页异常
 - UXN（Unprivileged eXecute Never）：用户态不可执行（例如栈）
@@ -253,11 +252,11 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 - AP（Access Permissions）
 - DBM （Dirty Bit）： 51位，ARMv8.1-TTHM特性支持
 
-![a](upload_907a68406bbf33140418216dc09065c1.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_907a68406bbf33140418216dc09065c1.png)
 
-![a](upload_f3e871ce879ac7000eb0d6023aa9a3ab.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_f3e871ce879ac7000eb0d6023aa9a3ab.png)
 
-![a](upload_ab8c039804bd5214a7132f25cb212784.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_ab8c039804bd5214a7132f25cb212784.png)
 
 - 有效的0-2级页表项
 - 第1位为0表示PFN指向大页
@@ -273,7 +272,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 
 **如何降低地址翻译的开销？**
 
-![a](upload_b16bfb74615cb75d9d788e15b3fac0b6.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_b16bfb74615cb75d9d788e15b3fac0b6.png)
 
 - TLB 位于CPU内部，是页表的缓存
 -- Translation Lookaside Buffer
@@ -283,9 +282,9 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 -- TLB命中，则不再查询页表 （fast path）
 -- TLB未命中，再查询页表
 
-![a](upload_3642a8bfee9ebb1bfa1c200464903a50.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_3642a8bfee9ebb1bfa1c200464903a50.png)
 
-![a](upload_eda1237d762c556093508e54a2e3ea44.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_eda1237d762c556093508e54a2e3ea44.png)
 
 #### 4.1 地址翻译
 
@@ -298,9 +297,9 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 -- PPO（Physical page offset），物理页偏移
 -- PPN（Physical page number），物理页号
 
-![a](upload_592c9a07df78ac2ea045e33606c4e417.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_592c9a07df78ac2ea045e33606c4e417.png)
 
-![a](upload_39fd524c2700810509a36e2104e7b7f7.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_39fd524c2700810509a36e2104e7b7f7.png)
 
 #### 4.2 TLB刷新
 
@@ -362,22 +361,22 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 - 绝大部分地址段均可用
 -- 除了顶部的内核地址区域
 
-![a](upload_ed17ed47f3b069e670ab3d6c5ed83610.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_ed17ed47f3b069e670ab3d6c5ed83610.png)
 
 ##### 灵活的虚拟内存-物理内存映射
 
 - 每个虚拟页都可以被映射到任意物理页
 - 一个虚拟页可以在不同的时刻存储在不同的物理页中
 
-![alt](upload_f66bc2dfd47264fd69ea8f1be6a07032.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_f66bc2dfd47264fd69ea8f1be6a07032.png)
 
-![alt](upload_7815cabc2a23a549923528bf7ca698df.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_7815cabc2a23a549923528bf7ca698df.png)
 
 ##### 可在不同进程之间共享内存
 
 - 不同虚拟地址空间的虚拟内存页可映射到相同的物理页
 
-![alt](upload_63a153a30770dc355733856b06037976.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_63a153a30770dc355733856b06037976.png)
 
 ##### 基于虚拟内存实现内存保护
 
@@ -386,4 +385,4 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 
 #### 总结
 
-![alt](upload_51a52a3f23d59f7ae44ac86c73e5e9d3.png)
+![alt](/assets/img/posts/os-chcore-lab-notes/upload_51a52a3f23d59f7ae44ac86c73e5e9d3.png)

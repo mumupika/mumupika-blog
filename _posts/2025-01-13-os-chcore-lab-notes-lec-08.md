@@ -4,12 +4,11 @@ date: 2025-01-13 21:52:31 +0800
 categories: ["OS", "Chcore-Lab-Notes"]
 math: true
 published: true
-media_subpath: /assets/img/posts/os-chcore-lab-notes
 ---
 
 ## 0 Contents
 
-![a](upload_e31b4fc6581e2ef72d001624ef4cf43e.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_e31b4fc6581e2ef72d001624ef4cf43e.png)
 
 ### OS的职责：管理和分配物理内存资源
 
@@ -33,7 +32,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 
 #### 简单的内存管理方法导致很多外部碎片
 
-![a](upload_2c46e4a0600b14bd0894a10b540b8c09.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_2c46e4a0600b14bd0894a10b540b8c09.png)
 
 会导致资源利用率下降，分配性能下降
 
@@ -46,7 +45,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 - **外部碎片**：单个空白部分都小于分配请求的内存大小，但加起来足够。
 - 注：蓝色部分为一分配内存，空白部分为未分配内存
 
-![a](upload_a481421753a5b432865d697943f6bb62.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_a481421753a5b432865d697943f6bb62.png)
 
 - **内部碎片**：蓝色阴影部分是分配内存大于实际使用内存而导致的内部碎片。
 - 注：蓝色粗线框是已分配内存，蓝色部分表示实际使用的内存，蓝色阴影表示已经分配但是没有被使用部分。
@@ -55,13 +54,13 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 
 - 采取**分裂与合并**避免外部碎片。
 
-![a](upload_e5b835f6d94220fa296a7cc07155beb2.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_e5b835f6d94220fa296a7cc07155beb2.png)
 
 #### 举例分配15K内存
 
 当一个请求需要分配 m 个物理页时，伙伴系统将寻找一个大小合适的块， 该块包含 2n个物理页，且满足 $2n−1 < m \leqslant 2n$
 
-![a](upload_fabe7c5d38d8b8ef890ce870ded7a177.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_fabe7c5d38d8b8ef890ce870ded7a177.png)
 
 #### 合并过程如何定位伙伴块
 
@@ -73,7 +72,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 -- 块A和B的物理地址分别是 0x0 和 0x2000
 仅有第13位不同，块大小是8K（$2^{13}$）
 
-![a](upload_75e3ea866bdf85db371c04a3f2dcab09.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_75e3ea866bdf85db371c04a3f2dcab09.png)
 
 #### 伙伴系统：以页为粒度的物理内存管理
 
@@ -109,15 +108,15 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 #### 伙伴系统代码实现
 
 描述物理页的代码实现
-![a](upload_c4e9593225d4c4777524a8d72cab1e63.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_c4e9593225d4c4777524a8d72cab1e63.png)
 
 操作系统维护`struct physical_page`数组
 
-![a](upload_a2fb70c2b1946f864ff5a5d59fac5265.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_a2fb70c2b1946f864ff5a5d59fac5265.png)
 
-![a](upload_33af2bb998f065f038e1a683dee255ab.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_33af2bb998f065f038e1a683dee255ab.png)
 
-![a](upload_8dd09f5f3e594e216b475f970e55f4d2.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_8dd09f5f3e594e216b475f970e55f4d2.png)
 
 ### 2. SLAB/SLOB/SLUB:细粒度内存管理
 
@@ -160,24 +159,24 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 - 对于每个固定块大小，SLUB 分配器都会使用独立的内存资源池进行分配
 - 采用best
 
-![a](upload_98018e3892ee09d414411d2b9065fdd5.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_98018e3892ee09d414411d2b9065fdd5.png)
 
 #### SLAB设计
 
 - 初始化资源池，将连续的物理页划分成若干等份的slot
 
-![a](upload_7d4baa36da310bcc93a1ecae74b4cdd7.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_7d4baa36da310bcc93a1ecae74b4cdd7.png)
 
 - 空闲链表用于区分是否空闲。分配时直接分配空闲slot
 
-![a](upload_01f71365b896331fb24ddd01ca9b7471.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_01f71365b896331fb24ddd01ca9b7471.png)
 
 - 分配N字节：
 - 1.定位到大小最合适的资源池（假设只有一个slab），
 - 2.从slab中取走Next_Free指向的第一个slot
 - 释放：将Next_Free指针指向待释放内存（slot）
 
-![a](upload_f73f0016214fd7c65eafb478d24198f0.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_f73f0016214fd7c65eafb478d24198f0.png)
 
 - 释放时如何找到Next_Free?
 思路：根据待释放内存地址计算slab起始地址
@@ -189,7 +188,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
 
 - 新增slab：当某个资源池slab分配完了， 再从伙伴系统分配一个slab
 
-![a](upload_3aca7f155571afd7db681c3c4ab03d6d.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_3aca7f155571afd7db681c3c4ab03d6d.png)
 
 - 组织多个64字节slot的SLAB？
 - 引入两个指针`current`和`partial`。
@@ -200,7 +199,7 @@ media_subpath: /assets/img/posts/os-chcore-lab-notes
   - 释放后，若某个slab不再全满，则加入partial
   - 释放后，若某个slab全空则可还给伙伴系统
 
-![a](upload_0a0026b327b45bf5184fd5fd6c7c3ffa.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_0a0026b327b45bf5184fd5fd6c7c3ffa.png)
 
 #### SLAB 小结
 
@@ -231,7 +230,7 @@ slot一般选择$2^n(3\leqslant n < 12)$大小。可以额外增加特殊大小�
 -- 磁盘上划分专门的Swap分区，或专门的Swap文件
 -- 在处理缺页异常时，触发物理内存页的换入换出
 
-![a](upload_7582112a58a35acbdb50505ba4053b9f.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_7582112a58a35acbdb50505ba4053b9f.png)
 
 #### ？ 如何判断缺页异常是由于换页引起的
 
@@ -259,7 +258,7 @@ slot一般选择$2^n(3\leqslant n < 12)$大小。可以额外增加特殊大小�
 
 （仅供参考）
 
-![a](upload_be2f396d097c44268a4d61334ce83ff7.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_be2f396d097c44268a4d61334ce83ff7.png)
 
 #### 换出操作时机？
 
@@ -291,17 +290,17 @@ slot一般选择$2^n(3\leqslant n < 12)$大小。可以额外增加特殊大小�
 
 假设物理内存中可以存放三个物理页，初始为空，某应用程序一共需要访问物理页面 1～5，OPT：优先换出未来最长时间内不会再访问的页面
 
-![a](upload_77060450f4528d5db08fd5f11d7849e0.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_77060450f4528d5db08fd5f11d7849e0.png)
 
 #### FIFO
 
 操作系统维护一个队列用于记录换入内存的物理页号，每换入一个物理页就把其页号加到队尾，因此最先换进的物理页号总是处于队头位置
 
-![a](upload_7e152084223e726fac4da2bd99c15a0c.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_7e152084223e726fac4da2bd99c15a0c.png)
 
 #### Belady's Anomaly
 
-![a](upload_48463e4e3e82c82ee5cf12cb9c28aeb0.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_48463e4e3e82c82ee5cf12cb9c28aeb0.png)
 
 #### second Chance策略
 
@@ -309,7 +308,7 @@ FIFO 策略的一种改进版本：为每一个物理页号维护一个访问标
 如果访问的页面号已经处在队列中，则置上其访问标志位。
 换页时查看队头：1）无标志则换出；2）有标志则去除并放入队尾，继续寻找
 
-![a](upload_7a0854da96eceff3dfde4a588bacbbe7.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_7a0854da96eceff3dfde4a588bacbbe7.png)
 
 #### LRU策略
 
@@ -317,7 +316,7 @@ OS维护一个链表，在每次内存访问后，OS把刚刚访问的内存页�
 缺点-1：对于特定的序列，效果可能非常差，如循环访问内存
 缺点-2：需要排序的内存页可能非常多，导致很高的额外负载
 
-![a](upload_c57b5d4a4336951915cfdd033d49aa16.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_c57b5d4a4336951915cfdd033d49aa16.png)
 
 #### 时钟算法策略
 
@@ -329,14 +328,14 @@ OS维护一个链表，在每次内存访问后，OS把刚刚访问的内存页�
   - 如果是T，则置成F
   - 如果是F，则驱逐该页
 
-![a](upload_09587904d02652676baa4c68b7f7130f.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_09587904d02652676baa4c68b7f7130f.png)
 
 针臂：
 
 - 指向换入位置
 - 需要换出时：从下一个位置开始转
 
-![img](3143301-20250113215224419-1738911134.png)
+![img](/assets/img/posts/os-chcore-lab-notes/3143301-20250113215224419-1738911134.png)
 
 #### 实现时钟算法
 
@@ -349,7 +348,7 @@ OS维护一个链表，在每次内存访问后，OS把刚刚访问的内存页�
   - 根据物理页对应的页表项中的“访问位”判断是否驱逐
   - 驱逐某页时应该清空其对应的所有页表项（例如共享内存）
 
-![a](upload_5bfd572ab694ba834b129695fc1f451b.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_5bfd572ab694ba834b129695fc1f451b.png)
 
 #### 页替换策略小结
 
@@ -417,4 +416,4 @@ OS维护一个链表，在每次内存访问后，OS把刚刚访问的内存页�
 
 ### 总结
 
-![a](upload_106ce2ec3ddc456dd6783b17d534f345.png)
+![a](/assets/img/posts/os-chcore-lab-notes/upload_106ce2ec3ddc456dd6783b17d534f345.png)
