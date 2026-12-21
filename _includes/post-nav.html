@@ -1,0 +1,63 @@
+<!-- Navigation buttons at the bottom of the post. -->
+<!-- Neighbours use the post's most specific category and the same order as the category page. -->
+
+{% assign nav_category = page.categories | last %}
+{% assign nav_posts = site.categories[nav_category] %}
+{% assign ordered_nav = nav_posts | where_exp: "p", "p.order != nil" | sort: "order" %}
+{% assign ordinary_nav = nav_posts | where_exp: "p", "p.order == nil" | sort: "date" | reverse %}
+{% assign nav_posts = ordered_nav | concat: ordinary_nav %}
+{% assign current_index = nil %}
+{% for p in nav_posts %}
+  {% if p.url == page.url %}
+    {% assign current_index = forloop.index0 %}
+  {% endif %}
+{% endfor %}
+
+{% assign custom_prev = nil %}
+{% assign custom_next = nil %}
+{% if current_index != nil %}
+  {% assign prev_index = current_index | minus: 1 %}
+  {% assign next_index = current_index | plus: 1 %}
+  {% if prev_index >= 0 %}
+    {% assign custom_prev = nav_posts[prev_index] %}
+  {% endif %}
+  {% if next_index < nav_posts.size %}
+    {% assign custom_next = nav_posts[next_index] %}
+  {% endif %}
+{% else %}
+  {% assign custom_prev = page.previous %}
+  {% assign custom_next = page.next %}
+{% endif %}
+
+<nav class="post-navigation d-flex justify-content-between" aria-label="Post Navigation">
+  {% assign previous = site.data.locales[include.lang].post.button.previous %}
+  {% assign next = site.data.locales[include.lang].post.button.next %}
+
+  {% if custom_prev.url %}
+    <a
+      href="{{ site.baseurl }}{{ custom_prev.url }}"
+      class="btn btn-outline-primary"
+      aria-label="{{ previous }}"
+    >
+      <p>{{ custom_prev.title }}</p>
+    </a>
+  {% else %}
+    <div class="btn btn-outline-primary disabled" aria-label="{{ previous }}">
+      <p>-</p>
+    </div>
+  {% endif %}
+
+  {% if custom_next.url %}
+    <a
+      href="{{ site.baseurl }}{{ custom_next.url }}"
+      class="btn btn-outline-primary"
+      aria-label="{{ next }}"
+    >
+      <p>{{ custom_next.title }}</p>
+    </a>
+  {% else %}
+    <div class="btn btn-outline-primary disabled" aria-label="{{ next }}">
+      <p>-</p>
+    </div>
+  {% endif %}
+</nav>

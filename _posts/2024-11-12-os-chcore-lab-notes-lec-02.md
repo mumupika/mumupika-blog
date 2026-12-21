@@ -4,6 +4,7 @@ date: 2024-11-12 16:10:12 +0800
 categories: ["OS", "Chcore-Lab-Notes"]
 math: true
 published: true
+order: 2
 ---
 
 ## Contents
