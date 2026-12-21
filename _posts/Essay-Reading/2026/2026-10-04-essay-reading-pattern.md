@@ -1,7 +1,7 @@
 ---
 title: "(ISCA'26) Patterns behind Chaos: Forecasting Data Movement for Efficient Large-Scale MoE LLM Inference"
 date: 2026-10-04 15:44:31 +0800
-categories: ["Essay-Reading"]
+categories: ["Essay-Reading", "2026"]
 math: true
 published: true
 ---

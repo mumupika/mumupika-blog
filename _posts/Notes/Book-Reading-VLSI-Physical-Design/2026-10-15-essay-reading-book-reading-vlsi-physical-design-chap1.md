@@ -1,7 +1,7 @@
 ---
 title: "Chap 1: 一些介绍"
 date: 2026-10-15 19:22:07 +0800
-categories: ["Essay-Reading", "Book-Reading-VLSI-Physical-Design"]
+categories: ["Notes", "Book-Reading-VLSI-Physical-Design"]
 math: true
 published: false
 order: 1
