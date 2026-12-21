@@ -123,7 +123,7 @@ $$
 - 动态功率则为：
 
 $$
-\textrm{Energy}_{\textrm{dynamic}}\propto \dfrac{1}{2}\times\textrm{Capacitive Load}\times \textrm{Voltage}^2\times \textrm{Frequency switched}
+\textrm{Power}_{\textrm{dynamic}}\propto \dfrac{1}{2}\times\textrm{Capacitive Load}\times \textrm{Voltage}^2\times \textrm{Frequency switched}
 $$
 
 #### 降低动态能耗
