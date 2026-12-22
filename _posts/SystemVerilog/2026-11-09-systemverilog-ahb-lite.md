@@ -3,7 +3,7 @@ title: "AHB Lite 协议：简单的单 master 多 slave 总线协议学习"
 date: 2026-11-09 21:20:05 +0800
 categories: ["SystemVerilog"]
 math: true
-published: true
+published: false
 ---
 
 [Arm AMBA 3 AHB-Lite Protocol Specification](https://support.arm.com/documentation/ihi0033/a)

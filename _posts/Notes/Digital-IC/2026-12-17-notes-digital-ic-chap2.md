@@ -395,7 +395,7 @@ $$
 \varPsi_{0} = v_{T}\ln{\dfrac{N_{A}N_{D}}{n_{i}^{2}}}
 $$
 
-- $v_{T}$: 热动力学中的热电压; (Thermal voltage from thermodynamics)。可以从 $v_{T}=\dfrac{kT}{q}$ 得到。
+- $v_{T}$: 热动力学中的<a id="热电压">热电压</a>; (Thermal voltage from thermodynamics)。可以从 $v_{T}=\dfrac{kT}{q}$ 得到。
   - 其中 $k = 1.380\times 10^{-23}J/K$ 是玻尔兹曼常数，
   - $T$ 是绝对温度(室温为 300K)，
   - $q = 1.602\times 10^{-19} C$ 是电子的电荷量。
@@ -707,7 +707,113 @@ $$
 - 基底效应(Body Effect): $V_{sb}\uparrow, V_{t}\uparrow$。
   - $V_{s}\uparrow, V_{t}\uparrow$
   - $V_{b}\uparrow, V_{t}\downarrow$
-- 漏致势垒效应(Drain-Induced Barrier Lowering): $V_{d}\uparrow, V_{t}\downarrow$。
+- 漏致势垒降低效应(Drain-Induced Barrier Lowering): $V_{d}\uparrow, V_{t}\downarrow$。
 - 短沟道效应(Short Channel effect): $L\uparrow, V_{t}\uparrow$。
 
 #### 基底效应(Body Effect)
+
+- 更高的 $V_{sb}$ 会增加需要形成反相区沟道所需要的电荷量——增加了 **$V_{t}$** 阈值电压。
+  - $V_{sb}\uparrow,~V_{t}\uparrow$。
+
+$$
+V_{t} = V_{t0}+\gamma\left(\sqrt{\phi_{s} + V_{sb}} - \sqrt{\phi_{s}}\right)
+$$
+
+- $V_{t0}$: 源极电位和基底电位相同时的阈限电压
+- $\phi_{s}$ 是阈值时的表面电势
+- $\gamma=0.4\sim 1 V^{1/2}$ 是基底效应参数。
+
+基底效应会进一步**降低传输晶体管在传输弱值**时的表现。因此我们有时候需要**给基底一些偏置电压**来改变阈值电压，实现**性能与亚阈值漏电流**的权衡。
+
+> 回顾：nMOS 传递 0，pMOS 传递 1 为强传递。反之为弱传递。
+
+- $\phi_{s}$，$\gamma$ 指标都取决于沟道的参杂水平 $N_{A}$。因此我们有：
+
+$$
+\phi_{s} = 2v_{T}\ln{\dfrac{N_{A}}{n_{i}}}
+$$
+
+- 这里的 $v_{T}$ 是[热电压](#热电压)。参考前文，也可以对比一下内置电势(built-in potential)和此处的表面电势(surface potential)。公式长得很像。
+
+$$
+\gamma = \dfrac{t_{ox}}{\varepsilon_{ox}}\sqrt{2q\varepsilon_{\text{silicon}}N_{A}} = \dfrac{\sqrt{2q\varepsilon_{\text{silicon}}N_{A}}}{C_{ox}}
+$$
+
+在很小的 $V_{sb}$ 情况下，我们可以线性化近似方程。这里近似的方法是：
+
+$$
+\lim_{x\to 0} \sqrt{a+x} - \sqrt{a} = \lim_{x\to 0}\dfrac{x}{\sqrt{a + x} + \sqrt{a}} = \dfrac{x}{2\sqrt{a}}
+$$
+
+这样就有：
+
+$$
+\begin{aligned}
+V_{t} = V_{t0} + k_{\gamma}V_{sb} \\
+k_{\gamma} = \dfrac{\gamma}{2\sqrt{\phi_{s}}}
+\end{aligned}
+$$
+
+#### 漏致势垒降低效应(Drain-Induced Barrier Lowering, DIBL)
+
+- $V_{ds}\uparrow,~V_{t}\downarrow$。
+- 在短沟道晶体管中，DIBL将更加显著。
+
+$$
+V_{t} = V_{t0}-\eta V_{ds}
+$$
+
+- $\eta$ 是 DIBL 参数，一般在 $100mV/V$。
+- 这样，和**[沟道长度调变效应](#通道长度调变效应)**一样，DIBL 会导致饱和电流 $I_{ds}$ 随着 $V_{ds}$ 的增长而增长。
+- 这甚至对 $V_{A}$ [早期电压](#通道长度调变效应)造成影响，但是在数字电路中并不显著，主要影响模拟电路的设计。
+- 我们主要关注的是DIBL在高 $V_{ds}$ 增加了**亚阈值漏电流**。
+
+#### 短沟道效应
+
+- $L\uparrow, ~V_{t}\uparrow$。
+- 在短沟道条件下，源极和漏极的**耗尽区**延伸到了沟道的主要部分，因此称作短沟道效应(short channel effect)或者 $V_{t}$ rolloff.
+- 一些工艺的“逆”短沟道效应会导致 $V_{t}$ 随着长度增加而下降。一般这些工艺会在源极和漏极附近的基底重度参杂(NMOS 则为 p+, PMOS 则为 n+)，目的是为了降低 DIBL。
+- 还有一个**窄沟道效应**，但是并不显著，因为最小宽度已经大于最短长度了。
+
+### 漏电流
+
+- 晶体管在**关断条件**下，也会出现**漏电流**。有如下的机制：
+  - 在**源极和漏极**之间的**亚阈值传导**，亚阈值导电是由载流子热发射(thermal emission)越过由阈值设定的势垒(potential barrier)所引起的。
+  - **栅极到基极**的**栅极漏电流**，主要是由于栅极与基极之间的绝缘层太薄导致的量子隧穿效应造成的。
+  - **源极到基极**和**漏极到基极**的**结漏电流**。主要是由电流流经源极，漏极与基极之间形成的 PN 结形成的。
+
+随着工艺制程的不断缩小，阈值电压的上升和氧化层的变薄导致了**亚阈值传导**与**栅极漏电流**效应不断显著。
+
+#### 亚阈值漏电流
+
+![img](/assets/img/posts/notes-digital-ic/20261221-1.png)
+
+- 关断区域下，源极与漏极之间的亚阈值传导漏电流的一个 IV 特性曲线如上所示。
+- 亚阈值传导漏电流主要受到 $V_{gs}$ 和 $V_{ds}$ 的共同影响。
+  - $V_{gs}$ 造成的影响：
+    - 在 $V_{gs} < V_{t}$ 的情况下，电流将会指数级别降低。
+    - 同时，在 $V_{gs} < V_{t}$ 的**弱反相区**内，对数坐标下的曲线具有**线性性**。
+    - $V_{gs}$ 反向后继续降低，会因为栅诱导源极漏电(GIDL, Gate Induced Drain leakage) 导致 $I_{ds}$ 上升。
+  - $V_{ds}$ 造成的影响：
+    - DIBL 会导致 $I_{ds}$ 曲线的整体上升。
+    - 更高的 $V_{ds}$ 在 $V_{gs}$ 反向的情况下，根据 GIDL 抬升 $I_{ds}$ 的下限。
+- 亚阈值漏电流可以由下面的公式表示：
+
+$$
+\begin{aligned}
+I_{ds} &= I_{ds0}\exp{\left(\dfrac{V_{gs} - V_{t0} + \eta V_{ds} - k_{\gamma}V_{sb}}{nv_{T}}\right)}\left(1 - \exp{\dfrac{-V_{ds}}{v_{T}}}\right) \\
+I_{ds0} &= \beta v_{T}^{2}e^{1.8}
+\end{aligned}
+$$
+
+- $I_{ds0}$ 取决于工艺和器件的几何参数，一般是通过仿真得到的。这个公式是一个经验公式。
+- $\eta$ 依赖工艺，受到耗尽区特性的影响。一般为 1.3-1.7. 这一项也体现了 **DIBL 效应** 对阈值电压的影响。
+- 同样，$k_{\gamma}V_{sb}$ 也体现了**基底效应**的影响。
+
+亚阈值传导的一些用途与影响：
+- 亚阈值传导效应在低功耗电路中经常使用。
+- 影响动态电路和DRAM，也就是依赖电容上电荷存储的设备。
+- 亚阈值传导会导致电容放电，除非周期性地刷新/涓流电流可以抵抗漏电流。
+- 亚阈值传导也在空闲电路中导致能量耗散。在阈值电压 $V_{t}$ 下降或者温度上升(影响 $v_{T}$ [热电压](#热电压))时，亚阈值漏电流指数级别增长。
+
+TBD...
